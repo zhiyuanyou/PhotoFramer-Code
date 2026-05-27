@@ -1,0 +1,17 @@
+viewchange_reverse:
+  json_paths:
+    - /mnt/localssd/Data-IAA/DL3DV/metas/test_viewchange_reverse_instruct_348.json
+  orig_dirs:
+    - /mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg
+  output_dirs:
+    - /mnt/localssd/ComBagel/results/view_14k_reverse/infer/checkpoint-0015000-ema/DL3DV_viewchange_reverse
+  num_samples: [200, ]
+  instruction: "Change the viewpoint of this scene to worsen its overall composition."
+
+pretrained_path: /mnt/localssd/ModelZoo/AR/BAGEL-7B-MoT
+model_path: /mnt/localssd/Bagel/results/view_14k_reverse/checkpoints/save-ckpt-0015000
+resume_from_ema: True
+
+# cfg_text_scale: 0.0  # default is 4.0
+# cfg_img_scale: 0.0  # default is 1.5
+# cfg_type: "serial_text_img"

@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotoFramer Composition Improvement Results Visualizer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .controls h3 {
+            margin-bottom: 15px;
+            color: #4a5568;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .folder-input {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .folder-input input, .sample-ids-input, .folder-select {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .folder-select {
+            min-width: 250px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .sample-ids-input {
+            width: 100%;
+            min-height: 100px;
+            resize: vertical;
+            font-family: 'Courier New', monospace;
+        }
+
+        .folder-input input:focus, .sample-ids-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: transform 0.2s, box-shadow 0.3s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn.secondary {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+
+        .status {
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .status.loading {
+            background: #fef7cd;
+            color: #b45309;
+            display: block;
+        }
+
+        .status.error {
+            background: #fecaca;
+            color: #dc2626;
+            display: block;
+        }
+
+        .status.success {
+            background: #d1fae5;
+            color: #059669;
+            display: block;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .sample-card {
+            background: white;
+            border-radius: 15px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            min-height: 700px;
+        }
+
+        .sample-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .sample-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1f5f9;
+            gap: 15px;
+        }
+
+        .sample-id {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+            word-break: break-all;
+            line-height: 1.4;
+            flex: 1;
+            min-width: 0;
+            position: relative;
+            cursor: help;
+        }
+
+        .sample-id:hover::after {
+            content: attr(title);
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.95);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            white-space: pre-wrap;
+            z-index: 10000;
+            max-width: 80vw;
+            word-break: break-all;
+            line-height: 1.4;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sample-id-truncated {
+            display: inline-block;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .sample-header .btn {
+            flex-shrink: 0;
+            padding: 6px 12px;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .image-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .image-wrapper {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            transition: transform 0.3s;
+            cursor: pointer;
+            max-height: 300px;
+        }
+
+        .image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-label {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .reason-container {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            margin-top: 20px;
+        }
+
+        .reason-title {
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .reason-text {
+            color: #2d3748;
+            line-height: 1.6;
+            font-size: 16px;
+            white-space: pre-wrap;
+        }
+
+        .reason-input {
+            width: 100%;
+            min-height: 180px;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            resize: vertical;
+            font-size: 16px;
+            font-family: inherit;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .stats {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .stats-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stats-label {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        .modal-content {
+            position: relative;
+            margin: auto;
+            padding: 0;
+            width: 90%;
+            max-width: 1200px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .modal img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #667eea;
+        }
+
+        .instructions {
+            background: #e6f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3182ce;
+        }
+
+        .instructions h4 {
+            color: #2c5282;
+            margin-bottom: 8px;
+        }
+
+        .instructions ul {
+            color: #2d3748;
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 1200px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .folder-input {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .folder-input input {
+                min-width: auto;
+            }
+            
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .image-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .sample-card {
+                min-height: auto;
+                padding: 20px;
+            }
+
+            .image-wrapper img {
+                max-height: 250px;
+            }
+
+            .reason-input {
+                min-height: 140px;
+                font-size: 15px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🥯 PhotoFramer Image Editing Results</h1>
+            <p>Standalone visualization tool for image editing inference results</p>
+        </div>
+
+        <div class="instructions">
+            <h4>📋 How to Use:</h4>
+            <ul>
+                <li><strong>Step 1:</strong> Click "Choose Folder" to select your results folder</li>
+                <li><strong>Step 2:</strong> Sample IDs will be auto-discovered, or you can edit them manually</li>
+                <li><strong>Step 3:</strong> Click "Load Results" to display the samples</li>
+                <li>Click on images to view them in full size</li>
+                <li>Reason texts are loaded automatically from the selected files</li>
+                <li><strong>🆕 ID Format Support:</strong> Compatible with both old format IDs and new format IDs with <code>_rot</code> suffix (e.g., <code>220458_x4_16x9_h&lt;w_box-213-199-981-654_mos2.0_rot2.55</code>)</li>
+            </ul>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>📁 Select Results Folder:</label>
+                <div class="folder-input">
+                    <input type="file" 
+                           id="folderSelector" 
+                           webkitdirectory 
+                           directory 
+                           multiple
+                           style="display: none;" 
+                           onchange="onFolderSelected()">
+                    <button class="btn" onclick="selectFolder()">🗂️ Choose Folder</button>
+                    <span id="selectedFolderDisplay" style="margin-left: 15px; color: #4a5568; font-style: italic;">No folder selected</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>🔢 Sample IDs (Optional - comma separated):</label>
+                <textarea class="sample-ids-input" 
+                          id="sampleIds" 
+                          placeholder="000000006969, 000000008016, 000000022194, ...&#10;Leave empty to auto-discover from folder"></textarea>
+            </div>
+
+            <div class="control-group">
+                <button class="btn" onclick="loadResults()">🚀 Load Results</button>
+                <button class="btn secondary" onclick="addNewSample()">➕ Add Sample</button>
+                <button class="btn secondary" onclick="clearResults()">🗑️ Clear All</button>
+            </div>
+
+            <div id="status" class="status"></div>
+        </div>
+
+        <div id="statsContainer"></div>
+        <div id="resultsContainer"></div>
+    </div>
+
+    <!-- Modal for full-size images -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+        </div>
+    </div>
+
+    <script>
+        let currentResults = [];
+        let selectedFiles = [];
+        let currentFolderPath = '';
+
+        function showStatus(message, type) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = `status ${type}`;
+        }
+
+        function hideStatus() {
+            const status = document.getElementById('status');
+            status.style.display = 'none';
+        }
+
+        function selectFolder() {
+            document.getElementById('folderSelector').click();
+        }
+
+        function onFolderSelected() {
+            const folderInput = document.getElementById('folderSelector');
+            const files = Array.from(folderInput.files);
+            
+            if (files.length === 0) {
+                showStatus('No folder selected', 'error');
+                return;
+            }
+
+            selectedFiles = files;
+            
+            // Get folder path from the first file
+            const firstFile = files[0];
+            const fullPath = firstFile.webkitRelativePath;
+            const folderName = fullPath.split('/')[0];
+            
+            // Update display
+            document.getElementById('selectedFolderDisplay').textContent = `Selected: ${folderName} (${files.length} files)`;
+            document.getElementById('selectedFolderDisplay').style.color = '#059669';
+            
+            // Auto-discover samples from selected files
+            autoDiscoverFromFiles();
+        }
+
+        function autoDiscoverFromFiles() {
+            if (selectedFiles.length === 0) {
+                showStatus('No folder selected', 'error');
+                return;
+            }
+
+            // Extract sample IDs from selected files with specified patterns
+            const sampleIds = new Set();
+            
+            // Look for files ending with _orig.jpg
+            // Support both old format (without _rot) and new format (with _rot suffix)
+            const origPattern = /(.+)_orig\.jpg$/;
+            
+            console.log('Selected files:', selectedFiles.map(f => f.name));
+            
+            selectedFiles.forEach(file => {
+                const fileName = file.name;
+                console.log('Checking file:', fileName);
+                
+                const match = fileName.match(origPattern);
+                if (match) {
+                    const sampleId = match[1]; // Everything before _orig.jpg
+                    console.log(`Found sample ID: ${sampleId}`);
+                    sampleIds.add(sampleId);
+                }
+            });
+
+            if (sampleIds.size === 0) {
+                // Show detailed error with file list
+                const fileList = selectedFiles.map(f => f.name).slice(0, 10).join(', ');
+                const truncated = selectedFiles.length > 10 ? '...' : '';
+                showStatus(`No valid sample files found. Found files: ${fileList}${truncated}. Expected patterns: sampleID_orig.jpg, sampleID_edit.jpg, sampleID_reason.txt (supports both old format and new format with _rot suffix)`, 'error');
+                return;
+            }
+
+            // Sort sample IDs naturally
+            const sortedIds = Array.from(sampleIds).sort();
+            
+            document.getElementById('sampleIds').value = sortedIds.join(', ');
+            showStatus(`Found ${sortedIds.length} samples in selected folder (supports both old and new ID formats with _rot suffix)`, 'success');
+            setTimeout(hideStatus, 3000);
+        }
+
+        function autoDiscoverSamples() {
+            autoDiscoverFromFiles();
+        }
+
+
+
+        function loadResults() {
+            const sampleIdsText = document.getElementById('sampleIds').value.trim();
+
+            if (selectedFiles.length === 0) {
+                showStatus('Please select a folder first', 'error');
+                return;
+            }
+
+            if (!sampleIdsText) {
+                showStatus('Please specify sample IDs or click "Choose Folder" to auto-discover', 'error');
+                return;
+            }
+
+            showStatus('Loading results...', 'loading');
+
+            try {
+                // Parse sample IDs
+                const sampleIds = sampleIdsText.split(',')
+                    .map(id => id.trim())
+                    .filter(id => id.length > 0);
+
+                if (sampleIds.length === 0) {
+                    throw new Error('No valid sample IDs found');
+                }
+
+                // Create result objects using selected files
+                const results = [];
+                
+                for (const sampleId of sampleIds) {
+                    // Find files for this sample ID with specified patterns
+                    // Support both old format (without _rot) and new format (with _rot suffix)
+                    let origFile = selectedFiles.find(f => f.name === `${sampleId}_orig.jpg`);
+                    let editFile = selectedFiles.find(f => f.name === `${sampleId}_edit.jpg`);
+                    let reasonFile = selectedFiles.find(f => f.name === `${sampleId}_reason.txt`);
+                    
+                    // If files not found and sampleId contains _rot suffix, try without the suffix
+                    if (!origFile && !editFile && sampleId.includes('_rot')) {
+                        const baseId = sampleId.replace(/_rot[\d.]+$/, ''); // Remove _rot and following number
+                        origFile = selectedFiles.find(f => f.name === `${baseId}_orig.jpg`);
+                        editFile = selectedFiles.find(f => f.name === `${baseId}_edit.jpg`);
+                        reasonFile = selectedFiles.find(f => f.name === `${baseId}_reason.txt`);
+                    }
+                    
+                    // If files still not found and sampleId doesn't have _rot suffix, 
+                    // try to find files with _rot suffix variations
+                    if (!origFile && !editFile && !sampleId.includes('_rot')) {
+                        const rotFiles = selectedFiles.filter(f => f.name.startsWith(`${sampleId}_rot`) && f.name.endsWith('_orig.jpg'));
+                        if (rotFiles.length > 0) {
+                            const rotId = rotFiles[0].name.replace('_orig.jpg', '');
+                            origFile = selectedFiles.find(f => f.name === `${rotId}_orig.jpg`);
+                            editFile = selectedFiles.find(f => f.name === `${rotId}_edit.jpg`);
+                            reasonFile = selectedFiles.find(f => f.name === `${rotId}_reason.txt`);
+                        }
+                    }
+                    
+                    if (origFile || editFile) { // At least one image should exist
+                        results.push({
+                            id: sampleId,
+                            origPath: origFile ? URL.createObjectURL(origFile) : null,
+                            editPath: editFile ? URL.createObjectURL(editFile) : null,
+                            reasonFile: reasonFile,
+                            reason: '' // Will be loaded separately
+                        });
+                    }
+                }
+
+                currentResults = results;
+                displayResults(results);
+                showStatus(`Successfully loaded ${results.length} samples`, 'success');
+                setTimeout(hideStatus, 3000);
+
+            } catch (error) {
+                showStatus(`Error loading results: ${error.message}`, 'error');
+            }
+        }
+
+        function displayResults(results) {
+            const statsHtml = `
+                <div class="stats">
+                    <div class="stats-number">${results.length}</div>
+                    <div class="stats-label">Total Samples</div>
+                </div>
+            `;
+
+            const resultsHtml = results.map(sample => {
+                // Truncate very long IDs for display, but keep full ID in tooltip
+                const displayId = sample.id.length > 15 ? 
+                    `${sample.id.substring(0, 12)}...` : 
+                    sample.id;
+                
+                return `
+                <div class="sample-card">
+                    <div class="sample-header">
+                        <div class="sample-id" title="Full ID: ${sample.id}">Sample ${displayId}</div>
+                        <button class="btn" onclick="removeSample('${sample.id}')">Remove</button>
+                    </div>
+                    <div class="image-container">
+                        <div class="image-wrapper" onclick="openModal('${sample.origPath || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmY3ODc4Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPk5vdCBGb3VuZDwvdGV4dD48L3N2Zz4='}')">
+                            <img src="${sample.origPath || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmY3ODc4Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPk5vdCBGb3VuZDwvdGV4dD48L3N2Zz4='}" alt="Original ${sample.id}">
+                            <div class="image-label">Original</div>
+                        </div>
+                        <div class="image-wrapper" onclick="openModal('${sample.editPath || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmY3ODc4Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPk5vdCBGb3VuZDwvdGV4dD48L3N2Zz4='}')">
+                            <img src="${sample.editPath || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZmY3ODc4Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPk5vdCBGb3VuZDwvdGV4dD48L3N2Zz4='}" alt="Edited ${sample.id}">
+                            <div class="image-label">Edited</div>
+                        </div>
+                    </div>
+                    <div class="reason-container">
+                        <div class="reason-title">🎯 Editing Reason</div>
+                        <textarea class="reason-input" 
+                                  id="reason-${sample.id}" 
+                                  placeholder="Load reason from file or enter manually..."
+                                  onchange="updateSampleReason('${sample.id}', this.value)"></textarea>
+                        <div style="margin-top: 8px;">
+                            <input type="file" 
+                                   accept=".txt" 
+                                   onchange="loadReasonFile('${sample.id}', this)" 
+                                   style="font-size: 12px;">
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            document.getElementById('statsContainer').innerHTML = statsHtml;
+            document.getElementById('resultsContainer').innerHTML = `
+                <div class="results-grid">
+                    ${resultsHtml}
+                </div>
+            `;
+
+            // Load reason texts from files
+            results.forEach(sample => {
+                if (sample.reasonFile) {
+                    loadReasonFromFile(sample.id, sample.reasonFile);
+                }
+            });
+        }
+
+        function loadReasonFromFile(sampleId, reasonFile) {
+            if (!reasonFile) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const content = e.target.result;
+                const textarea = document.getElementById(`reason-${sampleId}`);
+                if (textarea) {
+                    textarea.value = content;
+                    updateSampleReason(sampleId, content);
+                }
+            };
+            reader.readAsText(reasonFile);
+        }
+
+        function updateSampleReason(sampleId, reason) {
+            const sample = currentResults.find(s => s.id === sampleId);
+            if (sample) {
+                sample.reason = reason;
+            }
+        }
+
+        function loadReasonFile(sampleId, fileInput) {
+            const file = fileInput.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const content = e.target.result;
+                    document.getElementById(`reason-${sampleId}`).value = content;
+                    updateSampleReason(sampleId, content);
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        function addNewSample() {
+            const sampleId = prompt('Enter new sample ID (e.g., 000000123456):');
+            if (sampleId && sampleId.trim()) {
+                const currentIds = document.getElementById('sampleIds').value;
+                const newIds = currentIds ? `${currentIds}, ${sampleId.trim()}` : sampleId.trim();
+                document.getElementById('sampleIds').value = newIds;
+                
+                if (selectedFiles.length > 0) {
+                    loadResults();
+                }
+            }
+        }
+
+        function removeSample(sampleId) {
+            currentResults = currentResults.filter(s => s.id !== sampleId);
+            
+            // Update the sample IDs input
+            const remainingIds = currentResults.map(s => s.id).join(', ');
+            document.getElementById('sampleIds').value = remainingIds;
+            
+            displayResults(currentResults);
+            
+            // Update stats
+            if (currentResults.length === 0) {
+                document.getElementById('statsContainer').innerHTML = '';
+            }
+        }
+
+        function clearResults() {
+            if (confirm('Are you sure you want to clear all results?')) {
+                currentResults = [];
+                document.getElementById('sampleIds').value = '';
+                document.getElementById('resultsContainer').innerHTML = '';
+                document.getElementById('statsContainer').innerHTML = '';
+                showStatus('Results cleared', 'success');
+                setTimeout(hideStatus, 2000);
+            }
+        }
+
+        function openModal(imagePath) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.style.display = 'block';
+            modalImg.src = imagePath;
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside the image
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Page load initialization
+        window.onload = function() {
+            // No auto-loading needed, user must select folder first
+            console.log('PhotoFramer Results Visualizer loaded. Please select a folder to begin.');
+        };
+    </script>
+</body>
+</html> 

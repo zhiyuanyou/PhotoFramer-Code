@@ -1,0 +1,133 @@
+server:
+  host: "0.0.0.0"
+  port: 10086
+  share: false  # Set to true for public sharing via gradio.app
+  debug: false
+  show_error: true
+  auth: null  # Set to ["username", "password"] for authentication
+
+models:
+  base_model: "../ModelZoo/BAGEL-7B-MoT/"
+  checkpoint: "../ModelZoo/PhotoFramer-preview/"
+
+prompts:
+  templates:
+    ## for distinct prompts
+    # Shift: "Shift to improve the overall look."
+    # ZoomIn: "Zoom in to make the image more appealing."
+    # AutoStatic: "Enhance the composition by shift or zoom-in refinement."
+    # ViewChange: "Change the viewpoint for a better framing."
+    # AutoDynamic: "Capture with a more attractive composition."
+    ## for diverse prompts
+    Shift: "Shift the framing of this scene to improve its overall composition."
+    ZoomIn: "Zoom in the framing of this scene to improve its overall composition."
+    AutoStatic: "Refine the composition through shift or zoom-in adjustments."
+    ViewChange: "Change the viewpoint of this scene to improve its overall composition."
+    AutoDynamic: "Capture the scene with better composition."
+  default: "AutoStatic"
+
+inference:
+  defaults:
+    resolution: 512       # Base resolution (512 or 1024). Use 'free' to keep original size
+    num_timesteps: 30
+    cfg_text_scale: 4.0
+    cfg_img_scale: 1.5
+    cfg_type: "serial_text_img"
+    temperature: 0.3
+    timestep_shift: 3.0
+    seed: 131
+    use_vit: true
+  
+  ranges:
+    resolution:
+      options: [512, 1024, "free"]  # Available base resolutions; 'free' keeps original size
+    num_timesteps:
+      min: 10
+      max: 100
+      step: 5
+    cfg_text_scale:
+      min: 1.0
+      max: 15.0
+      step: 0.5
+    cfg_img_scale:
+      min: 0.0
+      max: 3.0
+      step: 0.1
+    temperature:
+      min: 0.1
+      max: 1.0
+      step: 0.1
+    timestep_shift:
+      min: 1.0
+      max: 5.0
+      step: 0.5
+
+  cfg_types:
+    - "parallel"
+    - "serial_text_img"
+
+  cfg_interval: [0.4, 1.0]
+  cfg_renorm_min: 0.0
+  cfg_renorm_type: "text_channel"
+
+ui:
+  theme: "soft"
+  max_width: 1400
+  image_height: 512
+  
+  # Example images (add paths to example images)
+  examples: []
+    # - ["/path/to/example1.jpg", "Shift", "", "BAGEL-7B-MoT", "Checkpoint 58k"]
+    # - ["/path/to/example2.jpg", "Zoom In", "", "BAGEL-7B-MoT", "Checkpoint 58k"]
+  
+  # Advanced parameters visibility
+  show_advanced_by_default: false
+
+performance:
+  # CUDA settings
+  cuda_device: 0
+  
+  # Memory optimization
+  enable_amp: true  # Use automatic mixed precision
+  max_memory_usage: 0.9  # Max fraction of GPU memory to use
+  
+  # Model loading
+  lazy_loading: true  # Load models only when needed
+  cache_models: true  # Keep models in memory
+  
+  # Image processing
+  stride: 16  # Image resize stride
+
+# Logging Configuration
+logging:
+  level: "INFO"  # Options: "DEBUG", "INFO", "WARNING", "ERROR"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  log_to_file: false
+  log_file: "bagel_demo.log"
+
+# Security Configuration
+security:
+  # File upload restrictions
+  max_file_size_mb: 50
+  allowed_extensions:
+    - ".jpg"
+    - ".jpeg" 
+    - ".png"
+    - ".bmp"
+    - ".webp"
+  
+  # Rate limiting (requests per minute)
+  rate_limit: 30  # Lower rate limit for heavier inference
+  
+  # CORS settings
+  cors_allow_origins:
+    - "*"
+
+# Paths Configuration
+paths:
+  # Model paths
+  model_zoo: "../ModelZoo/"
+  results_dir: "gradio_results/"
+  
+  # Cache directory
+  cache_dir: "gradio_cache/"

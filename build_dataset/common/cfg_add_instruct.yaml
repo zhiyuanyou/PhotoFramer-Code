@@ -1,0 +1,153 @@
+zoomin:
+    GAIC: 
+        train:
+            inst_dir: /mnt/localssd/Data-IAA/GAIC/instruct_zoomin_texts
+            meta_path: /mnt/localssd/Data-IAA/GAIC/metas/train_zoomin_4k.json
+            save_path: /mnt/localssd/Data-IAA/GAIC/metas/train_zoomin_instruct_4k.json
+        test:
+            inst_dir: /mnt/localssd/Data-IAA/GAIC/instruct_zoomin_texts
+            meta_path: /mnt/localssd/Data-IAA/GAIC/metas/test_zoomin_327.json
+            save_path: /mnt/localssd/Data-IAA/GAIC/metas/test_zoomin_instruct_327.json
+    CPC: 
+        train:
+            inst_dir: /mnt/localssd/Data-IAA/CPC/instruct_zoomin_texts
+            meta_path: /mnt/localssd/Data-IAA/CPC/metas/train_zoomin_5k.json
+            save_path: /mnt/localssd/Data-IAA/CPC/metas/train_zoomin_instruct_5k.json
+        test:
+            inst_dir: /mnt/localssd/Data-IAA/CPC/instruct_zoomin_texts
+            meta_path: /mnt/localssd/Data-IAA/CPC/metas/test_zoomin_664.json
+            save_path: /mnt/localssd/Data-IAA/CPC/metas/test_zoomin_instruct_664.json
+    FlickrCrop: 
+        train:
+            inst_dir: /mnt/localssd/Data-IAA/FlickrCrop/instruct_zoomin_texts
+            meta_path: /mnt/localssd/Data-IAA/FlickrCrop/metas/train_zoomin_110.json
+            save_path: /mnt/localssd/Data-IAA/FlickrCrop/metas/train_zoomin_instruct_110.json
+    SACD: 
+        train:
+            inst_dir: /mnt/localssd/Data-IAA/SACD/instruct_zoomin_texts
+            meta_path: /mnt/localssd/Data-IAA/SACD/metas/train_zoomin_813.json
+            save_path: /mnt/localssd/Data-IAA/SACD/metas/train_zoomin_instruct_813.json
+        test:
+            inst_dir: /mnt/localssd/Data-IAA/SACD/instruct_zoomin_texts
+            meta_path: /mnt/localssd/Data-IAA/SACD/metas/test_zoomin_70.json
+            save_path: /mnt/localssd/Data-IAA/SACD/metas/test_zoomin_instruct_70.json
+    FLMS: 
+        train:
+            inst_dir: /mnt/localssd/Data-IAA/FLMS/instruct_zoomin_texts
+            meta_path: /mnt/localssd/Data-IAA/FLMS/metas/train_zoomin_686.json
+            save_path: /mnt/localssd/Data-IAA/FLMS/metas/train_zoomin_instruct_686.json
+    CUHKCrop: 
+        train:
+            inst_dir: /mnt/localssd/Data-IAA/CUHKCrop/instruct_zoomin_texts
+            meta_path: /mnt/localssd/Data-IAA/CUHKCrop/metas/train_zoomin_51.json
+            save_path: /mnt/localssd/Data-IAA/CUHKCrop/metas/train_zoomin_instruct_51.json
+
+shift:
+    GAIC: 
+        train:
+            inst_dir: /mnt/localssd/Data-IAA/GAIC/instruct_shift_texts
+            meta_path: /mnt/localssd/Data-IAA/GAIC/metas/train_shift_rotate_73k.json
+            save_path: /mnt/localssd/Data-IAA/GAIC/metas/train_shift_rotate_instruct_73k.json
+        test:
+            inst_dir: /mnt/localssd/Data-IAA/GAIC/instruct_shift_texts
+            # meta_path: /mnt/localssd/Data-IAA/GAIC/metas/test_shift_rotate_mergelq_5k.json
+            # save_path: /mnt/localssd/Data-IAA/GAIC/metas/test_shift_rotate_instruct_mergelq_5k.json
+            # meta_path: /mnt/localssd/Data-IAA/GAIC/metas/test_shift_rotate_mergelqless2_2k.json
+            # save_path: /mnt/localssd/Data-IAA/GAIC/metas/test_shift_rotate_instruct_mergelqless2_2k.json
+            meta_path: /mnt/localssd/Data-IAA/GAIC/metas/test_shift_rotate_mergelqworst2_377.json
+            save_path: /mnt/localssd/Data-IAA/GAIC/metas/test_shift_rotate_instruct_mergelqworst2_377.json
+    CPC: 
+        train:
+            inst_dir: /mnt/localssd/Data-IAA/CPC/instruct_shift_texts
+            meta_path: /mnt/localssd/Data-IAA/CPC/metas/train_shift_rotate_clip0.8_dino0.6_80k.json
+            save_path: /mnt/localssd/Data-IAA/CPC/metas/train_shift_rotate_instruct_80k.json
+        test:
+            inst_dir: /mnt/localssd/Data-IAA/CPC/instruct_shift_texts
+            # meta_path: /mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_clip0.8_dino0.6_mergelq_6k.json
+            # save_path: /mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_instruct_clip0.8_dino0.6_mergelq_6k.json
+            # meta_path: /mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_clip0.8_dino0.6_mergelqless2_3k.json
+            # save_path: /mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_instruct_clip0.8_dino0.6_mergelqless2_3k.json
+            meta_path: /mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_mergelqworst1_648.json
+            save_path: /mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_instruct_mergelqworst1_648.json
+    FlickrCrop: 
+        train:
+            inst_dir: /mnt/localssd/Data-IAA/FlickrCrop/instruct_shift_texts
+            meta_path: /mnt/localssd/Data-IAA/FlickrCrop/metas/train_shift_rotate_487.json
+            save_path: /mnt/localssd/Data-IAA/FlickrCrop/metas/train_shift_rotate_instruct_487.json
+
+viewchange:
+    DL3DV:
+        train:
+            inst_dir: /mnt/localssd/Data-IAA/DL3DV/instruct_viewchange_texts
+            meta_path: /mnt/localssd/Data-IAA/DL3DV/metas/train_viewchange_14k.json
+            save_path: /mnt/localssd/Data-IAA/DL3DV/metas/train_viewchange_instruct_14k.json
+        test:
+            inst_dir: /mnt/localssd/Data-IAA/DL3DV/instruct_viewchange_texts
+            meta_path: /mnt/localssd/Data-IAA/DL3DV/metas/test_viewchange_1k.json
+            save_path: /mnt/localssd/Data-IAA/DL3DV/metas/test_viewchange_instruct_1k.json
+    Unsplash:
+        train:
+            inst_dir: /mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/instruct_viewchange_texts
+            meta_path: /mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_filter_ir_10k.json
+            save_path: /mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_instruct_filter_ir_10k.json
+        test:
+            inst_dir: /mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/instruct_viewchange_texts
+            meta_path: /mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/test_viewchange_filter_ir_1k.json
+            save_path: /mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/test_viewchange_instruct_filter_ir_1k.json
+    NextCam:
+        train:
+            inst_dir: /mnt/localssd/Data-IAA/NextCam/results_reverse/checkpoint-0020000-ema/instruct_viewchange_texts
+            meta_path: /mnt/localssd/Data-IAA/NextCam/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_filter_ir_6k.json
+            save_path: /mnt/localssd/Data-IAA/NextCam/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_instruct_filter_ir_6k.json
+        test:
+            inst_dir: /mnt/localssd/Data-IAA/NextCam/results_reverse/checkpoint-0020000-ema/instruct_viewchange_texts
+            meta_path: /mnt/localssd/Data-IAA/NextCam/results_reverse/checkpoint-0020000-ema/metas/test_viewchange_filter_ir_719.json
+            save_path: /mnt/localssd/Data-IAA/NextCam/results_reverse/checkpoint-0020000-ema/metas/test_viewchange_instruct_filter_ir_719.json
+
+viewchange_reverse:
+    DL3DV:
+        train:
+            inst_dir: /mnt/localssd/Data-IAA/DL3DV/instruct_viewchange_reverse_texts
+            meta_path: /mnt/localssd/Data-IAA/DL3DV/metas/train_viewchange_reverse_14k.json
+            save_path: /mnt/localssd/Data-IAA/DL3DV/metas/train_viewchange_reverse_instruct_14k.json
+        test:
+            inst_dir: /mnt/localssd/Data-IAA/DL3DV/instruct_viewchange_reverse_texts
+            meta_path: /mnt/localssd/Data-IAA/DL3DV/metas/test_viewchange_reverse_348.json
+            save_path: /mnt/localssd/Data-IAA/DL3DV/metas/test_viewchange_reverse_instruct_348.json
+
+good:
+  GAIC_shift:
+    train:
+        inst_dir: /mnt/localssd/Data-IAA/GAIC/instruct_shift_good_texts
+        meta_path: /mnt/localssd/Data-IAA/GAIC/metas/train_shift_rotate_good_7k.json
+        save_path: /mnt/localssd/Data-IAA/GAIC/metas/train_shift_rotate_good_instruct_7k.json
+  CPC_shift:
+    train:
+        inst_dir: /mnt/localssd/Data-IAA/CPC/instruct_shift_good_texts
+        meta_path: /mnt/localssd/Data-IAA/CPC/metas/train_shift_rotate_clip0.8_dino0.6_good_8k.json
+        save_path: /mnt/localssd/Data-IAA/CPC/metas/train_shift_rotate_good_instruct_8k.json
+  GAIC_zoomin:
+    train:
+        inst_dir: /mnt/localssd/Data-IAA/GAIC/instruct_zoomin_good_texts
+        meta_path: /mnt/localssd/Data-IAA/GAIC/metas/train_zoomin_good_383.json
+        save_path: /mnt/localssd/Data-IAA/GAIC/metas/train_zoomin_good_instruct_383.json
+  CPC_zoomin:
+    train:
+        inst_dir: /mnt/localssd/Data-IAA/CPC/instruct_zoomin_good_texts
+        meta_path: /mnt/localssd/Data-IAA/CPC/metas/train_zoomin_good_565.json
+        save_path: /mnt/localssd/Data-IAA/CPC/metas/train_zoomin_good_instruct_565.json
+  SACD_zoomin:
+    train:
+        inst_dir: /mnt/localssd/Data-IAA/SACD/instruct_zoomin_good_texts
+        meta_path: /mnt/localssd/Data-IAA/SACD/metas/train_zoomin_good_81.json
+        save_path: /mnt/localssd/Data-IAA/SACD/metas/train_zoomin_good_instruct_81.json
+  Unsplash_viewchange:
+    train:
+        inst_dir: /mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/instruct_viewchange_good_texts
+        meta_path: /mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_filter_ir_good_1k.json
+        save_path: /mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_filter_ir_good_instruct_1k.json
+  NextCam_viewchange:
+    train:
+        inst_dir: /mnt/localssd/Data-IAA/NextCam/results_reverse/checkpoint-0020000-ema/instruct_viewchange_good_texts
+        meta_path: /mnt/localssd/Data-IAA/NextCam/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_filter_ir_good_647.json
+        save_path: /mnt/localssd/Data-IAA/NextCam/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_filter_ir_good_instruct_647.json

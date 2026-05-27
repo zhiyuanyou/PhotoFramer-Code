@@ -1,0 +1,32 @@
+shift:
+  json_paths:
+    - /mnt/localssd/Data-IAA/GAIC/metas/test_shift_rotate_instruct_mergelq_5k.json
+    - /mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_instruct_clip0.8_dino0.6_mergelq_6k.json
+  orig_dirs:
+    - /mnt/localssd/Data-IAA/GAIC/crops_x4_rotate
+    - /mnt/localssd/Data-IAA/CPC/crops_x4_rotate
+  output_dirs:
+    - /mnt/localssd/ComBagel/results/shift_153k_zoomin_11kx5/infer/checkpoint-0024500-ema/GAIC_shift
+    - /mnt/localssd/ComBagel/results/shift_153k_zoomin_11kx5/infer/checkpoint-0024500-ema/CPC_shift
+  num_samples: [100, 100]
+  instruction: "Capture the scene with better composition."
+
+zoomin:
+  json_paths:
+    - /mnt/localssd/Data-IAA/GAIC/metas/test_zoomin_instruct_327.json
+    - /mnt/localssd/Data-IAA/CPC/metas/test_zoomin_instruct_664.json
+    - /mnt/localssd/Data-IAA/SACD/metas/test_zoomin_instruct_70.json
+  orig_dirs:
+    - /mnt/localssd/Data-IAA/GAIC/SR/results_x4
+    - /mnt/localssd/Data-IAA/CPC/SR/results_x4
+    - /mnt/localssd/Data-IAA/SACD/SR/results_x4
+  output_dirs:
+    - /mnt/localssd/ComBagel/results/shift_153k_zoomin_11kx5/infer/checkpoint-0024500-ema/GAIC_zoomin
+    - /mnt/localssd/ComBagel/results/shift_153k_zoomin_11kx5/infer/checkpoint-0024500-ema/CPC_zoomin
+    - /mnt/localssd/ComBagel/results/shift_153k_zoomin_11kx5/infer/checkpoint-0024500-ema/SACD_zoomin
+  num_samples: [100, 100, 100]
+  instruction: "Capture the scene with better composition."
+
+pretrained_path: /mnt/localssd/ModelZoo/AR/BAGEL-7B-MoT
+model_path: /mnt/localssd/ComBagel/results/shift_153k_zoomin_11kx5/checkpoints/checkpoint-0024500
+resume_from_ema: True

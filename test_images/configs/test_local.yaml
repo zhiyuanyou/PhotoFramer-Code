@@ -1,0 +1,34 @@
+shift:
+  json_paths:
+    - test_images/test_shift.json
+  orig_dirs:
+    - test_images/shift_samples
+  output_dirs:
+    - test_images/results/shift
+  num_samples: [null]
+  instruction: "Shift the framing of this scene to improve its overall composition."
+
+zoomin:
+  json_paths:
+    - test_images/test_zoomin.json
+  orig_dirs:
+    - test_images/zoomin_samples
+  output_dirs:
+    - test_images/results/zoomin
+  num_samples: [null]
+  instruction: "Zoom in the framing of this scene to improve its overall composition."
+
+viewchange:
+  json_paths:
+    - test_images/test_viewchange.json
+  orig_dirs:
+    - test_images/viewchange_samples
+  output_dirs:
+    - test_images/results/viewchange
+  num_samples: [null]
+  instruction: "Change the viewpoint of this scene to improve its overall composition."
+
+pretrained_path: ModelZoo/BAGEL-7B-MoT
+model_path: ModelZoo/PhotoFramer-preview
+resume_from_ema: true
+seed: 131

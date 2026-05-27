@@ -1,0 +1,80 @@
+zoomin_dataset:
+  dataset_class: composition
+  dataset_type: zoomin
+  image_transform_args:
+    image_stride: 16
+    max_image_size: 1024
+    min_image_size: 512
+  vit_image_transform_args:
+    image_stride: 14
+    max_image_size: 518
+    min_image_size: 224
+  is_mandatory: true
+  img_dir_2:  # Zoom-in images
+    - /mnt/localssd/Data-IAA/GAIC/crops_x4_rotate
+    - /mnt/localssd/Data-IAA/CPC/crops_x4_rotate
+    - /mnt/localssd/Data-IAA/FlickrCrop/crops_x4_zoomin
+    - /mnt/localssd/Data-IAA/SACD/crops_x4
+    - /mnt/localssd/Data-IAA/CUHKCrop/crops_x4
+    - /mnt/localssd/Data-IAA/FLMS/crops_x4
+  img_dir_1:  # Original images
+    - /mnt/localssd/Data-IAA/GAIC/SR/results_x4
+    - /mnt/localssd/Data-IAA/CPC/SR/results_x4
+    - /mnt/localssd/Data-IAA/FlickrCrop/SR/results_x4
+    - /mnt/localssd/Data-IAA/SACD/SR/results_x4
+    - /mnt/localssd/Data-IAA/CUHKCrop/SR/results_x4
+    - /mnt/localssd/Data-IAA/FLMS/SR/results_x4
+  json_path: 
+    - /mnt/localssd/Data-IAA/GAIC/metas/train_zoomin_instruct_4k.json
+    - /mnt/localssd/Data-IAA/CPC/metas/train_zoomin_instruct_5k.json
+    - /mnt/localssd/Data-IAA/FlickrCrop/metas/train_zoomin_instruct_110.json
+    - /mnt/localssd/Data-IAA/SACD/metas/train_zoomin_instruct_813.json
+    - /mnt/localssd/Data-IAA/CUHKCrop/metas/train_zoomin_instruct_51.json
+    - /mnt/localssd/Data-IAA/FLMS/metas/train_zoomin_instruct_686.json
+  sr_scale: 4
+  resolution: 512
+  weight: 1
+
+shift_dataset:
+  dataset_class: composition
+  dataset_type: shift
+  image_transform_args:
+    image_stride: 16
+    max_image_size: 1024
+    min_image_size: 512
+  vit_image_transform_args:
+    image_stride: 14
+    max_image_size: 518
+    min_image_size: 224
+  is_mandatory: true
+  img_dir_1:  # Cropped images
+    - /mnt/localssd/Data-IAA/GAIC/crops_x4_rotate
+    - /mnt/localssd/Data-IAA/CPC/crops_x4_rotate
+    - /mnt/localssd/Data-IAA/FlickrCrop/crops_x4_rotate
+  json_path: 
+    - /mnt/localssd/Data-IAA/GAIC/metas/train_shift_rotate_instruct_73k.json
+    - /mnt/localssd/Data-IAA/CPC/metas/train_shift_rotate_instruct_80k.json
+    - /mnt/localssd/Data-IAA/FlickrCrop/metas/train_shift_rotate_instruct_487.json
+  resolution: 512
+  weight: 1
+
+viewchange_dataset:
+  dataset_class: composition
+  dataset_type: viewchange
+  image_transform_args:
+    image_stride: 16
+    max_image_size: 1024
+    min_image_size: 512
+  vit_image_transform_args:
+    image_stride: 14
+    max_image_size: 518
+    min_image_size: 224
+  is_mandatory: true
+  img_dir_2:  # Refined images (by ComBagel shift / zoomin) in DL3DV
+    - /mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg_good_refine
+  img_dir_1:  # Original images in DL3DV
+    - /mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg
+  json_path: 
+    - /mnt/localssd/Data-IAA/DL3DV/metas/train_viewchange_refine_instruct_14k.json
+  resolution: 512
+  weight: 1
