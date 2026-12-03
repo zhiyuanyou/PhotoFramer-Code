@@ -267,6 +267,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--config", type=str, default="cfg_label_text.yaml")
 parser.add_argument("--mode", type=str, default=None)
 parser.add_argument("--dataset", type=str, default=None)
+parser.add_argument("--model-path", default="/mnt/localssd/ModelZoo/VLM/Qwen2.5-VL-32B-Instruct")
 
 
 if __name__ == "__main__":
@@ -298,7 +299,7 @@ if __name__ == "__main__":
             data.update(json.load(f))
     print(f"Loaded {len(data)} images with multiple ratios")
 
-    model_path = "/mnt/localssd/ModelZoo/VLM/Qwen2.5-VL-32B-Instruct"    
+    model_path = args.model_path
     num_gpus = torch.cuda.device_count()
     print(f"Found {num_gpus} GPUs available")
     resolution = 512

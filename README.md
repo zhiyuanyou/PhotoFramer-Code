@@ -63,17 +63,48 @@ pip install flash_attn==2.5.8 --no-build-isolation
 ```
 
 
+## Datasets
+
+Download the Shift and Zoom-in archives from [Datasets-PhotoFramer](https://huggingface.co/datasets/zhiyuanyou/Datasets-PhotoFramer).
+
+See the dataset construction overview in [English](build_dataset/README.md) or [中文](build_dataset/README_ZN.md).
+
+Follow the [Shift and Zoom-in dataset build guide](build_dataset/REPRODUCE_SHIFT_ZOOMIN.md) to download the upstream annotations and the released 4× images, build image pairs, and generate training instructions.
+
+The [Viewchange workflow](build_dataset/REPRODUCE_VIEWCHANGE.md) is documented as a research reference.
+
 ## 💪🏻 Training & Inference
-
-### Datasets
-
-We first release the dataset construction scripts in [build_dataset](./build_dataset).
-
-Please note that these scripts are still rough and are mainly intended for users who would like to construct their own training datasets. We will further clean up and reorganize them in future updates.
 
 ### Training
 
-We will update this part after we release the training datasets.
+The training setup requires **at least 8 NVIDIA A100 GPUs**. The [launcher](scripts/finetune_unified.sh) uses one node, one process per GPU, and a single FSDP replica sharded across all selected GPUs.
+
+1. Complete the environment setup above and download the pretrained BAGEL-7B-MoT weights.
+2. Build the Shift and Zoom-in training manifests. In [`train_shift_zoomin.yaml`](data/configs/train_shift_zoomin.yaml), set `json_path` to the generated manifests and `img_dir_1` and `img_dir_2` to their image roots. For Shift, set `img_dir_1` to the crop directory. For Zoom-in, set `img_dir_1` to the 4× image root and `img_dir_2` to the target crop directory. Keep each list aligned by dataset.
+3. Launch training from the repository root.
+
+   ```bash
+   CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 \
+     NUM_GPUS=8 \
+     DATASET_CONFIG=data/configs/train_shift_zoomin.yaml \
+     MODEL_PATH=./ModelZoo/BAGEL-7B-MoT \
+     RESULTS_DIR=./results/shift_zoomin \
+     bash scripts/finetune_unified.sh
+   ```
+
+| Launcher parameter | Default | Purpose |
+| --- | --- | --- |
+| `NUM_GPUS` | `8` | Sets both the number of local processes and the FSDP shard count. Match it to the number of visible GPUs. |
+| `DATASET_CONFIG` | `data/configs/train_shift_zoomin.yaml` | Dataset YAML with the manifests and image roots. |
+| `MODEL_PATH` | `ModelZoo/BAGEL-7B-MoT` | Local BAGEL model directory used to load the model configuration and assets. |
+| `RESUME_FROM` | `$MODEL_PATH` | Directory containing the EMA weights used for initialization. The launcher starts a fresh fine-tuning run with model weights only. |
+| `RESULTS_DIR` | `results/shift_zoomin` | Directory for logs and the saved dataset configuration. |
+| `CHECKPOINT_DIR` | `$RESULTS_DIR/checkpoints` | Directory for saved checkpoints. |
+| `MASTER_PORT` | `29500` | Local rendezvous port. Change it if another job uses the same port. |
+| `LR` | `2e-5` | Learning rate. |
+| `NUM_WORKERS` | `4` | DataLoader workers per process. |
+
+The launcher saves a checkpoint at step 10 and then every 500 steps.
 
 ### Inference
 
