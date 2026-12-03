@@ -1,29 +1,41 @@
-# CUHKCrop 数据集构建
+# Build the CUHKCrop dataset
 
-## 输入和运行顺序
+[English](README.md) · [中文](README_ZN.md)
 
-原图和超分图分别来自 `Datasets-PhotoFramer/CUHKCrop/images/` 与 `results_x4/`。当前数据包中的 `texts/` 是逐图文本。训练指令是下游以图对为单位生成的 JSON。原始标注以及新生成的 `metas/` 和裁剪目录需另行指定。
+Complete steps 1 and 2 of the [reproduction guide](../../REPRODUCE_SHIFT_ZOOMIN.md) to download the archives and annotations, set `CODE` and `DATA`, and configure script paths. Run the commands below from the repository root.
 
-从本目录运行 `python scripts/runNN_….py`。编号按处理阶段排列；有分支时只运行所需分支。脚本保留历史服务器路径及按样本数命名的默认清单。运行前应将输入、输出目录和清单名对齐到本次实际产物。含相对路径的脚本按运行时的工作目录解析。使用本地模型的步骤需要对应权重与 GPU，使用 API 的步骤需要配置服务和凭据。
+## Build crops and pair manifests
 
-| 脚本 | 输入与产物 |
+1. Put `Cropping parameters.txt` in the CUHKCrop build directory. Set `run01`'s TXT and image paths. It writes `cuhk_crop_with_class.json` beside the TXT.
+2. Set `run02`'s `input_json_path` to that JSON. Set `run03`'s `json_path` to the `boxes_zoomin_small0.5_*.json` written by `run02`. Both `run03` and `run04` should use the same `crops_x4/`.
+
+   ```bash
+   s="$CODE/CUHKCrop/scripts"
+   python "$s/run01_parse_crop_txt.py"
+   python "$s/run02_create_image_box_pairs.py"
+   python "$s/run03_crop_imgs.py"
+   python "$s/run04_create_zoomin_pairs.py"
+   ```
+
+   Use the generated `train_zoomin_*.json` for labeling.
+
+After building the pairs, return to [step 4 of the reproduction guide](../../REPRODUCE_SHIFT_ZOOMIN.md#4-generate-and-merge-pair-instructions) to label and merge the editing instructions.
+
+## Script reference
+
+| Script | Inputs and outputs |
 | --- | --- |
-| [`run01_parse_crop_txt.py`](scripts/run01_parse_crop_txt.py) | 从 `Cropping parameters.txt` 提取图片类别和裁剪框，输出 `cuhk_crop_with_class.json`。 |
-| [`run02_create_image_box_pairs.py`](scripts/run02_create_image_box_pairs.py) | 按图片尺寸推导同宽高比的大框，筛选小框面积低于大框 50% 的候选，输出 `boxes_zoomin_small0.5_*.json`。 |
-| [`run03_crop_imgs.py`](scripts/run03_crop_imgs.py) | 读取候选框，从超分原图裁剪小框，写入 `crops_x4/`。 |
-| [`run04_create_zoomin_pairs.py`](scripts/run04_create_zoomin_pairs.py) | 扫描实际裁出的图片，按原图及宽高比分组，导出 `train_zoomin_*.json`。 |
-| [`run05_label_zoomin_text.py`](scripts/run05_label_zoomin_text.py) | 可选的标注入口。读取配对清单，生成逐对指令 JSON。 |
+| [`run01_parse_crop_txt.py`](scripts/run01_parse_crop_txt.py) | Extract image categories and crop boxes from `Cropping parameters.txt` into `cuhk_crop_with_class.json`. |
+| [`run02_create_image_box_pairs.py`](scripts/run02_create_image_box_pairs.py) | Use image dimensions to find larger boxes with the same aspect ratio. Keep pairs whose small box covers less than 50% of the larger box, and write `boxes_zoomin_small0.5_*.json`. |
+| [`run03_crop_imgs.py`](scripts/run03_crop_imgs.py) | Read candidate boxes and crop the smaller regions from the upscaled originals into `crops_x4/`. |
+| [`run04_create_zoomin_pairs.py`](scripts/run04_create_zoomin_pairs.py) | Scan generated crops and group them by original image and aspect ratio. Write `train_zoomin_*.json`. |
+| [`run05_label_zoomin_text.py`](scripts/run05_label_zoomin_text.py) | Optional labeler. Read the pair manifest and generate per-pair instruction JSON. |
 
-## 脚本衔接
+### How the scripts fit together
 
-- 第 2 步的历史默认输入是 `metas/boxes_cuhkcrop.json`。将其指向第 1 步的 `cuhk_crop_with_class.json`。第 3 步应读取第 2 步实际写出的文件。
-- 第 5 步仍预设 `train_zoomin_pairs_51.json`，应改用第 4 步的实际清单。标注使用 OpenAI 兼容服务，也可以改用下方的共享标注脚本。
-- 也可使用 [共享标注脚本](../../common/label_text.py) 生成逐对指令。先将 [标注配置](../../common/cfg_label_text.yaml) 和 [合并配置](../../common/cfg_add_instruct.yaml) 中的图像、配对清单、指令目录及输出清单指向本次产物。指令生成后，按需对 train 或 test 运行合并。例如从本目录合并 Zoom-in 训练清单：
+- The historical input for step 2 is `metas/boxes_cuhkcrop.json`. Point it at `cuhk_crop_with_class.json` from step 1. Give step 3 the file actually produced by step 2.
+- Step 5 defaults to `train_zoomin_pairs_51.json`. Point it at the actual output of step 4. This labeler uses an OpenAI-compatible service. The shared labeler described in the reproduction guide is also available.
 
-```sh
-python ../../common/add_instruct_to_meta.py --config ../../common/cfg_add_instruct.yaml --mode zoomin --dataset CUHKCrop --split train
-```
+### Auxiliary scripts
 
-## 辅助脚本
-
-- 可视化：[`vis_crops.py`](scripts/vis_crops.py)、[`vis_large_small_pairs.py`](scripts/vis_large_small_pairs.py)
+- Visualization: [`vis_crops.py`](scripts/vis_crops.py), [`vis_large_small_pairs.py`](scripts/vis_large_small_pairs.py)

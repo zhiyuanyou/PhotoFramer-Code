@@ -2,7 +2,7 @@
 
 [English](REPRODUCE_VIEWCHANGE.md) · [中文](REPRODUCE_VIEWCHANGE_ZN.md) · [Overview](README.md)
 
-This guide describes how to build Viewchange training pairs. First, train a reverse editor on good and poor frames from the same DL3DV scene. Then apply that editor to well-composed Unsplash photos to generate poorly composed views for forward training.
+We release the [Viewchange construction scripts](viewchange/) and describe the full workflow below so researchers can reproduce it with their own source data and model checkpoints. First, train a reverse editor on good and poor frames from the same DL3DV scene. Then apply that editor to well-composed Unsplash photos to generate poorly composed views for forward training.
 
 | Stage | Source | Training pair in manifest order |
 | --- | --- | --- |

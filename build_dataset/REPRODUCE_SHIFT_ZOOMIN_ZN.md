@@ -2,7 +2,7 @@
 
 [English](REPRODUCE_SHIFT_ZOOMIN.md) · [中文](REPRODUCE_SHIFT_ZOOMIN_ZN.md) · [总览](README_ZN.md)
 
-本指南使用上游裁剪标注及发布的图像，生成 PhotoFramer 训练所需的裁剪图、图像配对清单和编辑指令清单。六个数据来源可独立构建。[Viewchange 流程](REPRODUCE_VIEWCHANGE_ZN.md)供研究参考。
+本指南使用上游裁剪标注及发布的图像，生成 PhotoFramer 训练所需的裁剪图、图像配对清单和编辑指令清单。六个数据来源可独立构建。[Viewchange 指南](REPRODUCE_VIEWCHANGE_ZN.md)单独介绍公开的构建代码与流程。
 
 ## 1. 下载输入文件
 
@@ -102,133 +102,16 @@ done
 
 ## 3. 生成裁剪图和配对清单
 
-完成第 2 步的路径配置后，运行以下编号脚本。Shift 配对是 `[低质量裁剪, 高质量裁剪]`。Zoom-in 配对是 `[4 倍超分原图, 目标裁剪]`，加载器会在超分原图上取出对应的更大区域。保留带裁剪坐标的文件名，配对清单与对应裁剪目录一起使用。
+完成第 2 步的路径配置后，从下表打开对应数据集的 README，按其中的顺序运行编号脚本。Shift 配对是 `[低质量裁剪, 高质量裁剪]`。Zoom-in 配对是 `[4 倍超分原图, 目标裁剪]`，加载器会在超分原图上取出对应的更大区域。保留带裁剪坐标的文件名，配对清单与对应裁剪目录一起使用。
 
-### CPCDataset · Shift 和 Zoom-in
-
-1. 将 `run01` 的 `input_dir` 设置为 `$DATA/CPCDataset/CollectedAnnotationsRaw`，`save_dir` 设置为 `$DATA/CPCDataset/mos_pred_polynomial`。将 `run02` 的多项式拟合结果路径设置为 `$DATA/CPCDataset/metas/mos_optim_polynomial.json`。
-
-   ```bash
-   d="$DATA/CPCDataset"; s="$CODE/CPCDataset/scripts"
-   python "$s/run01_optim_mos_polynomial.py"
-   python "$s/run02_gen_mos_optim.py" --input_dir "$d/CollectedAnnotationsRaw" \
-     --mos_dir "$d/mos_pred_polynomial"
-   python "$s/run03_crop_imgs.py"
-   python "$s/run04_gen_raw_pair.py"
-   ```
-
-   `run03` 读取 `mos_optim_polynomial.json` 并写入 `crops_x4_rotate/`。`run04` 生成原始 train/test 配对。裁剪脚本会跳过没有对应 4 倍图的记录。
-2. **Shift**。每个拆分先做 CLIP（0.8）筛选，再做显著性加权的 DINOv2（0.6）筛选。将 `raw` 指向该拆分实际的 `run04` 产物。需要脚本引用的 CLIP、RMBG-1.4 和 DINOv2 权重。
-
-   ```bash
-   split=train
-   raw="$d/metas/train_shift_rotate_98k.json"
-   python "$s/run05_filter_clip_similarity.py" --input "$raw" \
-     --data_root "$d/crops_x4_rotate" --output "$d/metas/${split}_shift_clip.json"
-   python "$s/run06_filter_saliency_dinov2_similarity.py" \
-     --input_json "$d/metas/${split}_shift_clip.json" --data_root "$d/crops_x4_rotate" \
-     --output_json "$d/metas/${split}_shift_clip_dino.json"
-   ```
-
-   改用 `split=test` 及对应的原始清单再运行一次。可选地，将 `run07` 的测试输入指向 DINOv2 产物，合并重复的测试输入。
-3. **Zoom-in**。分别把 `run08` 的 `json_path` 指向 `run04` 实际生成的原始配对清单，`images_dir` 指向发布的低分辨率图，把 `output_filename_template` 设置为 `train_zoomin_{num}.json` 或 `test_zoomin_{num}.json`。运行 `python "$s/run08_create_zoomin_pairs.py"`，提取未旋转的高 MOS 裁剪。两个任务都使用 `crops_x4_rotate/`。
-
-### CUHKCrop · Zoom-in
-
-1. 将 `Cropping parameters.txt` 放到 CUHKCrop 构建目录，并设置 `run01` 的 TXT 和图片路径。它会在 TXT 旁写出 `cuhk_crop_with_class.json`。
-2. 将 `run02` 的 `input_json_path` 指向该 JSON，然后让 `run03` 的 `json_path` 读取 `run02` 输出的 `boxes_zoomin_small0.5_*.json`。`run03` 和 `run04` 使用同一个 `crops_x4/`。
-
-   ```bash
-   s="$CODE/CUHKCrop/scripts"
-   python "$s/run01_parse_crop_txt.py"
-   python "$s/run02_create_image_box_pairs.py"
-   python "$s/run03_crop_imgs.py"
-   python "$s/run04_create_zoomin_pairs.py"
-   ```
-
-   使用生成的 `train_zoomin_*.json` 做指令标注。
-
-### FLMS · Zoom-in
-
-1. 将 `run01` 的 MAT 路径设置为 `$DATA/FLMS/release_data/500_image_dataset.mat`，输出设为 `$DATA/FLMS/metas/flms_crops.json`。
-
-   ```bash
-   d="$DATA/FLMS"; s="$CODE/FLMS/scripts"
-   python "$s/run01_gen_flms_crops.py"
-   python - "$d" <<'PY'
-   import json
-   import sys
-   from pathlib import Path
-
-   root = Path(sys.argv[1])
-   annotations = json.loads((root / "metas/flms_crops.json").read_text())
-   matched = {
-       name: boxes for name, boxes in annotations.items()
-       if (root / "images" / name).is_file() and (root / "results_x4" / name).is_file()
-   }
-   if not matched:
-       raise ValueError("No released images match the FLMS annotation names")
-   (root / "metas/flms_crops_release.json").write_text(json.dumps(matched, indent=2))
-   PY
-   ```
-
-2. 将 `run02` 的 `input_json` 指向 `flms_crops_release.json`，随后将其输出的 `flms_zoom_pairs.json` 交给 `run03`。`run03` 和 `run04` 使用同一个 `crops_x4/`。
-
-   ```bash
-   python "$s/run02_create_flms_crop_pairs.py"
-   python "$s/run03_crop_imgs.py"
-   python "$s/run04_create_zoomin_pairs.py"
-   ```
-
-### FlickrCrop · Shift 和 Zoom-in
-
-1. **Shift**。将排序 JSON 放到 `$DATA/FlickrCrop`，按需过滤到已发布的 ID。`run01` 生成 `filtered_5vs0_ranking_annotation.json`，`run02` 生成 `filtered_5vs0_valid.json` 供 `run03` 和 `run04` 使用。两者都使用 `crops_x4_rotate/`。
-
-   ```bash
-   s="$CODE/FlickrCrop/scripts"
-   python "$s/run01_filter_ranking_annotations.py"
-   python "$s/run02_filter_valid_pairs.py"
-   python "$s/run03_crop_shift.py"
-   python "$s/run04_create_shift_pairs.py"
-   ```
-
-2. **Zoom-in**。将 `run06` 指向两份官方裁剪标注 JSON，并将实际产出的 `train_boxes_zoomin_small0.5_*.json` 和 `test_boxes_zoomin_small0.5_*.json` 交给 `run07` 和 `run08`。两者都使用 `crops_x4_zoomin/`。
-
-   ```bash
-   python "$s/run06_create_flickr_large_boxes.py"
-   python "$s/run07_crop_zoomin.py"
-   python "$s/run08_create_zoomin_pairs.py"
-   ```
-
-   此构建流程使用脚本默认的合并训练清单。若要保留官方 train/test 边界，将 `run08` 的输入每次设为一份框对清单，分别运行并按拆分命名输出。
-
-### GAIC · Shift 和 Zoom-in
-
-1. 将 `run01` 的 `root_dir` 设为父目录 `$DATA`，将脚本中的固定输出路径设到 `$DATA/GAIC/metas`。准备好平铺低分辨率目录和分拆分标注后运行。
-
-   ```bash
-   s="$CODE/GAIC/scripts"
-   python "$s/run01_gen_mos_meta.py"
-   ```
-
-   脚本合并官方 train 和 val 标注，再按图像抽取最终测试集。保留两份 `{train,test}_gaic_*k.json`，在两个任务中使用同一拆分。
-2. 每个拆分各运行一次 `python "$s/run02_crop_imgs.py"`。让 `json_path` 指向该拆分的 MOS 清单，`hr_dir` 指向保留拆分层级的 `results_x4/`，`save_dir` 指向同一个 `crops_x4_rotate/`。裁剪脚本支持发布包的 JPEG。
-3. **Shift**。将 `run03` 的 `training` 和相应的 `json_path` 设为欲处理的拆分。运行 `python "$s/run03_gen_shift_pair.py"`，训练集使用 `training=True`，测试集使用 `False`。
-4. **Zoom-in**。分别将 `run05` 的 `json_path` 指向对应的 MOS 清单，`images_dir` 指向平铺的低分辨率图，`crop_dir` 指向 `crops_x4_rotate/`，并将 `output_filename_template` 设成对应的 train 或 test 前缀。运行 `python "$s/run05_create_zoomin_pairs.py"`。
-
-### SACD · Zoom-in
-
-1. 给 `run01` 配置官方拆分 JSON、已筛选的 `annotations/` 和发布图像路径。它会合并官方 train 和 val，并保留独立的 test。
-2. 将 `run02` 和 `run03` 的 train/test 输入设置为实际输出的 `*_boxes_zoomin_small0.5_*.json`，使用同一个 `crops_x4/`。
-
-   ```bash
-   s="$CODE/SACD/scripts"
-   python "$s/run01_create_best_box_pairs.py"
-   python "$s/run02_crop_imgs.py"
-   python "$s/run03_create_zoomin_pairs.py"
-   ```
-
-   分开保存 train 和 test 的 Zoom-in 配对清单。
+| 数据集 | 任务 |
+| --- | --- |
+| [GAIC](shift_zoomin/GAIC/README_ZN.md) | Shift 和 Zoom-in |
+| [CPCDataset](shift_zoomin/CPCDataset/README_ZN.md) | Shift 和 Zoom-in |
+| [SACD](shift_zoomin/SACD/README_ZN.md) | Zoom-in |
+| [CUHKCrop](shift_zoomin/CUHKCrop/README_ZN.md) | Zoom-in |
+| [FlickrCrop](shift_zoomin/FlickrCrop/README_ZN.md) | Shift 和 Zoom-in |
+| [FLMS](shift_zoomin/FLMS/README_ZN.md) | Zoom-in |
 
 ## 4. 生成并合并逐对编辑指令
 

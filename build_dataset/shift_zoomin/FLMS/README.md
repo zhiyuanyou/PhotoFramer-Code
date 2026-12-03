@@ -1,29 +1,58 @@
-# FLMS 数据集构建
+# Build the FLMS dataset
 
-## 输入和运行顺序
+[English](README.md) · [中文](README_ZN.md)
 
-原图和超分图分别来自 `Datasets-PhotoFramer/FLMS/images/` 与 `results_x4/`。当前数据包中的 `texts/` 是逐图文本。训练指令是下游以图对为单位生成的 JSON。原始标注以及新生成的 `metas/` 和裁剪目录需另行指定。
+Complete steps 1 and 2 of the [reproduction guide](../../REPRODUCE_SHIFT_ZOOMIN.md) to download the archives and annotations, set `CODE` and `DATA`, and configure script paths. Run the commands below from the repository root.
 
-从本目录运行 `python scripts/runNN_….py`。编号按处理阶段排列；有分支时只运行所需分支。脚本保留历史服务器路径及按样本数命名的默认清单。运行前应将输入、输出目录和清单名对齐到本次实际产物。含相对路径的脚本按运行时的工作目录解析。使用本地模型的步骤需要对应权重与 GPU，使用 API 的步骤需要配置服务和凭据。
+## Build crops and pair manifests
 
-| 脚本 | 输入与产物 |
+1. Set the MAT path in `run01` to `$DATA/FLMS/release_data/500_image_dataset.mat` and its output to `$DATA/FLMS/metas/flms_crops.json`.
+
+   ```bash
+   d="$DATA/FLMS"; s="$CODE/FLMS/scripts"
+   python "$s/run01_gen_flms_crops.py"
+   python - "$d" <<'PY'
+   import json
+   import sys
+   from pathlib import Path
+
+   root = Path(sys.argv[1])
+   annotations = json.loads((root / "metas/flms_crops.json").read_text())
+   matched = {
+       name: boxes for name, boxes in annotations.items()
+       if (root / "images" / name).is_file() and (root / "results_x4" / name).is_file()
+   }
+   if not matched:
+       raise ValueError("No released images match the FLMS annotation names")
+   (root / "metas/flms_crops_release.json").write_text(json.dumps(matched, indent=2))
+   PY
+   ```
+
+2. Point `run02`'s `input_json` at `flms_crops_release.json`. Its `flms_zoom_pairs.json` feeds `run03`. Use the same `crops_x4/` for `run03` and `run04`.
+
+   ```bash
+   python "$s/run02_create_flms_crop_pairs.py"
+   python "$s/run03_crop_imgs.py"
+   python "$s/run04_create_zoomin_pairs.py"
+   ```
+
+After building the pairs, return to [step 4 of the reproduction guide](../../REPRODUCE_SHIFT_ZOOMIN.md#4-generate-and-merge-pair-instructions) to label and merge the editing instructions.
+
+## Script reference
+
+| Script | Inputs and outputs |
 | --- | --- |
-| [`run01_gen_flms_crops.py`](scripts/run01_gen_flms_crops.py) | 用 SciPy 读取 `release_data/500_image_dataset.mat`，导出 `flms_crops.json`。 |
-| [`run02_create_flms_crop_pairs.py`](scripts/run02_create_flms_crop_pairs.py) | 结合原图尺寸构造同宽高比的大框并按面积比筛选，输出 `flms_zoom_pairs.json`。 |
-| [`run03_crop_imgs.py`](scripts/run03_crop_imgs.py) | 读取框对，从超分原图裁剪小框，写入 `crops_x4/`。 |
-| [`run04_create_zoomin_pairs.py`](scripts/run04_create_zoomin_pairs.py) | 扫描裁剪文件，按原图与宽高比生成 `train_zoomin_*.json`。 |
-| [`run05_label_zoomin_text.py`](scripts/run05_label_zoomin_text.py) | 可选的标注入口。根据配对清单生成逐对指令 JSON。 |
+| [`run01_gen_flms_crops.py`](scripts/run01_gen_flms_crops.py) | Read `release_data/500_image_dataset.mat` with SciPy and export `flms_crops.json`. |
+| [`run02_create_flms_crop_pairs.py`](scripts/run02_create_flms_crop_pairs.py) | Use original image dimensions to find larger boxes with the same aspect ratio. Filter by area ratio and write `flms_zoom_pairs.json`. |
+| [`run03_crop_imgs.py`](scripts/run03_crop_imgs.py) | Read the box pairs and crop the smaller regions from the upscaled originals into `crops_x4/`. |
+| [`run04_create_zoomin_pairs.py`](scripts/run04_create_zoomin_pairs.py) | Scan generated crops and group them by original image and aspect ratio. Write `train_zoomin_*.json`. |
+| [`run05_label_zoomin_text.py`](scripts/run05_label_zoomin_text.py) | Optional labeler. Generate per-pair instruction JSON from the pair manifest. |
 
-## 脚本衔接
+### How the scripts fit together
 
-- MATLAB 原始标注和超分图都是外部输入。前两步需要 SciPy/Pillow，生成筛选预览需要 Matplotlib。
-- 第 5 步仍预设 `train_zoomin_pairs_686.json`，应改用第 4 步的实际清单。标注使用 OpenAI 兼容服务，也可以改用下方的共享标注脚本。
-- 也可使用 [共享标注脚本](../../common/label_text.py) 生成逐对指令。先将 [标注配置](../../common/cfg_label_text.yaml) 和 [合并配置](../../common/cfg_add_instruct.yaml) 中的图像、配对清单、指令目录及输出清单指向本次产物。指令生成后，按需对 train 或 test 运行合并。例如从本目录合并 Zoom-in 训练清单：
+- The MATLAB annotations and upscaled images are external inputs. The first two steps require SciPy and Pillow. Matplotlib is used for filter previews.
+- Step 5 defaults to `train_zoomin_pairs_686.json`. Point it at the actual output of step 4. This labeler uses an OpenAI-compatible service. The shared labeler described in the reproduction guide is also available.
 
-```sh
-python ../../common/add_instruct_to_meta.py --config ../../common/cfg_add_instruct.yaml --mode zoomin --dataset FLMS --split train
-```
+### Auxiliary scripts
 
-## 辅助脚本
-
-- 可视化：[`vis_crops.py`](scripts/vis_crops.py)、[`vis_large_small_pairs.py`](scripts/vis_large_small_pairs.py)、[`vis_zoom_pairs.py`](scripts/vis_zoom_pairs.py)
+- Visualization: [`vis_crops.py`](scripts/vis_crops.py), [`vis_large_small_pairs.py`](scripts/vis_large_small_pairs.py), [`vis_zoom_pairs.py`](scripts/vis_zoom_pairs.py)

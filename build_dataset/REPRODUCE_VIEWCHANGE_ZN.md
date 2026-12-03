@@ -2,7 +2,7 @@
 
 [English](REPRODUCE_VIEWCHANGE.md) · [中文](REPRODUCE_VIEWCHANGE_ZN.md) · [总览](README_ZN.md)
 
-本文介绍如何构建 Viewchange 训练图对。先用 DL3DV 同一场景中的好构图与差构图训练反向模型，再将该模型用于构图良好的 Unsplash 照片，生成差构图视图，供正向训练使用。
+我们公开了 [Viewchange 数据构建脚本](viewchange/)，并在本文中记录完整流程，便于研究者准备原始数据和模型权重后复现。先用 DL3DV 同一场景中的好构图与差构图训练反向模型，再将该模型用于构图良好的 Unsplash 照片，生成差构图视图，供正向训练使用。
 
 训练与标注代码都把清单中 `pair[0]` 当输入、`pair[1]` 当目标。交换两项会改变学习方向。可在 [训练数据加载器](../data/composition_datasets/interleave_t2i_dataset.py) 中核对。
 
@@ -33,4 +33,4 @@ DL3DV 的正向评分筛选是单独的用途。生成本流程的反向 checkpo
    推理对原图应用降低构图质量的指令，写出 `<原图名>_edit.jpg`（poor）和 `<原图名>_orig.jpg`（推理尺寸下的 good）。
 3. 用 [配对脚本](viewchange/Unsplash/scripts/run07_gen_pair_meta.py) 的 `--input`、`--edit-dir` 和 `--output` 指向推理清单、输出图像目录和新清单。它写出 `[生成 poor, 原始 good]`，并兼容历史推理文件名。使用 [评分过滤](viewchange/Unsplash/scripts/run08_filter_pairs_by_scores.py) 读取与原图文件名对应的 DeQA、尺寸、构图分和艺术类标记，再用 [拆分脚本](viewchange/Unsplash/scripts/run09_split_pairs.py) 生成 train/test。
 4. 在共享标注配置的 `viewchange.Unsplash` 中，把 `meta_paths` 指向第 3 步拆分产物。保留原图文件名时，`img_dir_1` 指向推理输出，`img_dir_2` 指向原始 Unsplash 图片。运行共享标注器与合并器，得到带正向指令的 `[poor, good]` 清单。Unsplash 自带的单图描述脚本输出 TXT，可用于查看图片描述。
-5. 按需要进行 VGGT 与 IR 后处理。 [VGGT](viewchange/Unsplash/scripts/run11_filter_vggt.py) 对同一推理目录的 `_edit.jpg` 和 `_orig.jpg` 计算重叠，输出**应剔除**的图对。[IR 清单转换](viewchange/Unsplash/scripts/run13_convert_to_ir_json.py) 只改引用，将目标文件名换成对应的 `_orig.jpg`。需要恢复或增强像素的图像版本须提前准备。[VGGT 应用脚本](viewchange/Unsplash/scripts/run12_gen_meta_filter_vggt.py) 将排除清单应用到同一批次的 IR 指令清单，或直接用于同批次的非 IR 指令清单。调整 [正向训练配置](../data/configs/train_shift_zoomin_view.yaml) 的图像根目录和元数据路径，指向实际保留的图对。
+5. 按需要进行 VGGT 与 IR 后处理。[VGGT](viewchange/Unsplash/scripts/run11_filter_vggt.py) 对同一推理目录的 `_edit.jpg` 和 `_orig.jpg` 计算重叠，输出**应剔除**的图对。[IR 清单转换](viewchange/Unsplash/scripts/run13_convert_to_ir_json.py) 只改引用，将目标文件名换成对应的 `_orig.jpg`。需要恢复或增强像素的图像版本须提前准备。[VGGT 应用脚本](viewchange/Unsplash/scripts/run12_gen_meta_filter_vggt.py) 将排除清单应用到同一批次的 IR 指令清单，或直接用于同批次的非 IR 指令清单。调整 [正向训练配置](../data/configs/train_shift_zoomin_view.yaml) 的图像根目录和元数据路径，指向实际保留的图对。

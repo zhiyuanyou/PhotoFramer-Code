@@ -2,7 +2,7 @@
 
 [English](REPRODUCE_SHIFT_ZOOMIN.md) · [中文](REPRODUCE_SHIFT_ZOOMIN_ZN.md) · [Overview](README.md)
 
-This guide starts from upstream crop annotations and the images in the **Datasets-PhotoFramer** release. It ends with cropped images, image-pair manifests, and instruction manifests for PhotoFramer training. Build any source independently. The [Viewchange workflow](REPRODUCE_VIEWCHANGE.md) is provided as a research reference and is outside the scope of this release.
+This guide starts from upstream crop annotations and the images in the **Datasets-PhotoFramer** release. It ends with cropped images, image-pair manifests, and instruction manifests for PhotoFramer training. Build any source independently. The [Viewchange guide](REPRODUCE_VIEWCHANGE.md) documents the separately released construction code and workflow.
 
 ## 1. Download the inputs
 
@@ -102,133 +102,16 @@ The release can contain fewer images than the upstream annotation archive. Keep 
 
 ## 3. Build crops and pair manifests
 
-Commands use the numbered Python scripts and assume the path edits in step 2 are done. A Shift pair is `[lower-quality crop, higher-quality crop]`. A Zoom-in pair is `[4× original, target crop]`; the loader extracts the matching larger region from the original. Preserve filenames that encode box coordinates and keep each manifest with its crop directory.
+After configuring the paths in step 2, open your dataset’s README from the table below and run the numbered scripts in the order shown there. A Shift pair is `[lower-quality crop, higher-quality crop]`. A Zoom-in pair is `[4× original, target crop]`; the loader extracts the matching larger region from the original. Preserve filenames that encode box coordinates and keep each manifest with its crop directory.
 
-### CPCDataset · Shift and Zoom-in
-
-1. Set `input_dir` in `run01` to `$DATA/CPCDataset/CollectedAnnotationsRaw` and `save_dir` to `$DATA/CPCDataset/mos_pred_polynomial`. Set the polynomial output in `run02` to `$DATA/CPCDataset/metas/mos_optim_polynomial.json`.
-
-   ```bash
-   d="$DATA/CPCDataset"; s="$CODE/CPCDataset/scripts"
-   python "$s/run01_optim_mos_polynomial.py"
-   python "$s/run02_gen_mos_optim.py" --input_dir "$d/CollectedAnnotationsRaw" \
-     --mos_dir "$d/mos_pred_polynomial"
-   python "$s/run03_crop_imgs.py"
-   python "$s/run04_gen_raw_pair.py"
-   ```
-
-   `run03` reads `mos_optim_polynomial.json` and writes `crops_x4_rotate/`. `run04` writes raw training and test pairs. If there are vote files for images outside the release, the cropper skips those without a corresponding 4× image.
-2. For **Shift**, run CLIP (0.8) then saliency-weighted DINOv2 (0.6) for each split. Set `raw` to the actual `run04` output for the split. These stages need access to the CLIP, RMBG-1.4 and DINOv2 weights referenced in the scripts.
-
-   ```bash
-   split=train
-   raw="$d/metas/train_shift_rotate_98k.json"
-   python "$s/run05_filter_clip_similarity.py" --input "$raw" \
-     --data_root "$d/crops_x4_rotate" --output "$d/metas/${split}_shift_clip.json"
-   python "$s/run06_filter_saliency_dinov2_similarity.py" \
-     --input_json "$d/metas/${split}_shift_clip.json" --data_root "$d/crops_x4_rotate" \
-     --output_json "$d/metas/${split}_shift_clip_dino.json"
-   ```
-
-   Repeat with `split=test` and its raw manifest. Optionally set `run07`'s test input to the DINOv2 output and merge duplicate test inputs.
-3. For **Zoom-in**, set `run08`'s `json_path` to the raw pair manifest from `run04` for each split. Set `images_dir` to the released low-resolution images and `output_filename_template` to `train_zoomin_{num}.json` or `test_zoomin_{num}.json`. Run `python "$s/run08_create_zoomin_pairs.py"`. It selects unrotated high-MOS crops from those pairs. Both tasks use `crops_x4_rotate/`.
-
-### CUHKCrop · Zoom-in
-
-1. Put `Cropping parameters.txt` in the CUHKCrop build directory. Set `run01`'s TXT and image paths. It writes `cuhk_crop_with_class.json` beside the TXT.
-2. Set `run02`'s `input_json_path` to that JSON. Set `run03`'s `json_path` to the `boxes_zoomin_small0.5_*.json` written by `run02`. Both `run03` and `run04` should use the same `crops_x4/`.
-
-   ```bash
-   s="$CODE/CUHKCrop/scripts"
-   python "$s/run01_parse_crop_txt.py"
-   python "$s/run02_create_image_box_pairs.py"
-   python "$s/run03_crop_imgs.py"
-   python "$s/run04_create_zoomin_pairs.py"
-   ```
-
-   Use the generated `train_zoomin_*.json` for labeling.
-
-### FLMS · Zoom-in
-
-1. Set the MAT path in `run01` to `$DATA/FLMS/release_data/500_image_dataset.mat` and its output to `$DATA/FLMS/metas/flms_crops.json`.
-
-   ```bash
-   d="$DATA/FLMS"; s="$CODE/FLMS/scripts"
-   python "$s/run01_gen_flms_crops.py"
-   python - "$d" <<'PY'
-   import json
-   import sys
-   from pathlib import Path
-
-   root = Path(sys.argv[1])
-   annotations = json.loads((root / "metas/flms_crops.json").read_text())
-   matched = {
-       name: boxes for name, boxes in annotations.items()
-       if (root / "images" / name).is_file() and (root / "results_x4" / name).is_file()
-   }
-   if not matched:
-       raise ValueError("No released images match the FLMS annotation names")
-   (root / "metas/flms_crops_release.json").write_text(json.dumps(matched, indent=2))
-   PY
-   ```
-
-2. Point `run02`'s `input_json` at `flms_crops_release.json`. Its `flms_zoom_pairs.json` feeds `run03`. Use the same `crops_x4/` for `run03` and `run04`.
-
-   ```bash
-   python "$s/run02_create_flms_crop_pairs.py"
-   python "$s/run03_crop_imgs.py"
-   python "$s/run04_create_zoomin_pairs.py"
-   ```
-
-### FlickrCrop · Shift and Zoom-in
-
-1. **Shift.** Place the ranking JSON under `$DATA/FlickrCrop`, restricted to release IDs if needed. `run01` writes `filtered_5vs0_ranking_annotation.json`; `run02` produces `filtered_5vs0_valid.json` for both `run03` and `run04`. Use `crops_x4_rotate/` for both scripts.
-
-   ```bash
-   s="$CODE/FlickrCrop/scripts"
-   python "$s/run01_filter_ranking_annotations.py"
-   python "$s/run02_filter_valid_pairs.py"
-   python "$s/run03_crop_shift.py"
-   python "$s/run04_create_shift_pairs.py"
-   ```
-
-2. **Zoom-in.** Set `run06` to the two official crop annotation JSONs. Pass its actual `train_boxes_zoomin_small0.5_*.json` and `test_boxes_zoomin_small0.5_*.json` to both `run07` and `run08`. Use `crops_x4_zoomin/` for both.
-
-   ```bash
-   python "$s/run06_create_flickr_large_boxes.py"
-   python "$s/run07_crop_zoomin.py"
-   python "$s/run08_create_zoomin_pairs.py"
-   ```
-
-   The published build recipe uses the script's default merged Zoom-in training manifest. To preserve the official train/test boundary, run `run08` separately with one box-pair manifest at a time and name its outputs by split.
-
-### GAIC · Shift and Zoom-in
-
-1. Set `run01`'s `root_dir` to the parent directory `$DATA` and its hard-coded output paths to `$DATA/GAIC/metas`. With the flat low-resolution view and split annotation folders prepared, run:
-
-   ```bash
-   s="$CODE/GAIC/scripts"
-   python "$s/run01_gen_mos_meta.py"
-   ```
-
-   It combines the official train and val annotations and samples the final test set by image. Keep both generated `{train,test}_gaic_*k.json` files and use this same split for both tasks.
-2. Run `python "$s/run02_crop_imgs.py"` once per split. Set `json_path` to that split's MOS file, `hr_dir` to the release's split `results_x4/`, and `save_dir` to `crops_x4_rotate/`. Keep both runs in that crop directory. The cropper accepts the release's JPEG files.
-3. **Shift.** Set `run03`'s `training` toggle and the corresponding `json_path` to the split you want. Run `python "$s/run03_gen_shift_pair.py"` once with `training=True` for train and once with `False` for test.
-4. **Zoom-in.** For each split set `run05`'s `json_path` to the MOS file, `images_dir` to the flat low-resolution view, `crop_dir` to `crops_x4_rotate/`, and `output_filename_template` to the corresponding train or test prefix. Run `python "$s/run05_create_zoomin_pairs.py"`.
-
-### SACD · Zoom-in
-
-1. Configure `run01` with the official split JSONs, staged `annotations/` and release image paths. It merges official train and val while keeping test separate.
-2. Set the train and test input variables in `run02` and `run03` to the actual `*_boxes_zoomin_small0.5_*.json` outputs. Use the same `crops_x4/` in both.
-
-   ```bash
-   s="$CODE/SACD/scripts"
-   python "$s/run01_create_best_box_pairs.py"
-   python "$s/run02_crop_imgs.py"
-   python "$s/run03_create_zoomin_pairs.py"
-   ```
-
-   Keep the train and test Zoom-in pair manifests separate.
+| Dataset | Tasks |
+| --- | --- |
+| [GAIC](shift_zoomin/GAIC/README.md) | Shift and Zoom-in |
+| [CPCDataset](shift_zoomin/CPCDataset/README.md) | Shift and Zoom-in |
+| [SACD](shift_zoomin/SACD/README.md) | Zoom-in |
+| [CUHKCrop](shift_zoomin/CUHKCrop/README.md) | Zoom-in |
+| [FlickrCrop](shift_zoomin/FlickrCrop/README.md) | Shift and Zoom-in |
+| [FLMS](shift_zoomin/FLMS/README.md) | Zoom-in |
 
 ## 4. Generate and merge pair instructions
 

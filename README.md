@@ -63,15 +63,12 @@ pip install flash_attn==2.5.8 --no-build-isolation
 ```
 
 
-## Datasets
-
-Download the Shift and Zoom-in archives from [Datasets-PhotoFramer](https://huggingface.co/datasets/zhiyuanyou/Datasets-PhotoFramer).
+## 📦 Datasets
 
 See the dataset construction overview in [English](build_dataset/README.md) or [中文](build_dataset/README_ZN.md).
 
-Follow the [Shift and Zoom-in dataset build guide](build_dataset/REPRODUCE_SHIFT_ZOOMIN.md) to download the upstream annotations and the released 4× images, build image pairs, and generate training instructions.
-
-The [Viewchange workflow](build_dataset/REPRODUCE_VIEWCHANGE.md) is documented as a research reference.
+- **Shift and Zoom-in**. Download the image archives from [Datasets-PhotoFramer](https://huggingface.co/datasets/zhiyuanyou/Datasets-PhotoFramer). The [build guide](build_dataset/REPRODUCE_SHIFT_ZOOMIN.md) shows how to obtain the upstream annotations, build image pairs, and generate training instructions.
+- **Viewchange**. We release the construction code and a [step-by-step workflow](build_dataset/REPRODUCE_VIEWCHANGE.md) for research and reproduction.
 
 ## 💪🏻 Training & Inference
 
