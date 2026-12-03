@@ -2,7 +2,7 @@
 
 [English](REPRODUCE_SHIFT_ZOOMIN.md) · [中文](REPRODUCE_SHIFT_ZOOMIN_ZN.md) · [总览](README_ZN.md)
 
-本指南使用上游裁剪标注及发布的图像，生成 PhotoFramer 训练所需的裁剪图、图像配对清单和编辑指令清单。六个数据来源可独立构建。[Viewchange 指南](REPRODUCE_VIEWCHANGE_ZN.md)单独介绍公开的构建代码与流程。
+本指南使用上游裁剪标注及发布的图像，生成 PhotoFramer 训练所需的裁剪图、图像配对清单和编辑指令清单。六个数据来源可独立构建。
 
 ## 1. 下载输入文件
 

@@ -2,7 +2,7 @@
 
 [English](REPRODUCE_SHIFT_ZOOMIN.md) · [中文](REPRODUCE_SHIFT_ZOOMIN_ZN.md) · [Overview](README.md)
 
-This guide starts from upstream crop annotations and the images in the **Datasets-PhotoFramer** release. It ends with cropped images, image-pair manifests, and instruction manifests for PhotoFramer training. Build any source independently. The [Viewchange guide](REPRODUCE_VIEWCHANGE.md) documents the separately released construction code and workflow.
+This guide starts from upstream crop annotations and the images in the **Datasets-PhotoFramer** release. It ends with cropped images, image-pair manifests, and instruction manifests for PhotoFramer training. Build any source independently.
 
 ## 1. Download the inputs
 
