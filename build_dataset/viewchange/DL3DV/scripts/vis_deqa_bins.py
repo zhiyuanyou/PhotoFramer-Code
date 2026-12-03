@@ -7,9 +7,9 @@ import shutil
 def main():
     random.seed(0)
 
-    scores_json = "/mnt/localssd/Data-IAA/DL3DV/metas/deqa_score.json"
-    images_dir = "/mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg"
-    out_root = "/mnt/localssd/Data-IAA/DL3DV/vis_deqa_bins"
+    scores_json = "your_absolute_dataset_path/DL3DV/metas/deqa_score.json"
+    images_dir = "your_absolute_dataset_path/DL3DV/dl3dv_jpg"
+    out_root = "your_absolute_dataset_path/DL3DV/vis_deqa_bins"
 
     with open(scores_json, "r", encoding="utf-8") as f:
         scores = json.load(f)

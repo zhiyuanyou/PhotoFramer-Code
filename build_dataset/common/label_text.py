@@ -267,7 +267,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--config", type=str, default="cfg_label_text.yaml")
 parser.add_argument("--mode", type=str, default=None)
 parser.add_argument("--dataset", type=str, default=None)
-parser.add_argument("--model-path", default="/mnt/localssd/ModelZoo/VLM/Qwen2.5-VL-32B-Instruct")
+parser.add_argument("--model-path", default="your_absolute_model_path/VLM/Qwen2.5-VL-32B-Instruct")
 
 
 if __name__ == "__main__":

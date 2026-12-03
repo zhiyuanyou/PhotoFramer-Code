@@ -14,7 +14,7 @@ import numpy as np
 
 def load_crops_data():
     """Load the crops data from JSON file"""
-    crops_file = "/mnt/localssd/Data-IAA/FLMS/metas/flms_crops.json"
+    crops_file = "your_absolute_dataset_path/FLMS/metas/flms_crops.json"
     
     with open(crops_file, 'r') as f:
         crops_data = json.load(f)
@@ -25,7 +25,7 @@ def load_crops_data():
 
 def find_available_images(crops_data):
     """Find images that exist in the images directory"""
-    images_dir = "/mnt/localssd/Data-IAA/FLMS/images"
+    images_dir = "your_absolute_dataset_path/FLMS/images"
     available_images = []
     
     for img_name in crops_data.keys():
@@ -252,8 +252,8 @@ def main():
     print("="*50)
     
     # Setup
-    images_dir = "/mnt/localssd/Data-IAA/FLMS/images"
-    output_dir = "/mnt/localssd/Data-IAA/FLMS/visualizations"
+    images_dir = "your_absolute_dataset_path/FLMS/images"
+    output_dir = "your_absolute_dataset_path/FLMS/visualizations"
     os.makedirs(output_dir, exist_ok=True)
     
     # Load data

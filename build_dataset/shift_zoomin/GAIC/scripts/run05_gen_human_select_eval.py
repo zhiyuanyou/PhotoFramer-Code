@@ -7,11 +7,11 @@ from typing import Dict, Any, Set
 
 
 # select_index = 0  # 0: pair[0], 1: pair[1]
-# INPUT_JSON_PATH = Path("/mnt/localssd/Data-IAA/GAIC/metas/test_shift_rotate_instruct_mergelqworst2_377.json")
-# SELECT_DECODED_PATH = Path("/mnt/localssd/Data-IAA/GAIC/metas/select_shift_lq_decoded.txt")
+# INPUT_JSON_PATH = Path("your_absolute_dataset_path/GAIC/metas/test_shift_rotate_instruct_mergelqworst2_377.json")
+# SELECT_DECODED_PATH = Path("your_absolute_dataset_path/GAIC/metas/select_shift_lq_decoded.txt")
 select_index = 1
-INPUT_JSON_PATH = Path("/mnt/localssd/Data-IAA/GAIC/metas/test_zoomin_instruct_327.json")
-SELECT_DECODED_PATH = Path("/mnt/localssd/Data-IAA/GAIC/metas/select_zoomin_gt_decoded.txt")
+INPUT_JSON_PATH = Path("your_absolute_dataset_path/GAIC/metas/test_zoomin_instruct_327.json")
+SELECT_DECODED_PATH = Path("your_absolute_dataset_path/GAIC/metas/select_zoomin_gt_decoded.txt")
 
 
 def derive_output_path(input_json_path: Path, num: int) -> Path:

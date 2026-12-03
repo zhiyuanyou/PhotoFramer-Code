@@ -228,6 +228,24 @@ def load_flickr_data(training_json_path, testing_json_path):
     return all_data
 
 
+def resolve_released_image(images_dir, filename):
+    """Find a released image by name, accepting a different extension."""
+    direct = os.path.join(images_dir, filename)
+    if os.path.isfile(direct):
+        return direct
+    stem = os.path.splitext(filename)[0]
+    matches = []
+    for extension in (".jpg", ".jpeg", ".png", ".webp"):
+        candidate = os.path.join(images_dir, stem + extension)
+        if os.path.isfile(candidate):
+            matches.append(candidate)
+    if len(matches) == 1:
+        return matches[0]
+    if len(matches) > 1:
+        raise ValueError(f"Multiple images match {stem} under {images_dir}: {matches}")
+    return None
+
+
 def process_flickr_crops(flickr_data, images_dir, threshold=0.5):
     """处理FlickrCrop数据，生成大box并过滤"""
     print(f"\n开始处理FlickrCrop数据...")
@@ -250,13 +268,14 @@ def process_flickr_crops(flickr_data, images_dir, threshold=0.5):
         
         # 从URL中提取图像文件名
         image_name = os.path.basename(url)
-        image_path = os.path.join(images_dir, image_name)
+        image_path = resolve_released_image(images_dir, image_name)
         
         # 检查图像是否存在
-        if not os.path.exists(image_path):
+        if image_path is None:
             missing_images += 1
             print(f"✗ 图像不存在: {image_name}")
             continue
+        image_name = os.path.basename(image_path)
         
         # 获取图像尺寸
         image = Image.open(image_path)
@@ -339,10 +358,10 @@ def main():
     print("过滤条件: 保留面积比值 < 60% 的crop boxes")
     
     # 文件路径
-    training_json = '/mnt/localssd/Data-IAA/FlickrCrop/cropping_training_set.json'
-    testing_json = '/mnt/localssd/Data-IAA/FlickrCrop/cropping_testing_set.json'
-    images_dir = '/mnt/localssd/Data-IAA/FlickrCrop/images'
-    vis_output_dir = '/mnt/localssd/Data-IAA/FlickrCrop/filtering_visualization'
+    training_json = 'your_absolute_dataset_path/FlickrCrop/cropping_training_set.json'
+    testing_json = 'your_absolute_dataset_path/FlickrCrop/cropping_testing_set.json'
+    images_dir = 'your_absolute_dataset_path/FlickrCrop/images'
+    vis_output_dir = 'your_absolute_dataset_path/FlickrCrop/filtering_visualization'
     
     # 创建输出目录
    
@@ -359,7 +378,7 @@ def main():
     total_count = train_count + test_count
     
     # 生成包含数量的文件名
-    save_dir = "/mnt/localssd/Data-IAA/FlickrCrop/metas"
+    save_dir = "your_absolute_dataset_path/FlickrCrop/metas"
     train_json = f"{save_dir}/train_boxes_zoomin_small0.5_{train_count}.json"
     test_json = f"{save_dir}/test_boxes_zoomin_small0.5_{test_count}.json"
     os.makedirs(save_dir, exist_ok=True)

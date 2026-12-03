@@ -34,10 +34,10 @@ def get_winner_and_loser_crops(vote_for_1, vote_for_0, crop_1, crop_0):
 def visualize_vote_categories():
     """可视化5:0投票比例的crop对比"""
     
-    input_file = '/mnt/localssd/Data-IAA/FlickrCrop/ranking_annotation.json'
-    images_dir = '/mnt/localssd/Data-IAA/FlickrCrop/images'
-    output_dir = '/mnt/localssd/Data-IAA/FlickrCrop/vote_visualization'
-    output_json = '/mnt/localssd/Data-IAA/FlickrCrop/metas/filtered_5vs0_ranking_annotation.json'
+    input_file = 'your_absolute_dataset_path/FlickrCrop/ranking_annotation.json'
+    images_dir = 'your_absolute_dataset_path/FlickrCrop/images'
+    output_dir = 'your_absolute_dataset_path/FlickrCrop/vote_visualization'
+    output_json = 'your_absolute_dataset_path/FlickrCrop/metas/filtered_5vs0_ranking_annotation.json'
     
     print("=== FlickrCrop 5:0投票比例可视化器 ===")
     print(f"输入文件: {input_file}")

@@ -29,12 +29,11 @@
 | [`run02_create_image_box_pairs.py`](scripts/run02_create_image_box_pairs.py) | 按图片尺寸推导同宽高比的大框，筛选小框面积低于大框 50% 的候选，输出 `boxes_zoomin_small0.5_*.json`。 |
 | [`run03_crop_imgs.py`](scripts/run03_crop_imgs.py) | 读取候选框，从超分原图裁剪小框，写入 `crops_x4/`。 |
 | [`run04_create_zoomin_pairs.py`](scripts/run04_create_zoomin_pairs.py) | 扫描实际裁出的图片，按原图及宽高比分组，导出 `train_zoomin_*.json`。 |
-| [`run05_label_zoomin_text.py`](scripts/run05_label_zoomin_text.py) | 可选的标注入口。读取配对清单，生成逐对指令 JSON。 |
 
 ### 脚本衔接
 
 - 第 2 步的历史默认输入是 `metas/boxes_cuhkcrop.json`。将其指向第 1 步的 `cuhk_crop_with_class.json`。第 3 步应读取第 2 步实际写出的文件。
-- 第 5 步仍预设 `train_zoomin_pairs_51.json`，应改用第 4 步的实际清单。标注使用 OpenAI 兼容服务，也可以改用下方的共享标注脚本。
+- 用复现指南中的共享标注器标注第 4 步的清单。
 
 ### 辅助脚本
 

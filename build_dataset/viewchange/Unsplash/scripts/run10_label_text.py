@@ -152,11 +152,11 @@ def worker_process(gpu_id, samples_queue, model_path, save_dir, img_dir, resolut
 
 
 if __name__ == "__main__":
-    img_dir = "/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse"
-    save_dir = "/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse_text"
+    img_dir = "your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse"
+    save_dir = "your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse_text"
     meta_paths = [
-        "/mnt/localssd/Data-IAA/Unsplash/metas/train_pairs_filter_10k.json",
-        "/mnt/localssd/Data-IAA/Unsplash/metas/test_pairs_filter_1k.json",
+        "your_absolute_dataset_path/Unsplash/metas/train_pairs_filter_10k.json",
+        "your_absolute_dataset_path/Unsplash/metas/test_pairs_filter_1k.json",
     ]
     os.makedirs(save_dir, exist_ok=True)
     data = {}
@@ -165,7 +165,7 @@ if __name__ == "__main__":
             data.update(json.load(f))
     print(f"Loaded {len(data)} images with multiple ratios")
 
-    model_path = "/mnt/localssd/ModelZoo/VLM/Qwen2.5-VL-32B-Instruct"    
+    model_path = "your_absolute_model_path/VLM/Qwen2.5-VL-32B-Instruct"
     num_gpus = torch.cuda.device_count()
     print(f"Found {num_gpus} GPUs available")
     resolution = 512

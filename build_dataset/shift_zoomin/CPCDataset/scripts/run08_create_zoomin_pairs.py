@@ -398,10 +398,10 @@ def analyze_results(kept_data_by_image, rejected_data):
 
 
 if __name__ == "__main__":
-    json_path = '/mnt/localssd/Data-IAA/CPC/metas/test_pairs_mos_11k.json'
-    images_dir = '/mnt/localssd/Data-IAA/CPC/images'
-    output_dir = '/mnt/localssd/Data-IAA/CPC/metas'
-    visualization_dir = '/mnt/localssd/Data-IAA/CPC/vis_filter_area0.5_mos'
+    json_path = 'your_absolute_dataset_path/CPCDataset/metas/test_pairs_mos_11k.json'
+    images_dir = 'your_absolute_dataset_path/CPCDataset/images'
+    output_dir = 'your_absolute_dataset_path/CPCDataset/metas'
+    visualization_dir = 'your_absolute_dataset_path/CPCDataset/vis_filter_area0.5_mos'
     
     # 设置输出文件名模板（可以轻松修改为test_zoomin_pairs_{num}.json）
     output_filename_template = "test_zoomin_{num}.json"

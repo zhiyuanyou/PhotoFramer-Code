@@ -325,10 +325,10 @@ Examples:
     )
     
     parser.add_argument('--json_file', type=str,
-                       default='/mnt/localssd/Data-IAA/CPC/metas/train_pairs_mos_99k.json',
+                       default='your_absolute_dataset_path/CPCDataset/metas/train_pairs_mos_99k.json',
                        help='Path to training pairs JSON file')
     parser.add_argument('--data_root', type=str,
-                       default='/mnt/localssd/Data-IAA/CPC/crops_x4',
+                       default='your_absolute_dataset_path/CPCDataset/crops_x4',
                        help='Root directory of the image data')
     parser.add_argument('--similarity_ranges', type=str,
                        default='[[0,0.8],[0.8,0.9],[0.9,1]]',

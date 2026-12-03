@@ -7,9 +7,9 @@ import shutil
 def main():
     random.seed(0)
 
-    sizes_json = "/mnt/localssd/Data-IAA/DL3DV/metas/size_score.json"
-    images_dir = "/mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg"
-    out_root = "/mnt/localssd/Data-IAA/DL3DV/vis_size_bins"
+    sizes_json = "your_absolute_dataset_path/DL3DV/metas/size_score.json"
+    images_dir = "your_absolute_dataset_path/DL3DV/dl3dv_jpg"
+    out_root = "your_absolute_dataset_path/DL3DV/vis_size_bins"
 
     with open(sizes_json, "r", encoding="utf-8") as f:
         sizes = json.load(f)

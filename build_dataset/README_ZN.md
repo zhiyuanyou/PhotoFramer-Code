@@ -22,4 +22,4 @@
 | [FlickrCrop](shift_zoomin/FlickrCrop/README_ZN.md) | Shift 和 Zoom-in |
 | [FLMS](shift_zoomin/FLMS/README_ZN.md) | Zoom-in |
 
-每个数据来源都有用于确定裁剪坐标的 `images.tar`，以及用于实际裁剪的 `results_x4.tar`。可选的 `texts.tar` 包含 HYPIR 超分提示词。裁剪或排序标注请从复现指南所列的原始来源获取。图像配对生成后，用[共享标注器](common/label_text.py)和[合并脚本](common/add_instruct_to_meta.py)加入编辑指令。
+每个数据来源都有用于确定裁剪坐标的 `images.tar`，以及用于实际裁剪的 `results_x4.tar`。`texts.tar` 只用于 HYPIR 生成这些超分图，构建构图数据集时不需要。裁剪或排序标注请从复现指南所列的原始来源获取。图像配对生成后，用[共享标注器](common/label_text.py)和[合并脚本](common/add_instruct_to_meta.py)加入编辑指令。

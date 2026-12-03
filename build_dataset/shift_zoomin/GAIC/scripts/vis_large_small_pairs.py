@@ -80,11 +80,11 @@ def calculate_large_box(small_box, img_width, img_height):
 
 if __name__ == "__main__":
     resolution = 512
-    orig_dir = "/mnt/localssd/Data-IAA/GAIC/SR/results_x4"
-    crop_dir = "/mnt/localssd/Data-IAA/GAIC/crops_x4"
-    instruct_texts_dir = "/mnt/localssd/Data-IAA/GAIC/instruct_texts"
+    orig_dir = "your_absolute_dataset_path/GAIC/results_x4"
+    crop_dir = "your_absolute_dataset_path/GAIC/crops_x4"
+    instruct_texts_dir = "your_absolute_dataset_path/GAIC/instruct_texts"
 
-    output_dir = "/mnt/localssd/Data-IAA/GAIC/vis_large_small_pairs"
+    output_dir = "your_absolute_dataset_path/GAIC/vis_large_small_pairs"
     os.makedirs(output_dir, exist_ok=True)
 
     num_samples = 10

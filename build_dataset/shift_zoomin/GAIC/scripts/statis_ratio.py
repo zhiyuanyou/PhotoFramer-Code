@@ -5,7 +5,7 @@ from PIL import Image
 from tqdm import tqdm
 
 # 设置路径
-root_dir = '/data/zyyou/Data-IAA'
+root_dir = 'your_absolute_dataset_path'
 meta_dir = os.path.join(root_dir, 'GAIC/metas')
 
 # 加载数据

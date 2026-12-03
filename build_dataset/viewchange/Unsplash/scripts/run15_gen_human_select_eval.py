@@ -7,8 +7,8 @@ from typing import Dict, Any, Set
 
 
 select_index = 0  # 0: pair[0], 1: pair[1]
-INPUT_JSON_PATH = Path("/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/test_viewchange_instruct_filter_ir_1k.json")
-SELECT_DECODED_PATH = Path("/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/select_lq_decoded.txt")
+INPUT_JSON_PATH = Path("your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/metas/test_viewchange_instruct_filter_ir_1k.json")
+SELECT_DECODED_PATH = Path("your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/metas/select_lq_decoded.txt")
 
 
 def derive_output_path(input_json_path: Path, num: int) -> Path:

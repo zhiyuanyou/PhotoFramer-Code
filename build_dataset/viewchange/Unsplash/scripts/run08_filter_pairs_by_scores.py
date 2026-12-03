@@ -29,11 +29,11 @@ def load_scores_mapping(path):
 
 
 def main():
-    pairs_path = "/mnt/localssd/Data-IAA/Unsplash/metas/pairs_25k.json"
-    deqa_path = "/mnt/localssd/Data-IAA/Unsplash/metas/deqa_score.json"
-    size_path = "/mnt/localssd/Data-IAA/Unsplash/metas/size_score.json"
-    comp_path = "/mnt/localssd/Data-IAA/Unsplash/metas/composition_score.json"
-    art_path = "/mnt/localssd/Data-IAA/Unsplash/metas/filter_art.json"
+    pairs_path = "your_absolute_dataset_path/Unsplash/metas/pairs_25k.json"
+    deqa_path = "your_absolute_dataset_path/Unsplash/metas/deqa_score.json"
+    size_path = "your_absolute_dataset_path/Unsplash/metas/size_score.json"
+    comp_path = "your_absolute_dataset_path/Unsplash/metas/composition_score.json"
+    art_path = "your_absolute_dataset_path/Unsplash/metas/filter_art.json"
 
     deqa_threshold = 3.5
     size_threshold = 200.0
@@ -86,7 +86,7 @@ def main():
             kept[key] = new_aspect_map
 
     num_pairs = round(num_pairs / 1000)
-    out_path = f"/mnt/localssd/Data-IAA/Unsplash/metas/pairs_filter_{num_pairs}k.json"
+    out_path = f"your_absolute_dataset_path/Unsplash/metas/pairs_filter_{num_pairs}k.json"
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(kept, f, ensure_ascii=False, indent=2)

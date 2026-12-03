@@ -226,10 +226,10 @@ def create_overall_summary(categories, results, output_dir):
 def main():
     parser = argparse.ArgumentParser(description='Visualize pairs by similarity ranges')
     parser.add_argument('--json_path', type=str,
-                       default='/mnt/localssd/Data-IAA/CPC/metas/test_pairs_mos_clip0.8_9k.json',
+                       default='your_absolute_dataset_path/CPCDataset/metas/test_pairs_mos_clip0.8_9k.json',
                        help='Path to pairs JSON file')
     parser.add_argument('--data_root', type=str,
-                       default='/mnt/localssd/Data-IAA/CPC/crops_x4',
+                       default='your_absolute_dataset_path/CPCDataset/crops_x4',
                        help='Root directory for image data')
     parser.add_argument('--output_dir', type=str,
                        default='/mnt/localssd/tests/test_saliency_dinov2_diff/similarity_visualization',

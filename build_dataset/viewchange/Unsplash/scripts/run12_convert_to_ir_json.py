@@ -48,6 +48,6 @@ def main(source_path: str, output_path: str) -> None:
 
 
 if __name__ == "__main__":
-    SOURCE_JSON_PATH = "/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_instruct_filter_vggt_7k.json"
-    OUTPUT_JSON_PATH = "/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_instruct_filter_vggt_ir_7k.json"
+    SOURCE_JSON_PATH = "your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_instruct_filter_vggt_7k.json"
+    OUTPUT_JSON_PATH = "your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_instruct_filter_vggt_ir_7k.json"
     main(SOURCE_JSON_PATH, OUTPUT_JSON_PATH)

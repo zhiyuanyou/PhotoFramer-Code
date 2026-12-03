@@ -21,8 +21,8 @@ def to_python_floats(scores):
 
 
 def main():
-    images_dir = "/mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg"
-    pair_json = "/mnt/localssd/Data-IAA/DL3DV/metas/pairs_vggt_15k.json"
+    images_dir = "your_absolute_dataset_path/DL3DV/dl3dv_jpg"
+    pair_json = "your_absolute_dataset_path/DL3DV/metas/pairs_vggt_15k.json"
     with open(pair_json, "r") as f:
         pair_data = json.load(f)
     best_paths = set()
@@ -34,7 +34,7 @@ def main():
     image_paths = sorted(list(best_paths))
     print(f"num_images={len(image_paths)}")
 
-    output_json = "/mnt/localssd/Data-IAA/DL3DV/metas/deqa_score.json"
+    output_json = "your_absolute_dataset_path/DL3DV/metas/deqa_score.json"
     batch_size = 64
 
     torch.backends.cudnn.benchmark = True
@@ -49,7 +49,7 @@ def main():
     print(f"[rank {rank}/{world_size}] local_rank={local_rank}, device=cuda:{local_rank}")
 
     model = AutoModelForCausalLM.from_pretrained(
-        "/mnt/localssd/ModelZoo/IQA/DeQA-Score-Mix3",
+        "your_absolute_model_path/IQA/DeQA-Score-Mix3",
         trust_remote_code=True,
         attn_implementation="eager",
         torch_dtype=torch.float16,

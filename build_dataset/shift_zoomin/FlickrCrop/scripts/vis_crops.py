@@ -122,8 +122,8 @@ def analyze_crop_statistics(json_path):
 
 if __name__ == "__main__":
     # 设置路径
-    json_path = "/mnt/localssd/Data-IAA/FlickrCrop/cropping_training_set.json"
-    images_dir = "/mnt/localssd/Data-IAA/FlickrCrop/images"
+    json_path = "your_absolute_dataset_path/FlickrCrop/cropping_training_set.json"
+    images_dir = "your_absolute_dataset_path/FlickrCrop/images"
     
     # 分析数据统计
     analyze_crop_statistics(json_path)

@@ -33,8 +33,8 @@ def to_python_floats(scores):
 
 
 def main():
-    images_dir = "/mnt/localssd/Data-IAA/Unsplash/images_1024"
-    output_json = "/mnt/localssd/Data-IAA/Unsplash/metas/deqa_score.json"
+    images_dir = "your_absolute_dataset_path/Unsplash/images_1024"
+    output_json = "your_absolute_dataset_path/Unsplash/metas/deqa_score.json"
     batch_size = 16
 
     torch.backends.cudnn.benchmark = True
@@ -49,7 +49,7 @@ def main():
     print(f"[rank {rank}/{world_size}] local_rank={local_rank}, device=cuda:{local_rank}")
 
     model = AutoModelForCausalLM.from_pretrained(
-        "/mnt/localssd/ModelZoo/IQA/DeQA-Score-Mix3",
+        "your_absolute_model_path/IQA/DeQA-Score-Mix3",
         trust_remote_code=True,
         attn_implementation="eager",
         torch_dtype=torch.float16,

@@ -6,10 +6,10 @@
 
 ## 生成裁剪图和配对清单
 
-1. 将 `run01` 的 MAT 路径设置为 `$DATA/FLMS/release_data/500_image_dataset.mat`，输出设为 `$DATA/FLMS/metas/flms_crops.json`。
+1. 将 `run01` 的 MAT 路径设置为 `your_absolute_dataset_path/FLMS/release_data/500_image_dataset.mat`，输出设为 `your_absolute_dataset_path/FLMS/metas/flms_crops.json`。
 
    ```bash
-   d="$DATA/FLMS"; s="$CODE/FLMS/scripts"
+   d="your_absolute_dataset_path/FLMS"; s="$CODE/FLMS/scripts"
    python "$s/run01_gen_flms_crops.py"
    python - "$d" <<'PY'
    import json
@@ -46,12 +46,11 @@
 | [`run02_create_flms_crop_pairs.py`](scripts/run02_create_flms_crop_pairs.py) | 结合原图尺寸构造同宽高比的大框并按面积比筛选，输出 `flms_zoom_pairs.json`。 |
 | [`run03_crop_imgs.py`](scripts/run03_crop_imgs.py) | 读取框对，从超分原图裁剪小框，写入 `crops_x4/`。 |
 | [`run04_create_zoomin_pairs.py`](scripts/run04_create_zoomin_pairs.py) | 扫描裁剪文件，按原图与宽高比生成 `train_zoomin_*.json`。 |
-| [`run05_label_zoomin_text.py`](scripts/run05_label_zoomin_text.py) | 可选的标注入口。根据配对清单生成逐对指令 JSON。 |
 
 ### 脚本衔接
 
 - MATLAB 原始标注和超分图都是外部输入。前两步需要 SciPy/Pillow，生成筛选预览需要 Matplotlib。
-- 第 5 步仍预设 `train_zoomin_pairs_686.json`，应改用第 4 步的实际清单。标注使用 OpenAI 兼容服务，也可以改用下方的共享标注脚本。
+- 用复现指南中的共享标注器标注第 4 步的清单。
 
 ### 辅助脚本
 

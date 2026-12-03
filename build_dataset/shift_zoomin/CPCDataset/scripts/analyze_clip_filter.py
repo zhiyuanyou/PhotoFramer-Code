@@ -204,7 +204,7 @@ def check_excluded_pairs(original_json, filtered_json, data_root, model, process
 def main():
     parser = argparse.ArgumentParser(description='Check CLIP similarity filtering results')
     parser.add_argument('--data_root', type=str,
-                       default='/mnt/localssd/Data-IAA/CPC/crops_x4',
+                       default='your_absolute_dataset_path/CPCDataset/crops_x4',
                        help='Root directory of image data')
     parser.add_argument('--threshold', type=float, default=0.8,
                        help='CLIP similarity threshold used for filtering')
@@ -216,10 +216,10 @@ def main():
     args = parser.parse_args()
     
     # File paths
-    test_original = '/mnt/localssd/Data-IAA/CPC/metas/test_pairs_mos_11k.json'
-    test_filtered = '/mnt/localssd/Data-IAA/CPC/metas/test_pairs_mos_clip0.8_9k.json'
-    train_original = '/mnt/localssd/Data-IAA/CPC/metas/train_pairs_mos_99k.json'
-    train_filtered = '/mnt/localssd/Data-IAA/CPC/metas/train_pairs_mos_clip0.8_90k.json'
+    test_original = 'your_absolute_dataset_path/CPCDataset/metas/test_pairs_mos_11k.json'
+    test_filtered = 'your_absolute_dataset_path/CPCDataset/metas/test_pairs_mos_clip0.8_9k.json'
+    train_original = 'your_absolute_dataset_path/CPCDataset/metas/train_pairs_mos_99k.json'
+    train_filtered = 'your_absolute_dataset_path/CPCDataset/metas/train_pairs_mos_clip0.8_90k.json'
     
     print("=== CLIP Similarity Filtering Verification ===")
     print(f"Data root: {args.data_root}")

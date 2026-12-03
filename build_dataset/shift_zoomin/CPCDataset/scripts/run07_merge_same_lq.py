@@ -104,8 +104,8 @@ def analyze_duplicates(pair_dict):
 
 def main():
     """主函数"""
-    input_file = "/mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_clip0.8_dino0.6_9k.json"
-    output_file = "/mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_clip0.8_dino0.6_mergelq_{num}k.json"
+    input_file = "your_absolute_dataset_path/CPCDataset/metas/test_shift_rotate_clip0.8_dino0.6_9k.json"
+    output_file = "your_absolute_dataset_path/CPCDataset/metas/test_shift_rotate_clip0.8_dino0.6_mergelq_{num}k.json"
     
     print(f"=== 处理CPC重复Pairs ===")
     print(f"输入文件: {os.path.basename(input_file)}")

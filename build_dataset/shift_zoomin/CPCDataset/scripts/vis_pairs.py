@@ -141,17 +141,17 @@ def save_individual_pairs(pairs_data, output_dir):
 def main():
     parser = argparse.ArgumentParser(description='Visualize MOS pairs from pairs JSON files')
     parser.add_argument('--train_pairs', 
-                       default='/mnt/localssd/Data-IAA/CPC/metas/train_pairs_mos_99k.json',
+                       default='your_absolute_dataset_path/CPCDataset/metas/train_pairs_mos_99k.json',
                        help='Path to train pairs JSON')
     parser.add_argument('--test_pairs', 
-                       default='/mnt/localssd/Data-IAA/CPC/metas/test_pairs_mos_11k.json',
+                       default='your_absolute_dataset_path/CPCDataset/metas/test_pairs_mos_11k.json',
                        help='Path to test pairs JSON')
     parser.add_argument('--crops_dir',
-                       default='/mnt/localssd/Data-IAA/CPC/crops_x4',
+                       default='your_absolute_dataset_path/CPCDataset/crops_x4',
                        help='Base directory for cropped images')
     parser.add_argument('--num_pairs', type=int, default=500,
                        help='Number of pairs to sample')
-    parser.add_argument('--output_dir', default='/mnt/localssd/Data-IAA/CPC/vis_pairs_500',
+    parser.add_argument('--output_dir', default='your_absolute_dataset_path/CPCDataset/vis_pairs_500',
                        help='Output directory for individual pair images')
     parser.add_argument('--seed', type=int, default=42,
                        help='Random seed for reproducibility')

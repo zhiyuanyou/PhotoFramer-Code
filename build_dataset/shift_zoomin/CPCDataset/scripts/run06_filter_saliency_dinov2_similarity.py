@@ -325,13 +325,13 @@ def create_pair_visualization(result, output_dir, index):
 def main():
     parser = argparse.ArgumentParser(description='Filter pairs by saliency-weighted DINOv2 similarity')
     parser.add_argument('--input_json', type=str,
-                       default='/mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_clip0.8_9k.json',
+                       default='your_absolute_dataset_path/CPCDataset/metas/test_shift_rotate_clip0.8_9k.json',
                        help='Input pairs JSON file')
     parser.add_argument('--data_root', type=str,
-                       default='/mnt/localssd/Data-IAA/CPC/crops_x4_rotate',
+                       default='your_absolute_dataset_path/CPCDataset/crops_x4_rotate',
                        help='Root directory for image data')
     parser.add_argument('--output_json', type=str,
-                       default='/mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_clip0.8_dino0.6_{num}k.json',
+                       default='your_absolute_dataset_path/CPCDataset/metas/test_shift_rotate_clip0.8_dino0.6_{num}k.json',
                        help='Output filtered pairs JSON file')
     parser.add_argument('--similarity_threshold', type=float, default=0.6,
                        help='Similarity threshold for filtering (pairs below this will be removed)')

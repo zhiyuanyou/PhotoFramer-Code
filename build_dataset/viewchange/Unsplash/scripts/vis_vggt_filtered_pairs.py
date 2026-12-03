@@ -11,8 +11,8 @@ def read_pairs(json_path: str) -> List[Tuple[str, str]]:
 
 
 def main():
-    JSON_PATH = "/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/pairs_filter_vggt_3k.json"
-    OUT_DIR = "/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/vis_filtered"
+    JSON_PATH = "your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/metas/pairs_filter_vggt_3k.json"
+    OUT_DIR = "your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/vis_filtered"
     LIMIT = 200
 
     os.makedirs(OUT_DIR, exist_ok=True)

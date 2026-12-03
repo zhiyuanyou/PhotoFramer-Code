@@ -18,8 +18,8 @@ def write_json(file_path, obj):
 
 
 def main():
-    input_path = "/mnt/localssd/Data-IAA/Unsplash/metas/pairs_filter_11k.json"
-    output_dir = "/mnt/localssd/Data-IAA/Unsplash/metas"
+    input_path = "your_absolute_dataset_path/Unsplash/metas/pairs_filter_11k.json"
+    output_dir = "your_absolute_dataset_path/Unsplash/metas"
     train_out_path = os.path.join(output_dir, "train_pairs_filter_10k.json")
     test_out_path = os.path.join(output_dir, "test_pairs_filter_1k.json")
     seed = 42

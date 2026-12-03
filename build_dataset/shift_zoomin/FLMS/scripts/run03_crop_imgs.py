@@ -3,7 +3,7 @@
 FLMS Small Box Cropping Script
 
 读取flms_zoom_pairs.json，对每个pair中的small_box进行裁剪
-原图像来自SR/results_x4目录（4倍超分），box坐标需要x4
+原图像来自results_x4目录（4倍超分），box坐标需要x4
 保存到crops_x4文件夹，命名格式：{img_name}_x4_{ratio_tag}_box-{x1}-{y1}-{x2}-{y2}_mos5.0.jpg
 """
 
@@ -161,9 +161,9 @@ def main():
     """主函数"""
     
     # 设置路径
-    json_path = "/mnt/localssd/Data-IAA/FLMS/metas/flms_zoom_pairs.json"
-    images_dir = "/mnt/localssd/Data-IAA/FLMS/SR/results_x4"
-    save_dir = "/mnt/localssd/Data-IAA/FLMS/crops_x4"
+    json_path = "your_absolute_dataset_path/FLMS/metas/flms_zoom_pairs.json"
+    images_dir = "your_absolute_dataset_path/FLMS/results_x4"
+    save_dir = "your_absolute_dataset_path/FLMS/crops_x4"
     
     print("🎬 FLMS Small Box Cropping Script")
     print("=" * 60)

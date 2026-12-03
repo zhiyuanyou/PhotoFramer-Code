@@ -113,14 +113,14 @@ def post_process(pair_dict):
 
 
 if __name__ == "__main__":
-    crop_dir = "/mnt/localssd/Data-IAA/GAIC/crops_x4_rotate"
+    crop_dir = "your_absolute_dataset_path/GAIC/crops_x4_rotate"
     training = False
     if training:
-        json_path = "/mnt/localssd/Data-IAA/GAIC/metas/train_gaic_259k.json"
-        save_json = "/mnt/localssd/Data-IAA/GAIC/metas/train_shift_rotate_{num}k.json"
+        json_path = "your_absolute_dataset_path/GAIC/metas/train_gaic_259k.json"
+        save_json = "your_absolute_dataset_path/GAIC/metas/train_shift_rotate_{num}k.json"
     else:
-        json_path = "/mnt/localssd/Data-IAA/GAIC/metas/test_gaic_29k.json"
-        save_json = "/mnt/localssd/Data-IAA/GAIC/metas/test_shift_rotate_mergelq_{num}k.json"
+        json_path = "your_absolute_dataset_path/GAIC/metas/test_gaic_29k.json"
+        save_json = "your_absolute_dataset_path/GAIC/metas/test_shift_rotate_mergelq_{num}k.json"
 
     with open(json_path) as fr:
         metas = json.load(fr)

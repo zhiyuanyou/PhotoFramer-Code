@@ -27,14 +27,13 @@ After building the pairs, return to [step 4 of the reproduction guide](../../REP
 | [`run01_create_best_box_pairs.py`](scripts/run01_create_best_box_pairs.py) | Read per-image annotations and the official splits. Combine train and val, use `best_box` as the smaller box, and retain pairs with an area ratio below 50%. |
 | [`run02_crop_imgs.py`](scripts/run02_crop_imgs.py) | Read the train and test box pairs separately. Crop the upscaled originals into `crops_x4/`. |
 | [`run03_create_zoomin_pairs.py`](scripts/run03_create_zoomin_pairs.py) | Use the box pairs and generated crop files to export separate `train_zoomin_*.json` and `test_zoomin_*.json` manifests. |
-| [`run04_label_zoomin_text.py`](scripts/run04_label_zoomin_text.py) | Optional legacy Zoom-in labeler. Generate instructions as flat per-pair JSON files. |
-| [`run05_gen_human_select_eval.py`](scripts/run05_gen_human_select_eval.py) | Optional. Export a human evaluation subset from the labeled test manifest using a list of selected samples. |
-| [`run06_sample_train_good.py`](scripts/run06_sample_train_good.py) | Optional. Sample a high-quality subset of the generated training pairs. |
+| [`run04_gen_human_select_eval.py`](scripts/run04_gen_human_select_eval.py) | Optional. Export a human evaluation subset from the labeled test manifest using a list of selected samples. |
+| [`run05_sample_train_good.py`](scripts/run05_sample_train_good.py) | Optional. Sample a high-quality subset of the generated training pairs. |
 
 ### How the scripts fit together
 
 - Prepare the official `train.json`, `val.json`, and `test.json` files and the per-image crop annotations. Give steps 2 and 3 the actual step 1 outputs. The filename suffix depends on the number of valid box pairs.
-- Use the shared labeler for merge-compatible instructions. The legacy step 4 reads the test manifest by default and writes flat `{image}_{ratio}_{index}.json` files. The shared merger expects `{image}/{ratio}/{source}-{target}.json`.
+- Label the pair manifests with the shared labeler. The shared merger expects `{image}/{ratio}/{source}-{target}.json`.
 
 ### Auxiliary scripts
 

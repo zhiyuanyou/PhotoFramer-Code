@@ -4,8 +4,8 @@ import os
 import sys
 
 
-INPUT_JSON = "/mnt/localssd/Data-IAA/DL3DV/metas/pairs_vggt_15k.json"
-OUTPUT_JSON = "/mnt/localssd/Data-IAA/DL3DV/metas/pairs_vggt_15k_for_refine.json"
+INPUT_JSON = "your_absolute_dataset_path/DL3DV/metas/pairs_vggt_15k.json"
+OUTPUT_JSON = "your_absolute_dataset_path/DL3DV/metas/pairs_vggt_15k_for_refine.json"
 
 
 def unique_in_order(iterable):

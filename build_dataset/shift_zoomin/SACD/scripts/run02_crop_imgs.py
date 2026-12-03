@@ -5,7 +5,7 @@ SACD Best Box Cropping Script
 读取train_boxes_zoomin_small0.6_1085.json和test_boxes_zoomin_small0.6_118.json，
 对每个pair中的第二个box（best_box）进行裁剪
 使用list格式（支持多annotations）
-原图像来自SR/results_x4（4倍超分），box坐标需要x4
+原图像来自results_x4（4倍超分），box坐标需要x4
 保存到crops_x4文件夹，命名格式：{img_name}_x4_{ratio_tag}_box-{x1}-{y1}-{x2}-{y2}_mos5.0.jpg
 """
 
@@ -156,10 +156,10 @@ def main():
     """主函数"""
     
     # 设置路径
-    train_json_path = "/mnt/localssd/Data-IAA/SACD/metas/train_boxes_zoomin_small0.5_829.json"
-    test_json_path = "/mnt/localssd/Data-IAA/SACD/metas/test_boxes_zoomin_small0.5_78.json"
-    hr_dir = "/mnt/localssd/Data-IAA/SACD/SR/results_x4"
-    save_dir = "/mnt/localssd/Data-IAA/SACD/crops_x4"
+    train_json_path = "your_absolute_dataset_path/SACD/metas/train_boxes_zoomin_small0.5_829.json"
+    test_json_path = "your_absolute_dataset_path/SACD/metas/test_boxes_zoomin_small0.5_78.json"
+    hr_dir = "your_absolute_dataset_path/SACD/results_x4"
+    save_dir = "your_absolute_dataset_path/SACD/crops_x4"
     
     print(f"=== SACD Best Box Cropping ===")
     print(f"超分图像目录: {hr_dir}")

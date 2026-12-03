@@ -270,7 +270,7 @@ def main():
     print("=" * 50)
     
     # 设置路径
-    base_dir = Path("/mnt/localssd/Data-IAA/FLMS")
+    base_dir = Path("your_absolute_dataset_path/FLMS")
     json_path = base_dir / "metas" / "flms_zoom_pairs.json"
     images_dir = base_dir / "images"
     output_dir = base_dir / "visualizations"

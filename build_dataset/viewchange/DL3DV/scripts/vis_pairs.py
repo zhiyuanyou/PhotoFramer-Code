@@ -6,7 +6,7 @@ from PIL import Image
 
 
 if __name__ == "__main__":
-    json_path = "/mnt/localssd/Data-IAA/DL3DV/metas/pairs_vggt_15k.json"
+    json_path = "your_absolute_dataset_path/DL3DV/metas/pairs_vggt_15k.json"
     with open(json_path, "r") as f:
         data = json.load(f)
 
@@ -17,8 +17,8 @@ if __name__ == "__main__":
             pairs = data[scene_id][ratio]
             pairs_all += pairs
 
-    save_dir = "/mnt/localssd/Data-IAA/DL3DV/vis_pairs"
-    image_dir = "/mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg"
+    save_dir = "your_absolute_dataset_path/DL3DV/vis_pairs"
+    image_dir = "your_absolute_dataset_path/DL3DV/dl3dv_jpg"
     os.makedirs(save_dir, exist_ok=True)
     pairs = random.sample(pairs_all, num_pairs)
     for idx, pair in enumerate(pairs):

@@ -189,9 +189,9 @@ def main():
 
     filter_pairs = []
     filter_pairs_lock = threading.Lock()
-    edit_dir = "/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse"
-    meta_json = "/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_instruct_filter_10k.json"
-    save_json = "/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/pairs_filter_vggt_{num}.json"
+    edit_dir = "your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse"
+    meta_json = "your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_instruct_filter_10k.json"
+    save_json = "your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/metas/pairs_filter_vggt_{num}.json"
     with open(meta_json, "r") as f:
         data_dict = json.load(f)
     
@@ -236,7 +236,7 @@ def main():
         use_point_map = False
 
         # Initialize the model on this device
-        model = VGGT.from_pretrained("/mnt/localssd/vggt/weights/VGGT-1B").to(device)
+        model = VGGT.from_pretrained("your_absolute_model_path/VGGT/VGGT-1B").to(device)
         model.eval()
 
         while True:

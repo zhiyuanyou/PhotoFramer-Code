@@ -117,9 +117,9 @@ def convert_to_format(input_data, crop_dir):
 
 
 def main():
-    crop_dir = "/mnt/localssd/Data-IAA/FlickrCrop/crops_x4_rotate"
-    input_json_path = "/mnt/localssd/Data-IAA/FlickrCrop/metas/filtered_5vs0_valid.json"
-    output_json_path = "/mnt/localssd/Data-IAA/FlickrCrop/metas/train_shift_rotate_{}.json"
+    crop_dir = "your_absolute_dataset_path/FlickrCrop/crops_x4_rotate"
+    input_json_path = "your_absolute_dataset_path/FlickrCrop/metas/filtered_5vs0_valid.json"
+    output_json_path = "your_absolute_dataset_path/FlickrCrop/metas/train_shift_rotate_{}.json"
     
     print(f"=== FlickrCrop to GAIC Format Converter ===")
     print(f"输入文件: {input_json_path}")

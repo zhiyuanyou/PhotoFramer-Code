@@ -10,8 +10,8 @@ from PIL import Image
 def verify_crop_format():
     """验证crop格式是[left, top, width, height]还是[left, top, right, bottom]"""
     
-    input_file = '/mnt/localssd/Data-IAA/FlickrCrop/ranking_annotation.json'
-    images_dir = '/mnt/localssd/Data-IAA/FlickrCrop/images'
+    input_file = 'your_absolute_dataset_path/FlickrCrop/ranking_annotation.json'
+    images_dir = 'your_absolute_dataset_path/FlickrCrop/images'
     
     print("=== FlickrCrop Crop格式验证器 ===")
     

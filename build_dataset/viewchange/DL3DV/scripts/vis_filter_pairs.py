@@ -6,7 +6,7 @@ random.seed(131)
 
 
 if __name__ == "__main__":
-    data_dir = "/mnt/localssd/Data-IAA/DL3DV/dl3dv_processed"
+    data_dir = "your_absolute_dataset_path/DL3DV/dl3dv_processed"
     scene_ids = os.listdir(data_dir)
 
     pairs = []
@@ -27,7 +27,7 @@ if __name__ == "__main__":
                 image_best_path,
             ])
 
-    save_dir = "/mnt/localssd/Data-IAA/DL3DV/vis_filtered_pairs_com_iaa"
+    save_dir = "your_absolute_dataset_path/DL3DV/vis_filtered_pairs_com_iaa"
     os.makedirs(save_dir, exist_ok=True)
     num_samples = 100
     pairs = random.sample(pairs, min(num_samples, len(pairs)))

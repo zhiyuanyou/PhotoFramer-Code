@@ -18,7 +18,7 @@ def parse_mos(filename):
 
 
 if __name__ == "__main__":
-    json_path = "/mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_clip0.8_dino0.6_mergelq_6k.json"
+    json_path = "your_absolute_dataset_path/CPCDataset/metas/test_shift_rotate_clip0.8_dino0.6_mergelq_6k.json"
     with open(json_path) as fr:
         data = json.load(fr)
     for img_name in data:
@@ -47,7 +47,7 @@ if __name__ == "__main__":
         for ratio in data[img_name]:
             num += len(data[img_name][ratio])
     num_str = str(round(num / 1000)) + "k" if num > 1000 else str(num)
-    save_json = f"/mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_mergelqworst1_{num_str}.json"
+    save_json = f"your_absolute_dataset_path/CPCDataset/metas/test_shift_rotate_mergelqworst1_{num_str}.json"
     print(f"Saving {num} into {save_json}")
     with open(save_json, "w") as fw:
         fw.write(json.dumps(data, indent=2))

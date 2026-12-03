@@ -206,7 +206,7 @@ def analyze_dimensions(all_boxes):
 
 
 def main():
-    txt_dir = "/mnt/localssd/Data-IAA/CPC/CPCDataset/CollectedAnnotationsRaw"
+    txt_dir = "your_absolute_dataset_path/CPCDataset/CollectedAnnotationsRaw"
     
     print(f"Loading boxes data from: {txt_dir}")
     all_boxes, file_info = load_boxes_data(txt_dir)

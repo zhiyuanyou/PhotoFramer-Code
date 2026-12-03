@@ -395,10 +395,10 @@ def main():
     """Main processing function"""
     
     # File paths
-    input_json = "/mnt/localssd/Data-IAA/FLMS/metas/flms_crops.json"
-    images_dir = "/mnt/localssd/Data-IAA/FLMS/images"
-    output_json = "/mnt/localssd/Data-IAA/FLMS/metas/flms_zoom_pairs.json"
-    vis_output_dir = "/mnt/localssd/Data-IAA/FLMS/filtering_visualization"
+    input_json = "your_absolute_dataset_path/FLMS/metas/flms_crops.json"
+    images_dir = "your_absolute_dataset_path/FLMS/images"
+    output_json = "your_absolute_dataset_path/FLMS/metas/flms_zoom_pairs.json"
+    vis_output_dir = "your_absolute_dataset_path/FLMS/filtering_visualization"
     
     # Check input files
     if not os.path.exists(input_json):

@@ -69,9 +69,9 @@ def calculate_area_ratio(small_box, large_box):
 def load_sacd_splits():
     """加载SACD数据集的原始分割信息"""
     
-    train_json_path = '/mnt/localssd/Data-IAA/SACD/train.json'
-    val_json_path = '/mnt/localssd/Data-IAA/SACD/val.json'
-    test_json_path = '/mnt/localssd/Data-IAA/SACD/test.json'
+    train_json_path = 'your_absolute_dataset_path/SACD/train.json'
+    val_json_path = 'your_absolute_dataset_path/SACD/val.json'
+    test_json_path = 'your_absolute_dataset_path/SACD/test.json'
     
     print(f"=== 加载SACD原始分割信息 ===")
     
@@ -411,10 +411,10 @@ def main():
     """主函数"""
     
     # 设置路径
-    annotations_dir = '/mnt/localssd/Data-IAA/SACD/annotations'
-    images_dir = '/mnt/localssd/Data-IAA/SACD/images'
-    output_dir = '/mnt/localssd/Data-IAA/SACD/metas'
-    visualization_dir = '/mnt/localssd/Data-IAA/SACD/vis_filter_area0.5'
+    annotations_dir = 'your_absolute_dataset_path/SACD/annotations'
+    images_dir = 'your_absolute_dataset_path/SACD/images'
+    output_dir = 'your_absolute_dataset_path/SACD/metas'
+    visualization_dir = 'your_absolute_dataset_path/SACD/vis_filter_area0.5'
     
     # 设置随机种子
     random.seed(42)

@@ -1,13 +1,13 @@
 viewchange:
   json_paths:
-    - /mnt/localssd/Data-IAA/DL3DV/metas/pairs_vggt_15k_for_refine.json
+    - your_absolute_dataset_path/DL3DV/metas/pairs_vggt_15k_for_refine.json
   orig_dirs:
-    - /mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg
+    - your_absolute_dataset_path/DL3DV/dl3dv_jpg
   output_dirs:
-    - /mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg_refine
+    - your_absolute_dataset_path/DL3DV/dl3dv_jpg_refine
   num_samples: [null, ]
   instruction: "Capture the scene with better composition."
 
-pretrained_path: /mnt/localssd/ModelZoo/AR/BAGEL-7B-MoT
-model_path: /mnt/localssd/ComBagel/results/shift_153k_zoomin_11kx5_unified_fixleftright/checkpoints/save-ckpt-0070000
+pretrained_path: your_absolute_model_path/AR/BAGEL-7B-MoT
+model_path: your_absolute_experiment_path/results/shift_153k_zoomin_11kx5_unified_fixleftright/checkpoints/save-ckpt-0070000
 resume_from_ema: True

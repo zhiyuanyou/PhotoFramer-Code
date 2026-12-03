@@ -6,10 +6,10 @@ Complete steps 1 and 2 of the [reproduction guide](../../REPRODUCE_SHIFT_ZOOMIN.
 
 ## Build crops and pair manifests
 
-1. Set the MAT path in `run01` to `$DATA/FLMS/release_data/500_image_dataset.mat` and its output to `$DATA/FLMS/metas/flms_crops.json`.
+1. Set the MAT path in `run01` to `your_absolute_dataset_path/FLMS/release_data/500_image_dataset.mat` and its output to `your_absolute_dataset_path/FLMS/metas/flms_crops.json`.
 
    ```bash
-   d="$DATA/FLMS"; s="$CODE/FLMS/scripts"
+   d="your_absolute_dataset_path/FLMS"; s="$CODE/FLMS/scripts"
    python "$s/run01_gen_flms_crops.py"
    python - "$d" <<'PY'
    import json
@@ -46,12 +46,11 @@ After building the pairs, return to [step 4 of the reproduction guide](../../REP
 | [`run02_create_flms_crop_pairs.py`](scripts/run02_create_flms_crop_pairs.py) | Use original image dimensions to find larger boxes with the same aspect ratio. Filter by area ratio and write `flms_zoom_pairs.json`. |
 | [`run03_crop_imgs.py`](scripts/run03_crop_imgs.py) | Read the box pairs and crop the smaller regions from the upscaled originals into `crops_x4/`. |
 | [`run04_create_zoomin_pairs.py`](scripts/run04_create_zoomin_pairs.py) | Scan generated crops and group them by original image and aspect ratio. Write `train_zoomin_*.json`. |
-| [`run05_label_zoomin_text.py`](scripts/run05_label_zoomin_text.py) | Optional labeler. Generate per-pair instruction JSON from the pair manifest. |
 
 ### How the scripts fit together
 
 - The MATLAB annotations and upscaled images are external inputs. The first two steps require SciPy and Pillow. Matplotlib is used for filter previews.
-- Step 5 defaults to `train_zoomin_pairs_686.json`. Point it at the actual output of step 4. This labeler uses an OpenAI-compatible service. The shared labeler described in the reproduction guide is also available.
+- Label the step 4 manifest with the shared labeler from the reproduction guide.
 
 ### Auxiliary scripts
 

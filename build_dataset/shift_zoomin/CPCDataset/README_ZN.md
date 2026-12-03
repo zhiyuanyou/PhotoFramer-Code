@@ -6,10 +6,10 @@
 
 ## 生成裁剪图和配对清单
 
-1. 将 `run01` 的 `input_dir` 设置为 `$DATA/CPCDataset/CollectedAnnotationsRaw`，`save_dir` 设置为 `$DATA/CPCDataset/mos_pred_polynomial`。将 `run02` 的多项式拟合结果路径设置为 `$DATA/CPCDataset/metas/mos_optim_polynomial.json`。
+1. 将 `run01` 的 `input_dir` 设置为 `your_absolute_dataset_path/CPCDataset/CollectedAnnotationsRaw`，`save_dir` 设置为 `your_absolute_dataset_path/CPCDataset/mos_pred_polynomial`。将 `run02` 的多项式拟合结果路径设置为 `your_absolute_dataset_path/CPCDataset/metas/mos_optim_polynomial.json`。
 
    ```bash
-   d="$DATA/CPCDataset"; s="$CODE/CPCDataset/scripts"
+   d="your_absolute_dataset_path/CPCDataset"; s="$CODE/CPCDataset/scripts"
    python "$s/run01_optim_mos_polynomial.py"
    python "$s/run02_gen_mos_optim.py" --input_dir "$d/CollectedAnnotationsRaw" \
      --mos_dir "$d/mos_pred_polynomial"
@@ -47,16 +47,15 @@
 | [`run06_filter_saliency_dinov2_similarity.py`](scripts/run06_filter_saliency_dinov2_similarity.py) | Shift 分支。读取 CLIP 过滤结果，以显著性区域上的 DINOv2 相似度 0.6 再过滤。 |
 | [`run07_merge_same_lq.py`](scripts/run07_merge_same_lq.py) | Shift 测试分支。合并重复的低质量输入（LQ）。 |
 | [`run08_create_zoomin_pairs.py`](scripts/run08_create_zoomin_pairs.py) | Zoom-in 分支。从配对记录提取 MOS ≥ 4 的唯一裁剪框，构造同宽高比的大框，并保留小框面积低于大框 50% 的组合。 |
-| [`run09_label_zoomin_text.py`](scripts/run09_label_zoomin_text.py) | 可选的 Zoom-in 标注入口。用本地 Qwen2.5-VL 生成逐对指令 JSON。 |
-| [`run10_gen_human_select_eval.py`](scripts/run10_gen_human_select_eval.py) | 可选。根据已选样本清单从含指令的测试元数据导出人工评测子集。 |
-| [`run11_keep_only_test_lq.py`](scripts/run11_keep_only_test_lq.py) | 可选。按 MOS 缩减不同 LQ 的测试子集。 |
-| [`run12_sample_train_good.py`](scripts/run12_sample_train_good.py) | 可选。从构建后的训练配对中抽取高质量子集。 |
+| [`run09_gen_human_select_eval.py`](scripts/run09_gen_human_select_eval.py) | 可选。根据已选样本清单从含指令的测试元数据导出人工评测子集。 |
+| [`run10_keep_only_test_lq.py`](scripts/run10_keep_only_test_lq.py) | 可选。按 MOS 缩减不同 LQ 的测试子集。 |
+| [`run11_sample_train_good.py`](scripts/run11_sample_train_good.py) | 可选。从构建后的训练配对中抽取高质量子集。 |
 
 ### 脚本衔接
 
-- 准备 `CollectedAnnotationsRaw/`、原图和超分图。共享配置的键及旧服务器路径使用 `CPC`，这里的代码目录和当前数据目录使用 `CPCDataset`。
+- 准备 `CollectedAnnotationsRaw/`、原图和超分图。配置键和数据目录都使用 `CPCDataset`。
 - 线性 MOS 拟合和均值统计是对照实验。多项式产物才是裁剪脚本默认读取的元数据。检查聚合脚本的输入目录及输出选择。
-- Zoom-in 的默认清单是旧版 `test_pairs_mos_11k.json`。可将输入指向本次构建的原始 Shift 配对清单，脚本会跳过带 `_rot…` 后缀的记录。标注时将 `*_zoomin_pairs_*.json` 的旧默认值指向实际生成的 `*_zoomin_*.json`。
+- Zoom-in 的默认清单是旧版 `test_pairs_mos_11k.json`。可将输入指向本次构建的原始 Shift 配对清单，脚本会跳过带 `_rot…` 后缀的记录。用共享标注器标注实际生成的 `*_zoomin_*.json`。
 - Shift 指令由共享标注脚本生成。训练配对用 DINOv2 过滤后的清单；合并 LQ 是测试分支。
 
 ### 辅助脚本

@@ -8,7 +8,7 @@ def load_json(path):
 
 
 def main():
-    base = "/mnt/localssd/Data-IAA/DL3DV/metas"
+    base = "your_absolute_dataset_path/DL3DV/metas"
     deqa_path = os.path.join(base, "deqa_score.json")
     size_path = os.path.join(base, "size_score.json")
     train_path = os.path.join(base, "train_viewchange_instruct_14k.json")

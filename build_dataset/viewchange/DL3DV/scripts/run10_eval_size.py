@@ -3,8 +3,8 @@ import json
 
 
 def main():
-    images_dir = "/mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg"
-    pair_json = "/mnt/localssd/Data-IAA/DL3DV/metas/pairs_vggt_15k.json"
+    images_dir = "your_absolute_dataset_path/DL3DV/dl3dv_jpg"
+    pair_json = "your_absolute_dataset_path/DL3DV/metas/pairs_vggt_15k.json"
     with open(pair_json, "r") as f:
         pair_data = json.load(f)
     best_paths = set()
@@ -16,7 +16,7 @@ def main():
     image_paths = sorted(list(best_paths))
     print(f"num_images={len(image_paths)}")
 
-    output_json = "/mnt/localssd/Data-IAA/DL3DV/metas/size_score.json"
+    output_json = "your_absolute_dataset_path/DL3DV/metas/size_score.json"
 
     results = {}
 

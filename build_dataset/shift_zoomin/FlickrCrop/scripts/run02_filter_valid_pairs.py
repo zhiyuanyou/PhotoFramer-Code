@@ -160,8 +160,8 @@ def filter_valid_pairs(data):
 
 
 def main():
-    input_json_path = "/mnt/localssd/Data-IAA/FlickrCrop/metas/filtered_5vs0_ranking_annotation.json"
-    output_json_path = "/mnt/localssd/Data-IAA/FlickrCrop/metas/filtered_5vs0_valid.json"
+    input_json_path = "your_absolute_dataset_path/FlickrCrop/metas/filtered_5vs0_ranking_annotation.json"
+    output_json_path = "your_absolute_dataset_path/FlickrCrop/metas/filtered_5vs0_valid.json"
     
     print(f"=== FlickrCrop Ratio Consistent Pairs Filter ===")
     print(f"输入文件: {input_json_path}")

@@ -6,10 +6,10 @@ Complete steps 1 and 2 of the [reproduction guide](../../REPRODUCE_SHIFT_ZOOMIN.
 
 ## Build crops and pair manifests
 
-1. Set `input_dir` in `run01` to `$DATA/CPCDataset/CollectedAnnotationsRaw` and `save_dir` to `$DATA/CPCDataset/mos_pred_polynomial`. Set the polynomial output in `run02` to `$DATA/CPCDataset/metas/mos_optim_polynomial.json`.
+1. Set `input_dir` in `run01` to `your_absolute_dataset_path/CPCDataset/CollectedAnnotationsRaw` and `save_dir` to `your_absolute_dataset_path/CPCDataset/mos_pred_polynomial`. Set the polynomial output in `run02` to `your_absolute_dataset_path/CPCDataset/metas/mos_optim_polynomial.json`.
 
    ```bash
-   d="$DATA/CPCDataset"; s="$CODE/CPCDataset/scripts"
+   d="your_absolute_dataset_path/CPCDataset"; s="$CODE/CPCDataset/scripts"
    python "$s/run01_optim_mos_polynomial.py"
    python "$s/run02_gen_mos_optim.py" --input_dir "$d/CollectedAnnotationsRaw" \
      --mos_dir "$d/mos_pred_polynomial"
@@ -47,16 +47,15 @@ After building the pairs, return to [step 4 of the reproduction guide](../../REP
 | [`run06_filter_saliency_dinov2_similarity.py`](scripts/run06_filter_saliency_dinov2_similarity.py) | Shift branch. Filter the CLIP output again at a DINOv2 similarity threshold of 0.6 on salient regions. |
 | [`run07_merge_same_lq.py`](scripts/run07_merge_same_lq.py) | Shift test branch. Merge pairs with the same low-quality input (LQ). |
 | [`run08_create_zoomin_pairs.py`](scripts/run08_create_zoomin_pairs.py) | Zoom-in branch. Extract unique boxes with MOS ≥ 4. Find larger boxes with the same aspect ratio and keep pairs whose small box covers less than 50% of the larger box. |
-| [`run09_label_zoomin_text.py`](scripts/run09_label_zoomin_text.py) | Optional Zoom-in labeler. Use local Qwen2.5-VL to generate per-pair instruction JSON. |
-| [`run10_gen_human_select_eval.py`](scripts/run10_gen_human_select_eval.py) | Optional. Export a human evaluation subset from the labeled test manifest using a list of selected samples. |
-| [`run11_keep_only_test_lq.py`](scripts/run11_keep_only_test_lq.py) | Optional. Use MOS to select a smaller test subset of distinct LQ inputs. |
-| [`run12_sample_train_good.py`](scripts/run12_sample_train_good.py) | Optional. Sample a high-quality subset of the generated training pairs. |
+| [`run09_gen_human_select_eval.py`](scripts/run09_gen_human_select_eval.py) | Optional. Export a human evaluation subset from the labeled test manifest using a list of selected samples. |
+| [`run10_keep_only_test_lq.py`](scripts/run10_keep_only_test_lq.py) | Optional. Use MOS to select a smaller test subset of distinct LQ inputs. |
+| [`run11_sample_train_good.py`](scripts/run11_sample_train_good.py) | Optional. Sample a high-quality subset of the generated training pairs. |
 
 ### How the scripts fit together
 
-- Prepare `CollectedAnnotationsRaw/`, the originals, and the upscaled images. Shared configuration keys and historical server paths use `CPC`. The current code and data directories use `CPCDataset`.
+- Prepare `CollectedAnnotationsRaw/`, the originals, and the upscaled images. Configuration keys and data directories use `CPCDataset`.
 - The linear fit and mean MOS are comparison runs. The cropper reads the polynomial output by default. Check the aggregation script’s input directory and output selection.
-- Zoom-in defaults to the historical `test_pairs_mos_11k.json`. Point it at the raw Shift manifest from this run. The script skips crops with a `_rot…` suffix. For labeling, replace the historical `*_zoomin_pairs_*.json` input with the generated `*_zoomin_*.json`.
+- Zoom-in defaults to the historical `test_pairs_mos_11k.json`. Point it at the raw Shift manifest from this run. The script skips crops with a `_rot…` suffix. Label the generated `*_zoomin_*.json` with the shared labeler.
 - Generate Shift instructions with the shared labeler. Use the DINOv2-filtered manifest for training. LQ merging applies to the test branch.
 
 ### Auxiliary scripts

@@ -229,16 +229,16 @@ def worker_process(gpu_id, samples_queue, model_path, save_dir, resolution, idx_
 
 
 if __name__ == "__main__":
-    save_dir = "/mnt/localssd/Data-IAA/DL3DV/compare_orig_edit_qwen_reverse"
+    save_dir = "your_absolute_dataset_path/DL3DV/compare_orig_edit_qwen_reverse"
     os.makedirs(save_dir, exist_ok=True)
 
-    root_dir = "/mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg_refine"
+    root_dir = "your_absolute_dataset_path/DL3DV/dl3dv_jpg_refine"
     orig_paths = sorted(glob.glob(os.path.join(root_dir, "*_orig.jpg")))
     edit_paths = sorted(glob.glob(os.path.join(root_dir, "*_edit.jpg")))
     text_paths = sorted(glob.glob(os.path.join(root_dir, "*_reason.txt")))
     assert len(orig_paths) == len(edit_paths) == len(text_paths)
 
-    model_path = "/mnt/localssd/ModelZoo/VLM/Qwen2.5-VL-32B-Instruct"
+    model_path = "your_absolute_model_path/VLM/Qwen2.5-VL-32B-Instruct"
     num_gpus = torch.cuda.device_count()
     print(f"Found {num_gpus} GPUs available")
     resolution = 512

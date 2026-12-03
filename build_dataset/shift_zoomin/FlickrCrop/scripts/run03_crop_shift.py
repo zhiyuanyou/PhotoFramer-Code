@@ -88,12 +88,29 @@ def process_one_crop(img, crop_box, img_name_no_ext, vote, save_dir, cfg_rotatio
     return True
 
 
+def resolve_released_image(images_dir, filename):
+    """Find a released image by name, accepting a different extension."""
+    direct = os.path.join(images_dir, filename)
+    if os.path.isfile(direct):
+        return direct
+    stem = os.path.splitext(filename)[0]
+    matches = []
+    for extension in (".jpg", ".jpeg", ".png", ".webp"):
+        candidate = os.path.join(images_dir, stem + extension)
+        if os.path.isfile(candidate):
+            matches.append(candidate)
+    if len(matches) == 1:
+        return matches[0]
+    if len(matches) > 1:
+        raise ValueError(f"Multiple images match {stem} under {images_dir}: {matches}")
+    raise FileNotFoundError(f"Image not found for {filename} under {images_dir}")
+
+
 def process_one_image(image_data, images_dir, save_dir, cfg_rotation):    
     url = image_data["url"]
     img_filename = os.path.basename(url)
-    img_name_no_ext = os.path.splitext(img_filename)[0]
-
-    img_path = os.path.join(images_dir, img_name_no_ext + '.jpg')
+    img_path = resolve_released_image(images_dir, img_filename)
+    img_name_no_ext = os.path.splitext(os.path.basename(img_path))[0]
     img = Image.open(img_path).convert('RGB')
 
     crops = image_data["crops"]
@@ -122,9 +139,9 @@ def main():
         "sr_scale": 4,
     }
 
-    json_path = "/mnt/localssd/Data-IAA/FlickrCrop/metas/filtered_5vs0_valid.json"
-    images_dir = "/mnt/localssd/Data-IAA/FlickrCrop/SR/results_x4"
-    save_dir = "/mnt/localssd/Data-IAA/FlickrCrop/crops_x4_rotate"
+    json_path = "your_absolute_dataset_path/FlickrCrop/metas/filtered_5vs0_valid.json"
+    images_dir = "your_absolute_dataset_path/FlickrCrop/results_x4"
+    save_dir = "your_absolute_dataset_path/FlickrCrop/crops_x4_rotate"
     os.makedirs(save_dir, exist_ok=True)
 
     with open(json_path, 'r', encoding='utf-8') as f:

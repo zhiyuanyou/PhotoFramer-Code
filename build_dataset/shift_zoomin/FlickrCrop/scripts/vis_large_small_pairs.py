@@ -95,13 +95,13 @@ def calculate_large_box(small_box, img_width, img_height):
 
 if __name__ == "__main__":
     resolution = 512
-    orig_dir = "/mnt/localssd/Data-IAA/FlickrCrop/SR/results_x4"
-    crop_dir = "/mnt/localssd/Data-IAA/FlickrCrop/crops_x4"
+    orig_dir = "your_absolute_dataset_path/FlickrCrop/results_x4"
+    crop_dir = "your_absolute_dataset_path/FlickrCrop/crops_x4"
 
-    output_dir = "/mnt/localssd/Data-IAA/FlickrCrop/vis_large_small_pairs"
+    output_dir = "your_absolute_dataset_path/FlickrCrop/vis_large_small_pairs"
     os.makedirs(output_dir, exist_ok=True)
 
-    json_path = "/mnt/localssd/Data-IAA/FlickrCrop/metas/train_zoomin_pairs_110.json"
+    json_path = "your_absolute_dataset_path/FlickrCrop/metas/train_zoomin_pairs_110.json"
     with open(json_path, "r") as f:
         data = json.load(f)
     for img_name in data:

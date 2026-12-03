@@ -28,8 +28,8 @@ def cal_iou(boxA, boxB):
     return inter_area / union_area if union_area > 0 else 0
 
 # ==== 配置 ====
-json_path = "/data/zyyou/Data-IAA/GAIC/metas/pairs_mos.json"
-root_dir = "/data/zyyou/Data-IAA/GAIC/crops_x4"
+json_path = "your_absolute_dataset_path/GAIC/metas/pairs_mos.json"
+root_dir = "your_absolute_dataset_path/GAIC/crops_x4"
 thre_iou = 0.321
 save_dir = f"./pairs_iou_less_{thre_iou}"  # 保存拼接图像的文件夹
 max_samples = 100

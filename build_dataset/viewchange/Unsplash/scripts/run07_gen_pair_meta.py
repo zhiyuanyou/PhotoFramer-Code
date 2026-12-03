@@ -25,9 +25,9 @@ def build_pairs(data, edit_dir):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Pair reverse edits with their original images.")
-    parser.add_argument("--input", type=Path, default="/mnt/localssd/Data-IAA/Unsplash/metas/test_dist_25k.json")
-    parser.add_argument("--edit-dir", type=Path, default="/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse")
-    parser.add_argument("--output", type=Path, default="/mnt/localssd/Data-IAA/Unsplash/metas/pairs_25k.json")
+    parser.add_argument("--input", type=Path, default="your_absolute_dataset_path/Unsplash/metas/test_dist_25k.json")
+    parser.add_argument("--edit-dir", type=Path, default="your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse")
+    parser.add_argument("--output", type=Path, default="your_absolute_dataset_path/Unsplash/metas/pairs_25k.json")
     args = parser.parse_args()
 
     with args.input.open() as stream:

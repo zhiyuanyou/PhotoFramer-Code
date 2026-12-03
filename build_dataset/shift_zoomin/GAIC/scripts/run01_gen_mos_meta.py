@@ -39,7 +39,7 @@ questions = [
 ]
 
 # 数据根目录与图片相对目录
-root_dir = '/mnt/localssd/Data-IAA'
+root_dir = 'your_absolute_dataset_path'
 img_dir = "GAIC/images"
 
 # 存储数据
@@ -61,7 +61,7 @@ for split, target_list in split_to_target.items():
     for txt_file in sorted(os.listdir(ann_dir)):
         if not txt_file.endswith('.txt'):
             continue
-        image_name = os.path.join(img_dir, txt_file.replace('.txt', '.jpg'))
+        image_name = os.path.join(img_dir, split, txt_file.replace('.txt', '.jpg'))
         image_path = os.path.join(root_dir, image_name)
         assert os.path.exists(image_path), f"Image not found: {image_path}"
 
@@ -124,7 +124,7 @@ def sample_test_set_by_images(train_list, test_list, target_ratio=0.1):
     # 如果test images已经符合或小于目标数量，不采样
     if test_image_count <= target_test_count:
         print(f"Test set already appropriate, keeping all {test_image_count} images")
-        return test_list
+        return train_list, test_list
 
     # 随机采样test images
     sampled_test_images = random.sample(list(test_images), target_test_count)
@@ -157,19 +157,19 @@ for entry in train_list + test_list:
     entry["solution"] = entry["mos_norm_global"]
 
 # 保存为 JSON 文件
-os.makedirs(os.path.join('/mnt/localssd/Data-IAA/GAIC/metas'), exist_ok=True)
+os.makedirs(os.path.join('your_absolute_dataset_path/GAIC/metas'), exist_ok=True)
 
 # 执行采样
 train_list, test_list = sample_test_set_by_images(train_list, test_list, target_ratio=0.1)
 
 print(f"{len(train_list)} into train")
 num_train = round(len(train_list) / 1000)
-with open(os.path.join(f'/mnt/localssd/Data-IAA/GAIC/metas/train_gaic_{num_train}k.json'), 'w') as f:
+with open(os.path.join(f'your_absolute_dataset_path/GAIC/metas/train_gaic_{num_train}k.json'), 'w') as f:
     train_list = sorted(train_list, key=lambda m: m["image"])
     json.dump(train_list, f, indent=2)
 
 print(f"{len(test_list)} into test")
 num_test = round(len(test_list) / 1000)
-with open(os.path.join(f'/mnt/localssd/Data-IAA/GAIC/metas/test_gaic_{num_test}k.json'), 'w') as f:
+with open(os.path.join(f'your_absolute_dataset_path/GAIC/metas/test_gaic_{num_test}k.json'), 'w') as f:
     test_list = sorted(test_list, key=lambda m: m["image"])
     json.dump(test_list, f, indent=2)

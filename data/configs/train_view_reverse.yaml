@@ -11,8 +11,8 @@ viewchange_dataset:
     min_image_size: 224
   is_mandatory: true
   img_dir_1:  # Original images in DL3DV
-    - /mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg
+    - your_absolute_dataset_path/DL3DV/dl3dv_jpg
   json_path:
-    - /mnt/localssd/Data-IAA/DL3DV/metas/train_viewchange_reverse_instruct_40k_best3_poor10.json
+    - your_absolute_dataset_path/DL3DV/metas/train_viewchange_reverse_instruct_40k_best3_poor10.json
   resolution: 512
   weight: 1

@@ -12,8 +12,8 @@ import numpy as np
 def verify_coordinate_format():
     """验证坐标格式"""
     
-    annotations_dir = '/mnt/localssd/Data-IAA/SACD/annotations'
-    images_dir = '/mnt/localssd/Data-IAA/SACD/images'
+    annotations_dir = 'your_absolute_dataset_path/SACD/annotations'
+    images_dir = 'your_absolute_dataset_path/SACD/images'
     
     print(f"=== SACD 坐标格式验证 ===")
     
@@ -101,8 +101,8 @@ def verify_coordinate_format():
 def analyze_coordinate_statistics():
     """通过统计分析判断坐标格式"""
     
-    annotations_dir = '/mnt/localssd/Data-IAA/SACD/annotations'
-    images_dir = '/mnt/localssd/Data-IAA/SACD/images'
+    annotations_dir = 'your_absolute_dataset_path/SACD/annotations'
+    images_dir = 'your_absolute_dataset_path/SACD/images'
     
     print(f"\n=== 坐标统计分析 ===")
     
@@ -184,8 +184,8 @@ def make_final_judgment():
     print(f"\n=== 最终判断 ===")
     
     # 基于之前的分析给出判断
-    annotations_dir = '/mnt/localssd/Data-IAA/SACD/annotations'
-    images_dir = '/mnt/localssd/Data-IAA/SACD/images'
+    annotations_dir = 'your_absolute_dataset_path/SACD/annotations'
+    images_dir = 'your_absolute_dataset_path/SACD/images'
     
     # 测试一个具体的例子
     json_files = [f for f in os.listdir(annotations_dir) if f.endswith('.json')]

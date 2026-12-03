@@ -9,8 +9,8 @@ from torchvision import transforms
 import random
 
 # ==== 配置 ====
-json_path = "/data/zyyou/Data-IAA/GAIC/metas/pairs_mos.json"
-root_dir = "/data/zyyou/Data-IAA/GAIC/crops_x4"
+json_path = "your_absolute_dataset_path/GAIC/metas/pairs_mos.json"
+root_dir = "your_absolute_dataset_path/GAIC/crops_x4"
 similarity_threshold = 0.6
 save_dir = f"./pairs_dinov2_sim_less_{similarity_threshold}"
 max_samples = 100

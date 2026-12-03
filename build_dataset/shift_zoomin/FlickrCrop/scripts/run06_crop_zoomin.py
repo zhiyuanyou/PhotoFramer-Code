@@ -109,10 +109,10 @@ def process_json_file(json_path, images_dir, save_dir, split_name):
 
 
 def main():
-    train_json_path = "/mnt/localssd/Data-IAA/FlickrCrop/metas/train_boxes_zoomin_small0.5_87.json"
-    test_json_path = "/mnt/localssd/Data-IAA/FlickrCrop/metas/test_boxes_zoomin_small0.5_24.json"
-    images_dir = "/mnt/localssd/Data-IAA/FlickrCrop/SR/results_x4"
-    save_dir = "/mnt/localssd/Data-IAA/FlickrCrop/crops_x4_zoomin"
+    train_json_path = "your_absolute_dataset_path/FlickrCrop/metas/train_boxes_zoomin_small0.5_87.json"
+    test_json_path = "your_absolute_dataset_path/FlickrCrop/metas/test_boxes_zoomin_small0.5_24.json"
+    images_dir = "your_absolute_dataset_path/FlickrCrop/results_x4"
+    save_dir = "your_absolute_dataset_path/FlickrCrop/crops_x4_zoomin"
     
     print(f"=== FlickrCrop Small Box Cropping ===")
     print(f"超分图像目录: {images_dir}")

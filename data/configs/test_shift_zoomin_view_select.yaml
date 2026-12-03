@@ -1,50 +1,47 @@
 shift:
   json_paths:
-    - /mnt/localssd/Data-IAA/GAIC/metas/test_shift_rotate_instruct_select_162.json
-    - /mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_instruct_select_266.json
+    - your_absolute_dataset_path/GAIC/metas/test_shift_rotate_instruct_select_162.json
+    - your_absolute_dataset_path/CPCDataset/metas/test_shift_rotate_instruct_select_266.json
   orig_dirs:
-    - /mnt/localssd/Data-IAA/GAIC/crops_x4_rotate
-    - /mnt/localssd/Data-IAA/CPC/crops_x4_rotate
+    - your_absolute_dataset_path/GAIC/crops_x4_rotate
+    - your_absolute_dataset_path/CPCDataset/crops_x4_rotate
   output_dirs:
-    - /mnt/localssd/ComBagel/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/infer/checkpoint-0052000-ema/res_shift/GAIC/
-    - /mnt/localssd/ComBagel/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/infer/checkpoint-0052000-ema/res_shift/CPC/
+    - your_absolute_experiment_path/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/infer/checkpoint-0052000-ema/res_shift/GAIC/
+    - your_absolute_experiment_path/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/infer/checkpoint-0052000-ema/res_shift/CPC/
   num_samples: [null, null]
   instruction: "Shift the framing of this scene to improve its overall composition."
 
 zoomin:
   json_paths:
-    - /mnt/localssd/Data-IAA/GAIC/metas/test_zoomin_instruct_select_131.json
-    - /mnt/localssd/Data-IAA/CPC/metas/test_zoomin_instruct_select_177.json
-    - /mnt/localssd/Data-IAA/SACD/metas/test_zoomin_instruct_select_58.json
+    - your_absolute_dataset_path/GAIC/metas/test_zoomin_instruct_select_131.json
+    - your_absolute_dataset_path/CPCDataset/metas/test_zoomin_instruct_select_177.json
+    - your_absolute_dataset_path/SACD/metas/test_zoomin_instruct_select_58.json
   orig_dirs:
-    - /mnt/localssd/Data-IAA/GAIC/SR/results_x4
-    - /mnt/localssd/Data-IAA/CPC/SR/results_x4
-    - /mnt/localssd/Data-IAA/SACD/SR/results_x4
+    - your_absolute_dataset_path/GAIC/results_x4
+    - your_absolute_dataset_path/CPCDataset/results_x4
+    - your_absolute_dataset_path/SACD/results_x4
   output_dirs:
-    - /mnt/localssd/ComBagel/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/infer/checkpoint-0052000-ema/res_zoomin/GAIC/
-    - /mnt/localssd/ComBagel/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/infer/checkpoint-0052000-ema/res_zoomin/CPC/
-    - /mnt/localssd/ComBagel/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/infer/checkpoint-0052000-ema/res_zoomin/SACD/
+    - your_absolute_experiment_path/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/infer/checkpoint-0052000-ema/res_zoomin/GAIC/
+    - your_absolute_experiment_path/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/infer/checkpoint-0052000-ema/res_zoomin/CPC/
+    - your_absolute_experiment_path/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/infer/checkpoint-0052000-ema/res_zoomin/SACD/
   num_samples: [null, null, null]
   instruction: "Zoom in the framing of this scene to improve its overall composition."
 
 viewchange:
   json_paths:
-    # - /mnt/localssd/Data-IAA/DL3DV/metas/test_viewchange_instruct_1k.json
-    - /mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/test_viewchange_instruct_filter_ir_select_145.json
-    - /mnt/localssd/Data-IAA/NextCam/results_reverse/checkpoint-0020000-ema/metas/test_viewchange_instruct_filter_ir_select_180.json
+    # - your_absolute_dataset_path/DL3DV/metas/test_viewchange_instruct_1k.json
+    - your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/metas/test_viewchange_instruct_filter_ir_select_145.json
   orig_dirs:
-    # - /mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg
-    - /mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse_blurds4ir500
-    - /mnt/localssd/Data-IAA/NextCam/results_reverse/checkpoint-0020000-ema/NextCam_viewchange_reverse_blurds4ir500
+    # - your_absolute_dataset_path/DL3DV/dl3dv_jpg
+    - your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse_blurds4ir500
   output_dirs:
-    # - /mnt/localssd/ComBagel/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/infer/checkpoint-0052000-ema/res_view/DL3DV
-    - /mnt/localssd/ComBagel/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/infer/checkpoint-0052000-ema/res_view/Unsplash
-    - /mnt/localssd/ComBagel/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/infer/checkpoint-0052000-ema/res_view/NextCam
-  num_samples: [null, null]
+    # - your_absolute_experiment_path/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/infer/checkpoint-0052000-ema/res_view/DL3DV
+    - your_absolute_experiment_path/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/infer/checkpoint-0052000-ema/res_view/Unsplash
+  num_samples: [null]
   instruction: "Change the viewpoint of this scene to improve its overall composition."
 
-pretrained_path: /mnt/localssd/ModelZoo/AR/BAGEL-7B-MoT
-model_path: /mnt/localssd/ComBagel/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/checkpoints/save-ckpt-0052000
+pretrained_path: your_absolute_model_path/AR/BAGEL-7B-MoT
+model_path: your_absolute_experiment_path/results/shift_153k_zoomin_11k_view_24k_blurds4ir500_fixinst2/checkpoints/save-ckpt-0052000
 resume_from_ema: True
 
 # cfg_text_scale: 0.0  # default is 4.0

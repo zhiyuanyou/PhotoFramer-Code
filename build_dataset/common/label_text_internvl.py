@@ -296,7 +296,7 @@ if __name__ == "__main__":
             data.update(json.load(f))
     print(f"Loaded {len(data)} images with multiple ratios")
 
-    model_path = "/mnt/localssd/ModelZoo/VLM/InternVL3_5-30B-A3B"
+    model_path = "your_absolute_model_path/VLM/InternVL3_5-30B-A3B"
     num_gpus = torch.cuda.device_count()
     print(f"Found {num_gpus} GPUs available")
     resolution = 512

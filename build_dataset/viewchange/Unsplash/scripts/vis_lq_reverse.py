@@ -60,13 +60,13 @@ def main():
     random.seed(0)
 
     # Inputs
-    metas_dir = "/mnt/localssd/Data-IAA/Unsplash/metas"
+    metas_dir = "your_absolute_dataset_path/Unsplash/metas"
     deqa_json = os.path.join(metas_dir, "deqa_score.json")
     size_json = os.path.join(metas_dir, "size_score.json")
     comp_json = os.path.join(metas_dir, "composition_score.json")
 
-    reverse_dir = "/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse"
-    out_root = "/mnt/localssd/Data-IAA/Unsplash/vis_reverse_samples"
+    reverse_dir = "your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse"
+    out_root = "your_absolute_dataset_path/Unsplash/vis_reverse_samples"
 
     # Load scores
     deqa_scores = load_json(deqa_json)  # {fname: float}

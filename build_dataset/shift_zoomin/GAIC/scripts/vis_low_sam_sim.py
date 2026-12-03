@@ -12,8 +12,8 @@ from torchvision.transforms.functional import normalize
 import random
 
 # ==== 配置 ====
-json_path = "/data/zyyou/Data-IAA/GAIC/metas/pairs_mos.json"
-root_dir = "/data/zyyou/Data-IAA/GAIC/crops_x4"
+json_path = "your_absolute_dataset_path/GAIC/metas/pairs_mos.json"
+root_dir = "your_absolute_dataset_path/GAIC/crops_x4"
 similarity_threshold = 0.6
 save_dir = f"./pairs_sam_sim_less_{similarity_threshold}"
 max_samples = 100
@@ -22,7 +22,7 @@ os.makedirs(save_dir, exist_ok=True)
 
 # 加载 SAM 模型
 def load_sam_model(model_type="vit_b"):
-    checkpoint_path = "/data/zyyou/Data-IAA/GAIC/weights/sam_vit_b_01ec64.pth"
+    checkpoint_path = "your_absolute_dataset_path/GAIC/weights/sam_vit_b_01ec64.pth"
     model = sam_model_registry[model_type](checkpoint=checkpoint_path)
     model.eval().cuda()
     return model

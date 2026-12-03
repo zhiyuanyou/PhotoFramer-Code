@@ -55,9 +55,9 @@ def dedup_test_split_by_source(test_data: Dict, seed: int) -> Dict:
 
 def main():
     parser = argparse.ArgumentParser(description="Split pair metadata by scene and deduplicate test pairs by source.")
-    parser.add_argument("--input", default="/mnt/localssd/Data-IAA/DL3DV/metas/pairs_vggt_15k_reverse.json")
-    parser.add_argument("--train-output", default="/mnt/localssd/Data-IAA/DL3DV/metas/train_viewchange_reverse_14k.json")
-    parser.add_argument("--test-output", default="/mnt/localssd/Data-IAA/DL3DV/metas/test_viewchange_reverse_348.json")
+    parser.add_argument("--input", default="your_absolute_dataset_path/DL3DV/metas/pairs_vggt_15k_reverse.json")
+    parser.add_argument("--train-output", default="your_absolute_dataset_path/DL3DV/metas/train_viewchange_reverse_14k.json")
+    parser.add_argument("--test-output", default="your_absolute_dataset_path/DL3DV/metas/test_viewchange_reverse_348.json")
     args = parser.parse_args()
     with open(args.input, "r", encoding="utf-8") as f:
         data = json.load(f)

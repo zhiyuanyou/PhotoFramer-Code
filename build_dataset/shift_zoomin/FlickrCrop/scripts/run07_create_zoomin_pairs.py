@@ -80,12 +80,12 @@ def convert_to_zoomin_pairs(input_data, crop_dir):
 
 
 def main():
-    crop_dir = "/mnt/localssd/Data-IAA/FlickrCrop/crops_x4_zoomin"
+    crop_dir = "your_absolute_dataset_path/FlickrCrop/crops_x4_zoomin"
     input_json_path = [
-        "/mnt/localssd/Data-IAA/FlickrCrop/metas/train_boxes_zoomin_small0.5_87.json",
-        "/mnt/localssd/Data-IAA/FlickrCrop/metas/test_boxes_zoomin_small0.5_24.json"
+        "your_absolute_dataset_path/FlickrCrop/metas/train_boxes_zoomin_small0.5_87.json",
+        "your_absolute_dataset_path/FlickrCrop/metas/test_boxes_zoomin_small0.5_24.json"
     ]
-    output_json_path = "/mnt/localssd/Data-IAA/FlickrCrop/metas/train_zoomin_{}.json"
+    output_json_path = "your_absolute_dataset_path/FlickrCrop/metas/train_zoomin_{}.json"
     
     print(f"=== FlickrCrop Zoomin Pairs Creator ===")
     print(f"输入文件: {input_json_path}")

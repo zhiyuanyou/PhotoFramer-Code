@@ -256,13 +256,13 @@ Examples:
     )
     
     parser.add_argument('--input', type=str,
-                       default='/mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_11k.json',
+                       default='your_absolute_dataset_path/CPCDataset/metas/test_shift_rotate_11k.json',
                        help='Path to input JSON file')
     parser.add_argument('--data_root', type=str,
-                       default='/mnt/localssd/Data-IAA/CPC/crops_x4_rotate',
+                       default='your_absolute_dataset_path/CPCDataset/crops_x4_rotate',
                        help='Root directory of image data')
     parser.add_argument('--output', type=str,
-                       default='/mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_clip0.8_{num}k.json',
+                       default='your_absolute_dataset_path/CPCDataset/metas/test_shift_rotate_clip0.8_{num}k.json',
                        help='Path to output JSON file (use {num} for auto numbering)')
     parser.add_argument('--threshold', type=float, default=0.8,
                        help='Minimum CLIP similarity threshold (default: 0.8)')

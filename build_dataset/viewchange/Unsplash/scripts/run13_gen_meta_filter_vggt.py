@@ -2,9 +2,9 @@ import json
 import os
 
 
-ORIG_JSON = "/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_instruct_filter_ir_10k.json"
-FILTER_JSON = "/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/pairs_filter_vggt_3k.json"
-OUTPUT_JSON = "/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_instruct_filter_vggt_ir_{num}.json"
+ORIG_JSON = "your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_instruct_filter_ir_10k.json"
+FILTER_JSON = "your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/metas/pairs_filter_vggt_3k.json"
+OUTPUT_JSON = "your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_instruct_filter_vggt_ir_{num}.json"
 
 
 def build_filter_set(filter_json_path: str) -> set:

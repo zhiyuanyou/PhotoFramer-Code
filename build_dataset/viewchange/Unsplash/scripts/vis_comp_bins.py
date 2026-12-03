@@ -7,9 +7,9 @@ import shutil
 def main():
     random.seed(0)
 
-    scores_json = "/mnt/localssd/Data-IAA/Unsplash/metas/composition_score.json"
-    images_dir = "/mnt/localssd/Data-IAA/Unsplash/images_1024"
-    out_root = "/mnt/localssd/Data-IAA/Unsplash/vis_comp_bins"
+    scores_json = "your_absolute_dataset_path/Unsplash/metas/composition_score.json"
+    images_dir = "your_absolute_dataset_path/Unsplash/images_1024"
+    out_root = "your_absolute_dataset_path/Unsplash/vis_comp_bins"
 
     with open(scores_json, "r", encoding="utf-8") as f:
         data = json.load(f)

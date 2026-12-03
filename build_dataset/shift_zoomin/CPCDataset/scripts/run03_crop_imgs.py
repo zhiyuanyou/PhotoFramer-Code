@@ -8,9 +8,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from utils_rotate import random_rotation
 
 
-save_dir = "/mnt/localssd/Data-IAA/CPC/crops_x4_rotate"
-hr_dir = "/mnt/localssd/Data-IAA/CPC/SR/results_x4"
-json_path = "/mnt/localssd/Data-IAA/CPC/metas/mos_optim_polynomial.json"
+save_dir = "your_absolute_dataset_path/CPCDataset/crops_x4_rotate"
+hr_dir = "your_absolute_dataset_path/CPCDataset/results_x4"
+json_path = "your_absolute_dataset_path/CPCDataset/metas/mos_optim_polynomial.json"
 
 with open(json_path) as fr:
     metas = json.load(fr)

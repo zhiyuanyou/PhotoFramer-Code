@@ -4,7 +4,7 @@ import shutil
 
 
 if __name__ == "__main__":
-    json_path = "/mnt/localssd/Data-IAA/DL3DV/metas/pairs_vggt_15k.json"
+    json_path = "your_absolute_dataset_path/DL3DV/metas/pairs_vggt_15k.json"
     with open(json_path, 'r') as f:
         data = json.load(f)
 
@@ -21,8 +21,8 @@ if __name__ == "__main__":
         if layouts_out:
             out[scene_id] = layouts_out
 
-    orig_dir = "/mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg_refine"
-    save_dir = "/mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg_good_refine"
+    orig_dir = "your_absolute_dataset_path/DL3DV/dl3dv_jpg_refine"
+    save_dir = "your_absolute_dataset_path/DL3DV/dl3dv_jpg_good_refine"
     os.makedirs(save_dir, exist_ok=True)
     for scene_id, scene_val in out.items():
         for ratio, goods_unique in scene_val.items():

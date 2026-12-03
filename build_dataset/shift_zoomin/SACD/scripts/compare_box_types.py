@@ -11,7 +11,7 @@ from collections import defaultdict
 def analyze_box_differences():
     """分析select_from_phase2_box和crop_box的差异"""
     
-    annotations_dir = '/mnt/localssd/Data-IAA/SACD/annotations'
+    annotations_dir = 'your_absolute_dataset_path/SACD/annotations'
     
     print(f"=== select_from_phase2_box vs crop_box 对比分析 ===")
     
@@ -125,7 +125,7 @@ def analyze_box_differences():
 def analyze_coordinate_format():
     """分析坐标格式是[x1,y1,x2,y2]还是[x,y,w,h]"""
     
-    annotations_dir = '/mnt/localssd/Data-IAA/SACD/annotations'
+    annotations_dir = 'your_absolute_dataset_path/SACD/annotations'
     json_files = [f for f in os.listdir(annotations_dir) if f.endswith('.json')]
     
     print(f"\n=== 坐标格式验证 ===")

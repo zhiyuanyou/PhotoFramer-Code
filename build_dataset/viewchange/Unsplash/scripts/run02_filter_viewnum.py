@@ -14,10 +14,10 @@ max_download = float('-inf')
 threshold_view = 10000   # 10000 views
 threshold_download = 100   # 100 downloads
 resize = 1024
-img_dir = f'/mnt/localssd/Data-IAA/Unsplash/images_{resize}/'
-filter_dir = f'/mnt/localssd/Data-IAA/Unsplash/images_filter_viewnum/'
+img_dir = f'your_absolute_dataset_path/Unsplash/images_{resize}/'
+filter_dir = f'your_absolute_dataset_path/Unsplash/images_filter_viewnum/'
 os.makedirs(filter_dir, exist_ok=True)
-path = '/mnt/localssd/Data-IAA/Unsplash/contents/'
+path = 'your_absolute_dataset_path/Unsplash/contents/'
 documents = ['photos', 'keywords', 'collections', 'conversions', 'colors']
 datasets = {}
 

@@ -1,8 +1,8 @@
 import json
 
 # 路径设置
-train_path = '/data/zyyou163/Data-IAA/GAIC/metas/mos_train.json'
-test_path = '/data/zyyou163/Data-IAA/GAIC/metas/mos_test.json'
+train_path = 'your_absolute_dataset_path/GAIC/metas/mos_train.json'
+test_path = 'your_absolute_dataset_path/GAIC/metas/mos_test.json'
 
 # 读取数据
 with open(train_path) as f:

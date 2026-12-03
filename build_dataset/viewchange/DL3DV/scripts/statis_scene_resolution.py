@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 def main():
-    default_root = "/mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg"
+    default_root = "your_absolute_dataset_path/DL3DV/dl3dv_jpg"
     root = sys.argv[1] if len(sys.argv) > 1 else default_root
     root_path = Path(root)
 
@@ -47,7 +47,7 @@ def main():
             print(f"- {name}: {reason}")
 
     # Write lists per requirement
-    metas_dir = Path("/mnt/localssd/Data-IAA/DL3DV/metas")
+    metas_dir = Path("your_absolute_dataset_path/DL3DV/metas")
     metas_dir.mkdir(parents=True, exist_ok=True)
 
     # Generate files for all non-compliant resolutions, combining both orientations

@@ -30,18 +30,18 @@ def load_original_data(input_dir):
 
 def main():
     parser = argparse.ArgumentParser(description='Generate MOS from optimized predictions')
-    parser.add_argument('--mos_dir', default='/mnt/localssd/Data-IAA/CPC/mos_pred_polynomial',
+    parser.add_argument('--mos_dir', default='your_absolute_dataset_path/CPCDataset/mos_pred_polynomial',
                        help='MOS prediction directory')
-    parser.add_argument('--input_dir', default='/mnt/localssd/Data-IAA/CPC/CollectedAnnotationsRaw',
+    parser.add_argument('--input_dir', default='your_absolute_dataset_path/CPCDataset/CollectedAnnotationsRaw',
                        help='Original annotation directory')
 
     args = parser.parse_args()
 
     # Auto-generate output path
     if 'linear' in args.mos_dir:
-        args.output_path = '/mnt/localssd/Data-IAA/CPC/metas/mos_optim_linear.json'
+        args.output_path = 'your_absolute_dataset_path/CPCDataset/metas/mos_optim_linear.json'
     else:
-        args.output_path = '/mnt/localssd/Data-IAA/CPC/metas/mos_optim_polynomial.json'
+        args.output_path = 'your_absolute_dataset_path/CPCDataset/metas/mos_optim_polynomial.json'
 
     print(f"Reading optimized MOS from: {args.mos_dir}")
     print(f"Reading original data from: {args.input_dir}")

@@ -6,8 +6,8 @@ from collections import defaultdict
 
 def load_train_test_splits():
     """从原始JSON文件中加载train/test分割信息（list格式）"""
-    train_json_path = "/mnt/localssd/Data-IAA/SACD/metas/train_boxes_zoomin_small0.5_829.json"
-    test_json_path = "/mnt/localssd/Data-IAA/SACD/metas/test_boxes_zoomin_small0.5_78.json"
+    train_json_path = "your_absolute_dataset_path/SACD/metas/train_boxes_zoomin_small0.5_829.json"
+    test_json_path = "your_absolute_dataset_path/SACD/metas/test_boxes_zoomin_small0.5_78.json"
     
     train_images = set()
     test_images = set()
@@ -120,8 +120,8 @@ def save_pairs_json(pairs_data, output_dir, split_name):
 
 
 if __name__ == "__main__":
-    crops_dir = "/mnt/localssd/Data-IAA/SACD/crops_x4"
-    output_dir = "/mnt/localssd/Data-IAA/SACD/metas"
+    crops_dir = "your_absolute_dataset_path/SACD/crops_x4"
+    output_dir = "your_absolute_dataset_path/SACD/metas"
     
     print(f"=== SACD Pairs JSON Generator ===")
     print(f"Crops目录: {crops_dir}")

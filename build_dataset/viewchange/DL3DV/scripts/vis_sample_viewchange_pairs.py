@@ -7,8 +7,8 @@ import sys
 
 
 # Configuration
-INPUT_JSON = "/mnt/localssd/Data-IAA/DL3DV/metas/train_viewchange_instruct_14k.json"
-BASE_IMAGE_DIR = "/mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg"
+INPUT_JSON = "your_absolute_dataset_path/DL3DV/metas/train_viewchange_instruct_14k.json"
+BASE_IMAGE_DIR = "your_absolute_dataset_path/DL3DV/dl3dv_jpg"
 OUTPUT_DIR = "/mnt/localssd/DL3DV_viewchange_sample_100"
 SPLIT_KEY = "16x9_h<w"
 SAMPLE_SIZE = 100

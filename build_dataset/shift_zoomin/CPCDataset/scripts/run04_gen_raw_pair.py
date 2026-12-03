@@ -255,8 +255,8 @@ def count_pairs(pairs_dict):
 
 
 def main():
-    crops_dir = "/mnt/localssd/Data-IAA/CPC/crops_x4_rotate"
-    output_dir = "/mnt/localssd/Data-IAA/CPC/metas"    
+    crops_dir = "your_absolute_dataset_path/CPCDataset/crops_x4_rotate"
+    output_dir = "your_absolute_dataset_path/CPCDataset/metas"
     os.makedirs(output_dir, exist_ok=True)
 
     # 加载数据

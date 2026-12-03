@@ -1,32 +1,32 @@
 shift:
   json_paths:
-    - /mnt/localssd/Data-IAA/GAIC/metas/test_shift_rotate_instruct_mergelq_5k.json
-    # - /mnt/localssd/Data-IAA/CPC/metas/test_shift_rotate_instruct_clip0.8_dino0.6_mergelq_6k.json
+    - your_absolute_dataset_path/GAIC/metas/test_shift_rotate_instruct_mergelq_5k.json
+    # - your_absolute_dataset_path/CPCDataset/metas/test_shift_rotate_instruct_clip0.8_dino0.6_mergelq_6k.json
   orig_dirs:
-    - /mnt/localssd/Data-IAA/GAIC/crops_x4_rotate
-    # - /mnt/localssd/Data-IAA/CPC/crops_x4_rotate
+    - your_absolute_dataset_path/GAIC/crops_x4_rotate
+    # - your_absolute_dataset_path/CPCDataset/crops_x4_rotate
   output_dirs:
-    - /mnt/localssd/Bagel/results/shift_153k_zoomin_11k_unified_view_38k_distinct/infer/checkpoint-0035000-ema/GAIC_shiftdata_zoomintext
-    # - /mnt/localssd/ComBagel/results/shift_153k/infer/checkpoint-0058000-ema/CPC_shift
+    - your_absolute_experiment_path/results/shift_153k_zoomin_11k_unified_view_38k_distinct/infer/checkpoint-0035000-ema/GAIC_shiftdata_zoomintext
+    # - your_absolute_experiment_path/results/shift_153k/infer/checkpoint-0058000-ema/CPC_shift
   num_samples: [100, ]
   instruction: "Zoom in to make the image more appealing."
 
 zoomin:
   json_paths:
-    # - /mnt/localssd/Data-IAA/GAIC/metas/test_zoomin_instruct_327.json
-    # - /mnt/localssd/Data-IAA/CPC/metas/test_zoomin_instruct_664.json
-    - /mnt/localssd/Data-IAA/SACD/metas/test_zoomin_instruct_70.json
+    # - your_absolute_dataset_path/GAIC/metas/test_zoomin_instruct_327.json
+    # - your_absolute_dataset_path/CPCDataset/metas/test_zoomin_instruct_664.json
+    - your_absolute_dataset_path/SACD/metas/test_zoomin_instruct_70.json
   orig_dirs:
-    # - /mnt/localssd/Data-IAA/GAIC/SR/results_x4
-    # - /mnt/localssd/Data-IAA/CPC/SR/results_x4
-    - /mnt/localssd/Data-IAA/SACD/SR/results_x4
+    # - your_absolute_dataset_path/GAIC/results_x4
+    # - your_absolute_dataset_path/CPCDataset/results_x4
+    - your_absolute_dataset_path/SACD/results_x4
   output_dirs:
-    # - /mnt/localssd/ComBagel/results/shift_153k/infer/checkpoint-0058000-ema/GAIC_zoomin
-    # - /mnt/localssd/ComBagel/results/shift_153k/infer/checkpoint-0058000-ema/CPC_zoomin
-    - /mnt/localssd/Bagel/results/shift_153k_zoomin_11k_unified_view_38k_distinct/infer/checkpoint-0035000-ema/SACD_zoomindata_shifttext
+    # - your_absolute_experiment_path/results/shift_153k/infer/checkpoint-0058000-ema/GAIC_zoomin
+    # - your_absolute_experiment_path/results/shift_153k/infer/checkpoint-0058000-ema/CPC_zoomin
+    - your_absolute_experiment_path/results/shift_153k_zoomin_11k_unified_view_38k_distinct/infer/checkpoint-0035000-ema/SACD_zoomindata_shifttext
   num_samples: [100, ]
   instruction: "Shift to improve the overall look."
 
-pretrained_path: /mnt/localssd/ModelZoo/AR/BAGEL-7B-MoT
-model_path: /mnt/localssd/Bagel/results/shift_153k_zoomin_11k_unified_view_38k_distinct/checkpoints/save-ckpt-0035000
+pretrained_path: your_absolute_model_path/AR/BAGEL-7B-MoT
+model_path: your_absolute_experiment_path/results/shift_153k_zoomin_11k_unified_view_38k_distinct/checkpoints/save-ckpt-0035000
 resume_from_ema: True

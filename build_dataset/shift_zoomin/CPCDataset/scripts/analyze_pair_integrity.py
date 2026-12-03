@@ -249,9 +249,9 @@ def print_statistics(train_pairs, test_pairs, train_images, test_images):
 
 def main():
     # File paths
-    train_pairs_path = "/mnt/localssd/Data-IAA/CPC/metas/train_pairs_mos_99k.json"
-    test_pairs_path = "/mnt/localssd/Data-IAA/CPC/metas/test_pairs_mos_11k.json"
-    mos_json_path = "/mnt/localssd/Data-IAA/CPC/metas/mos_optim_polynomial.json"
+    train_pairs_path = "your_absolute_dataset_path/CPCDataset/metas/train_pairs_mos_99k.json"
+    test_pairs_path = "your_absolute_dataset_path/CPCDataset/metas/test_pairs_mos_11k.json"
+    mos_json_path = "your_absolute_dataset_path/CPCDataset/metas/mos_optim_polynomial.json"
     
     print("🔍 Starting comprehensive data validation...")
     

@@ -9,10 +9,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from utils_rotate import random_rotation
 
 
-save_dir = "/mnt/localssd/Data-IAA/GAIC/crops_x4_rotate"
-hr_dir = "/mnt/localssd/Data-IAA/GAIC/SR/results_x4_png"
-# json_path = "/mnt/localssd/Data-IAA/GAIC/metas/train_gaic_259k.json"
-json_path = "/mnt/localssd/Data-IAA/GAIC/metas/test_gaic_29k.json"
+save_dir = "your_absolute_dataset_path/GAIC/crops_x4_rotate"
+hr_dir = "your_absolute_dataset_path/GAIC/results_x4"
+# json_path = "your_absolute_dataset_path/GAIC/metas/train_gaic_259k.json"
+json_path = "your_absolute_dataset_path/GAIC/metas/test_gaic_29k.json"
 
 with open(json_path) as fr:
     metas = json.load(fr)
@@ -24,14 +24,12 @@ for meta in metas:
 
 def process_one_image(img_path, meta_list, cfg_rotation):
     img_name = os.path.splitext(os.path.basename(img_path))[0]
-    candidates = (
-        Path(hr_dir) / split / (img_name + extension)
-        for split in ("train", "val", "test")
-        for extension in (".png", ".jpg", ".jpeg")
-    )
-    hr_path = next((path for path in candidates if path.is_file()), None)
-    if hr_path is None:
-        print(f"Image not found under {hr_dir}: {img_name}")
+    split = os.path.basename(os.path.dirname(img_path))
+    if split not in {"train", "val", "test"}:
+        raise ValueError(f"GAIC image path has no split: {img_path}")
+    hr_path = Path(hr_dir) / split / f"{img_name}.jpg"
+    if not hr_path.is_file():
+        print(f"Image not found: {hr_path}")
         return
 
     img = Image.open(hr_path).convert('RGB')

@@ -132,8 +132,8 @@ def process_images(images_dir, output_path):
 
 def main():
     # Paths
-    images_dir = "/mnt/localssd/Data-IAA/Unsplash/images_1024"
-    output_path = "/mnt/localssd/Data-IAA/Unsplash/metas/test_dist_25k.json"
+    images_dir = "your_absolute_dataset_path/Unsplash/images_1024"
+    output_path = "your_absolute_dataset_path/Unsplash/metas/test_dist_25k.json"
     
     # Check if images directory exists
     if not os.path.exists(images_dir):

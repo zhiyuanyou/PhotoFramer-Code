@@ -11,26 +11,26 @@ zoomin_dataset:
     min_image_size: 224
   is_mandatory: true
   img_dir_2:  # Zoom-in images
-    - /mnt/localssd/Data-IAA/GAIC/crops_x4_rotate
-    - /mnt/localssd/Data-IAA/CPC/crops_x4_rotate
-    - /mnt/localssd/Data-IAA/FlickrCrop/crops_x4_zoomin
-    - /mnt/localssd/Data-IAA/SACD/crops_x4
-    - /mnt/localssd/Data-IAA/CUHKCrop/crops_x4
-    - /mnt/localssd/Data-IAA/FLMS/crops_x4
+    - your_absolute_dataset_path/GAIC/crops_x4_rotate
+    - your_absolute_dataset_path/CPCDataset/crops_x4_rotate
+    - your_absolute_dataset_path/FlickrCrop/crops_x4_zoomin
+    - your_absolute_dataset_path/SACD/crops_x4
+    - your_absolute_dataset_path/CUHKCrop/crops_x4
+    - your_absolute_dataset_path/FLMS/crops_x4
   img_dir_1:  # Original images
-    - /mnt/localssd/Data-IAA/GAIC/SR/results_x4
-    - /mnt/localssd/Data-IAA/CPC/SR/results_x4
-    - /mnt/localssd/Data-IAA/FlickrCrop/SR/results_x4
-    - /mnt/localssd/Data-IAA/SACD/SR/results_x4
-    - /mnt/localssd/Data-IAA/CUHKCrop/SR/results_x4
-    - /mnt/localssd/Data-IAA/FLMS/SR/results_x4
+    - your_absolute_dataset_path/GAIC/results_x4
+    - your_absolute_dataset_path/CPCDataset/results_x4
+    - your_absolute_dataset_path/FlickrCrop/results_x4
+    - your_absolute_dataset_path/SACD/results_x4
+    - your_absolute_dataset_path/CUHKCrop/results_x4
+    - your_absolute_dataset_path/FLMS/results_x4
   json_path: 
-    - /mnt/localssd/Data-IAA/GAIC/metas/train_zoomin_instruct_4k.json
-    - /mnt/localssd/Data-IAA/CPC/metas/train_zoomin_instruct_5k.json
-    - /mnt/localssd/Data-IAA/FlickrCrop/metas/train_zoomin_instruct_110.json
-    - /mnt/localssd/Data-IAA/SACD/metas/train_zoomin_instruct_813.json
-    - /mnt/localssd/Data-IAA/CUHKCrop/metas/train_zoomin_instruct_51.json
-    - /mnt/localssd/Data-IAA/FLMS/metas/train_zoomin_instruct_686.json
+    - your_absolute_dataset_path/GAIC/metas/train_zoomin_instruct_4k.json
+    - your_absolute_dataset_path/CPCDataset/metas/train_zoomin_instruct_5k.json
+    - your_absolute_dataset_path/FlickrCrop/metas/train_zoomin_instruct_110.json
+    - your_absolute_dataset_path/SACD/metas/train_zoomin_instruct_813.json
+    - your_absolute_dataset_path/CUHKCrop/metas/train_zoomin_instruct_51.json
+    - your_absolute_dataset_path/FLMS/metas/train_zoomin_instruct_686.json
   sr_scale: 4
   resolution: 512
   weight: 1
@@ -48,13 +48,13 @@ shift_dataset:
     min_image_size: 224
   is_mandatory: true
   img_dir_1:  # Cropped images
-    - /mnt/localssd/Data-IAA/GAIC/crops_x4_rotate
-    - /mnt/localssd/Data-IAA/CPC/crops_x4_rotate
-    - /mnt/localssd/Data-IAA/FlickrCrop/crops_x4_rotate
+    - your_absolute_dataset_path/GAIC/crops_x4_rotate
+    - your_absolute_dataset_path/CPCDataset/crops_x4_rotate
+    - your_absolute_dataset_path/FlickrCrop/crops_x4_rotate
   json_path: 
-    - /mnt/localssd/Data-IAA/GAIC/metas/train_shift_rotate_instruct_73k.json
-    - /mnt/localssd/Data-IAA/CPC/metas/train_shift_rotate_instruct_80k.json
-    - /mnt/localssd/Data-IAA/FlickrCrop/metas/train_shift_rotate_instruct_487.json
+    - your_absolute_dataset_path/GAIC/metas/train_shift_rotate_instruct_73k.json
+    - your_absolute_dataset_path/CPCDataset/metas/train_shift_rotate_instruct_80k.json
+    - your_absolute_dataset_path/FlickrCrop/metas/train_shift_rotate_instruct_487.json
   resolution: 512
   weight: 1
 
@@ -71,16 +71,13 @@ viewchange_dataset:
     min_image_size: 224
   is_mandatory: true
   img_dir_1:  # Original images
-    - /mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg
-    - /mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse_blurds4ir500
-    - /mnt/localssd/Data-IAA/NextCam/results_reverse/checkpoint-0020000-ema/NextCam_viewchange_reverse_blurds4ir500
+    - your_absolute_dataset_path/DL3DV/dl3dv_jpg
+    - your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse_blurds4ir500
   img_dir_2:  # Target images
-    - /mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg
-    - /mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse_blurds4ir500
-    - /mnt/localssd/Data-IAA/NextCam/results_reverse/checkpoint-0020000-ema/NextCam_viewchange_reverse_blurds4ir500
+    - your_absolute_dataset_path/DL3DV/dl3dv_jpg
+    - your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse_blurds4ir500
   json_path: 
-    - /mnt/localssd/Data-IAA/DL3DV/metas/train_viewchange_instruct_filter_13k.json
-    - /mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_instruct_filter_vggt_ir_7k.json
-    - /mnt/localssd/Data-IAA/NextCam/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_instruct_filter_vggt_ir_4k.json
+    - your_absolute_dataset_path/DL3DV/metas/train_viewchange_instruct_filter_13k.json
+    - your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_instruct_filter_vggt_ir_7k.json
   resolution: 512
   weight: 1

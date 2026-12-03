@@ -124,8 +124,8 @@ def verify_image_files(crop_data, images_dir):
     print(f"📊 成功率: {existing_count/(existing_count+missing_count)*100:.1f}%")
 
 if __name__ == "__main__":
-    txt_path = "/mnt/localssd/Data-IAA/CUHKCrop/Cropping parameters.txt"
-    images_dir = "/mnt/localssd/Data-IAA/CUHKCrop/images"
+    txt_path = "your_absolute_dataset_path/CUHKCrop/Cropping parameters.txt"
+    images_dir = "your_absolute_dataset_path/CUHKCrop/images"
     
     print("=== CUHK Crop 数据解析（带类别信息）===")
     print("原始格式: [top, bottom, left, right] (MATLAB)")
@@ -136,7 +136,7 @@ if __name__ == "__main__":
     verify_image_files(crop_data, images_dir)
     
     print(f"\n✓ 解析完成！")
-    print(f"✓ 输出文件: /mnt/localssd/Data-IAA/CUHKCrop/cuhk_crop_with_class.json")
+    print(f"✓ 输出文件: your_absolute_dataset_path/CUHKCrop/cuhk_crop_with_class.json")
     print(f"\n新格式示例:")
     print('"1116.jpg": {')
     print('  "boxes": [[339, 309, 783, 832], [2, 1, 900, 1199], [1, 157, 900, 1005]],')

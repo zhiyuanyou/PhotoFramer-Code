@@ -18,7 +18,7 @@ def calculate_area(box):
 def analyze_area_overlap():
     """分析两种框的面积重合度"""
     
-    annotations_dir = '/mnt/localssd/Data-IAA/SACD/annotations'
+    annotations_dir = 'your_absolute_dataset_path/SACD/annotations'
     json_files = [f for f in os.listdir(annotations_dir) if f.endswith('.json')]
     
     print(f"=== 面积分布重合度分析 ===")

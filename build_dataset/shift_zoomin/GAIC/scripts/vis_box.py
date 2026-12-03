@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 from tqdm import tqdm
 
 # 设置路径
-root_dir = '/data/zyyou163/Data-IAA'
+root_dir = 'your_absolute_dataset_path'
 meta_dir = os.path.join(root_dir, 'GAIC/metas')
 save_dir = './vis_boxes_random'
 os.makedirs(save_dir, exist_ok=True)

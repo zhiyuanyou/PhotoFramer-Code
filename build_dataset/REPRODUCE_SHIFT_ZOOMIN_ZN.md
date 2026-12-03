@@ -6,29 +6,31 @@
 
 ## 1. 下载输入文件
 
-从 **Datasets-PhotoFramer** 下载每个待构建数据来源的 `<dataset>/images.tar` 和 `<dataset>/results_x4.tar`。解包后的 `images/` 是低分辨率坐标参考，`results_x4/` 提供生成裁剪图所需的像素。保留发布时的分辨率与相对路径，包括 GAIC 的拆分目录。可选的 `texts.tar` 包含 HYPIR 超分所用的逐图描述，第 4 步会生成逐对编辑指令。
+从 [Hugging Face 上的 Datasets-PhotoFramer](https://huggingface.co/datasets/zhiyuanyou/Datasets-PhotoFramer) 下载需要的数据集，并将归档直接解压到 `your_absolute_dataset_path`。目录结构应为：
 
-从 [Hugging Face 上的 Datasets-PhotoFramer](https://huggingface.co/datasets/zhiyuanyou/Datasets-PhotoFramer) 下载归档。
-
-```bash
-python -m pip install huggingface_hub
-export PHOTOFRAMER_DATASET_REPO='zhiyuanyou/Datasets-PhotoFramer'
-export ARCHIVES="$PWD/downloads/Datasets-PhotoFramer-archives"
-export RELEASE="$PWD/downloads/Datasets-PhotoFramer"
-
-hf download "$PHOTOFRAMER_DATASET_REPO" --repo-type dataset \
-  --include '*/images.tar' '*/results_x4.tar' 'SHA256SUMS' --local-dir "$ARCHIVES"
-(cd "$ARCHIVES" && sha256sum --ignore-missing -c SHA256SUMS)
-
-for dataset in CPCDataset CUHKCrop FLMS FlickrCrop GAIC SACD; do
-  [ -f "$ARCHIVES/$dataset/results_x4.tar" ] || continue
-  mkdir -p "$RELEASE/$dataset"
-  tar -xf "$ARCHIVES/$dataset/images.tar" -C "$RELEASE/$dataset"
-  tar -xf "$ARCHIVES/$dataset/results_x4.tar" -C "$RELEASE/$dataset"
-done
+```text
+your_absolute_dataset_path/
+├── GAIC/
+│   ├── images/
+│   └── results_x4/
+├── CPCDataset/
+│   ├── images/
+│   └── results_x4/
+├── CUHKCrop/
+│   ├── images/
+│   └── results_x4/
+├── FLMS/
+│   ├── images/
+│   └── results_x4/
+├── FlickrCrop/
+│   ├── images/
+│   └── results_x4/
+└── SACD/
+    ├── images/
+    └── results_x4/
 ```
 
-只下载一个数据集时，将两个下载匹配式开头的 `*` 换成对应的目录名。需要逐图描述时，加入 `'*/texts.tar'` 并以 `tar -xf` 解包到相应的数据集目录。校验命令使用 GNU coreutils。
+其中 `images/` 是低分辨率坐标参考，`results_x4/` 提供生成裁剪图所需的像素。保留发布时的分辨率与相对路径，包括 GAIC 的拆分目录。`texts.tar` 仅用于通过 HYPIR 生成 `results_x4` 超分图；本构图数据集构建流程直接使用已有的 `results_x4`，不需要下载或解压 `texts.tar`。逐对编辑指令由第 4 步另行生成。
 
 从原始作者处单独下载标注，使用与 PhotoFramer 发布包一致的图像 ID 和坐标系。
 
@@ -51,54 +53,27 @@ done
 python -m pip install pillow numpy scipy matplotlib tqdm scikit-learn \
   opencv-python pyyaml easydict 'transformers==4.49.0' qwen-vl-utils accelerate
 export CODE="$PWD/build_dataset/shift_zoomin"
-export DATA="$PWD/photoframer-build"
+export DATA="your_absolute_dataset_path"
 mkdir -p "$DATA"
 for dataset in CPCDataset CUHKCrop FLMS FlickrCrop GAIC SACD; do
-  [ -d "$RELEASE/$dataset/results_x4" ] || continue
+  [ -d "$DATA/$dataset/results_x4" ] || continue
   mkdir -p "$DATA/$dataset/metas"
-  ln -s "$RELEASE/$dataset/results_x4" "$DATA/$dataset/results_x4"
-  if [ "$dataset" != GAIC ]; then
-    ln -s "$RELEASE/$dataset/images" "$DATA/$dataset/images"
-  fi
 done
 ```
 
-在新构建目录中执行一次符号链接命令。按表格将标注解包到对应的 `$DATA/<dataset>/`。上游归档和生成文件分开保存。调整设置重新构建时使用新的裁剪目录，部分脚本会复用已存在的裁剪。
+确认各数据集的 `images/` 和 `results_x4/` 已经放在上述目录后，运行一次目录初始化命令。按表格将标注解包到对应的 `your_absolute_dataset_path/<dataset>/`。调整设置重新构建时使用新的裁剪目录，部分脚本会复用已存在的裁剪。
 
-**运行前配置本地路径。** 编号脚本保留了原训练环境的默认路径。对需要运行的脚本，将 `/mnt/localssd/Data-IAA/<dataset>` 替换为 `$DATA` 下的绝对路径。历史目录名 `CPC` 改用 `CPCDataset`，`SR/results_x4` 或 `SR/results_x4_png` 改为链接后的 `results_x4`。按下文设置各步骤中提到的相对路径。每步结束后，将下一个脚本的清单变量指向实际输出。`_51` 等数字后缀来自历史样本数，会随构建结果变化。
+**运行前配置本地路径。** 脚本、配置和上面的 `$DATA` 都写着占位符 `your_absolute_dataset_path`。把它换成构建目录的绝对路径。发布的超分图是 `results_x4` 中的 JPEG。各数据集 README 会写明需要改的相对路径。每步结束后，将下一个脚本的清单变量指向实际输出。`_51` 等数字后缀来自历史样本数，会随构建结果变化。
 
 ### 将标注与发布图像对齐
 
 发布图像可能只是上游数据的子集。保留有发布图像的标注。平铺目录按文件名匹配，GAIC 按拆分和文件名匹配。
 
-- **GAIC** 的 MOS 与 Zoom-in 步骤需要平铺的低分辨率目录，裁剪仍使用发布的超分图目录层级。将上游标注放到 `$DATA/GAIC/annotations` 后，创建以下平铺视图。GAIC Zoom-in 清单使用不带目录的文件名，标注和训练时使用平铺的超分图。
+- **GAIC** 的 `images/` 和 `results_x4/` 都保留发布时的 `train/val/test` 层级。标注放到 `your_absolute_dataset_path/GAIC/annotations/{train,val,test}`，使每份标注对应 `images/<split>/<id>.jpg`。`run01` 会把该拆分写入 MOS 清单。`run04` 从同一拆分读取低分辨率尺寸，并把 Zoom-in 源图写成 `results_x4` 下的 `<split>/<filename>`，因此 `img_dir_1` 直接指向发布的 `results_x4` 根目录。上游包含额外 ID 时，只复制对应拆分里存在 JPG 的标注。
 
-  ```bash
-  python - <<'PY'
-  import os
-  from pathlib import Path
-
-  release = Path(os.environ["RELEASE"]) / "GAIC"
-  work = Path(os.environ["DATA"]) / "GAIC"
-  for source, name in [("images", "images"), ("results_x4", "results_x4_flat")]:
-      output = work / name
-      output.mkdir(exist_ok=True)
-      for split in ("train", "val", "test"):
-          for image in sorted((release / source / split).glob("*.jpg")):
-              link = output / image.name
-              if link.is_symlink() and link.resolve() == image.resolve():
-                  continue
-              if link.exists() or link.is_symlink():
-                  raise ValueError(f"Duplicate GAIC filename: {image.name}")
-              link.symlink_to(image.resolve())
-  PY
-  ```
-
-  每份 GAIC 标注应有对应的发布 JPG。如果上游包含额外 ID，只复制匹配的标注，并保留 train/val/test 层级。
-
-- **FlickrCrop**。如果上游排序 JSON 包括未发布的图像，过滤顶层列表，只保留 URL 文件名主干在 `results_x4` 中出现的记录。Shift 裁剪脚本查找 `<URL 文件名主干>.jpg`。Zoom-in 使用标注里的文件名。扩展名不同时，给原图和超分图建立文件名主干相同、扩展名符合脚本预期的本地别名，Pillow 会按文件内容识别格式。
+- **FlickrCrop**。如果上游排序 JSON 包括未发布的图像，过滤顶层列表，只保留 URL 文件名主干在 `results_x4` 中出现的记录。Shift 和 Zoom-in 按这个主干查找图像；发布图扩展名与标注 URL 不同时，接受 `.jpg`、`.jpeg`、`.png` 或 `.webp`。
 - **SACD**。只准备文件名首个下划线之前的 ID 在两个图像目录都有 `<id>.jpg` 的标注 JSON。保留官方拆分文件。
-- **FLMS**。MATLAB 转换会导出全量记录，按下文过滤到两个发布图像目录中都存在的 JPEG 文件名。
+- **FLMS**。MATLAB 转换会导出全量记录。按 [FLMS 说明](shift_zoomin/FLMS/README_ZN.md) 过滤，只保留 `images/` 和 `results_x4/` 中都存在的 JPEG 文件名。
 
 ## 3. 生成裁剪图和配对清单
 
@@ -115,20 +90,20 @@ done
 
 ## 4. 生成并合并逐对编辑指令
 
-使用 CUDA 机器，每张可见 GPU 需有足够显存加载一份 [Qwen2.5-VL-32B-Instruct 权重](https://huggingface.co/Qwen/Qwen2.5-VL-32B-Instruct)，也可以使用兼容的本地 checkpoint。运行 `hf download Qwen/Qwen2.5-VL-32B-Instruct --local-dir /absolute/models/Qwen2.5-VL-32B-Instruct` 下载权重，按需用 `CUDA_VISIBLE_DEVICES` 选择 GPU。对每个任务和数据集运行[共享标注器](common/label_text.py)。旧的独立标注脚本可能使用其他输出格式。
+使用 CUDA 机器，每张可见 GPU 需有足够显存加载一份 [Qwen2.5-VL-32B-Instruct 权重](https://huggingface.co/Qwen/Qwen2.5-VL-32B-Instruct)，也可以使用兼容的本地 checkpoint。运行 `hf download Qwen/Qwen2.5-VL-32B-Instruct --local-dir your_absolute_model_path/VLM/Qwen2.5-VL-32B-Instruct` 下载权重，按需用 `CUDA_VISIBLE_DEVICES` 选择 GPU。对每个任务和数据集运行[共享标注器](common/label_text.py)。
 
-复制并编辑[标注配置](common/cfg_label_text.yaml)和[合并配置](common/cfg_add_instruct.yaml)。下面以 **FLMS 的 Zoom-in 训练集**为例，用实际目录与样本数替换 `/absolute/build` 和数字后缀。
+复制并编辑[标注配置](common/cfg_label_text.yaml)和[合并配置](common/cfg_add_instruct.yaml)。下面以 **FLMS 的 Zoom-in 训练集**为例，用实际目录与样本数替换 `your_absolute_dataset_path` 和数字后缀。
 
 `label.yaml`:
 
 ```yaml
 zoomin:
   FLMS:
-    img_dir_1: /absolute/build/FLMS/results_x4
-    img_dir_2: /absolute/build/FLMS/crops_x4
-    save_dir: /absolute/build/FLMS/instruct_zoomin_texts
+    img_dir_1: your_absolute_dataset_path/FLMS/results_x4
+    img_dir_2: your_absolute_dataset_path/FLMS/crops_x4
+    save_dir: your_absolute_dataset_path/FLMS/instruct_zoomin_texts
     meta_paths:
-      - /absolute/build/FLMS/metas/train_zoomin_686.json
+      - your_absolute_dataset_path/FLMS/metas/train_zoomin_686.json
 ```
 
 `merge.yaml`:
@@ -137,18 +112,18 @@ zoomin:
 zoomin:
   FLMS:
     train:
-      inst_dir: /absolute/build/FLMS/instruct_zoomin_texts
-      meta_path: /absolute/build/FLMS/metas/train_zoomin_686.json
-      save_path: /absolute/build/FLMS/metas/train_zoomin_instruct_686.json
+      inst_dir: your_absolute_dataset_path/FLMS/instruct_zoomin_texts
+      meta_path: your_absolute_dataset_path/FLMS/metas/train_zoomin_686.json
+      save_path: your_absolute_dataset_path/FLMS/metas/train_zoomin_instruct_686.json
 ```
 
 ```bash
 python build_dataset/common/label_text.py --config label.yaml --mode zoomin \
-  --dataset FLMS --model-path /absolute/models/Qwen2.5-VL-32B-Instruct
+  --dataset FLMS --model-path your_absolute_model_path/VLM/Qwen2.5-VL-32B-Instruct
 python build_dataset/common/add_instruct_to_meta.py --config merge.yaml \
   --mode zoomin --dataset FLMS --split train
 ```
 
-Shift 使用 `shift` 模式和 YAML 键，以对应的 Shift 裁剪目录为 `img_dir_1`，省略 `img_dir_2`。Zoom-in 使用 4 倍超分图根目录作为 `img_dir_1`，GAIC 使用 `results_x4_flat`，并以 Zoom-in 裁剪目录为 `img_dir_2`。沿用仓库示例配置时，CPCDataset 的键仍为 `CPC`。测试时传入测试清单并指定 `--split test`，分别保存 train 和 test。
+Shift 使用 `shift` 模式和 YAML 键，以对应的 Shift 裁剪目录为 `img_dir_1`，省略 `img_dir_2`。Zoom-in 使用 4 倍超分图根目录作为 `img_dir_1`，并以 Zoom-in 裁剪目录为 `img_dir_2`。GAIC 的这个根目录就是带拆分文件夹的发布版 `results_x4`。CPCDataset 的 YAML 键是 `CPCDataset`。测试时传入测试清单并指定 `--split test`，分别保存 train 和 test。
 
 最终 JSON 中的记录形如 `{"pair": ["source.jpg", "target.jpg"], "text": "..."}`。检查每条路径都能相对各自的图像根目录解析，每对都有指令，并且图像根目录与标注时一致。将[训练配置](../data/configs/train_shift_zoomin.yaml)指向新生成的指令清单和图像目录。仅构建部分来源时，同时移除未使用的图像根目录和 JSON 条目。样本数会随图像子集、筛选条件和模型版本而变化。

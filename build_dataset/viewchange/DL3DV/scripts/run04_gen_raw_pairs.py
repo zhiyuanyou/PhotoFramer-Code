@@ -31,7 +31,7 @@ if __name__ == "__main__":
     min_diff_best_poor = 0.6
 
     num_pairs = []
-    data_dir = "/mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg"
+    data_dir = "your_absolute_dataset_path/DL3DV/dl3dv_jpg"
     scene_ids = sorted(os.listdir(data_dir))
     for scene_id in scene_ids:
         print("Processing scene: ", scene_id)

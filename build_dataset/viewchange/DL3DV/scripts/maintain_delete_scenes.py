@@ -14,9 +14,9 @@ def read_scene_ids(file_path: str):
 
 
 def main():
-    root_dir = '/mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg'
-    list_1080 = '/mnt/localssd/Data-IAA/DL3DV/metas/scenes_1920x1080_or_1080x1920.txt'
-    list_720 = '/mnt/localssd/Data-IAA/DL3DV/metas/scenes_1280x720_or_720x1280.txt'
+    root_dir = 'your_absolute_dataset_path/DL3DV/dl3dv_jpg'
+    list_1080 = 'your_absolute_dataset_path/DL3DV/metas/scenes_1920x1080_or_1080x1920.txt'
+    list_720 = 'your_absolute_dataset_path/DL3DV/metas/scenes_1280x720_or_720x1280.txt'
 
     # Allow overriding via CLI: delete_scenes.py [root_dir] [list_1080] [list_720]
     if len(sys.argv) >= 2:

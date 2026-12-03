@@ -3,10 +3,10 @@ import os
 
 
 if __name__ == "__main__":
-    data_dir = "/mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg"
+    data_dir = "your_absolute_dataset_path/DL3DV/dl3dv_jpg"
     scene_ids = os.listdir(data_dir)
 
-    save_json = "/mnt/localssd/Data-IAA/DL3DV/metas/pairs_vggt_best3_poor10_{num}.json"
+    save_json = "your_absolute_dataset_path/DL3DV/metas/pairs_vggt_best3_poor10_{num}.json"
 
     num_pairs = 0
     data_dict = {}

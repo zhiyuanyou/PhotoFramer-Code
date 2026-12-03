@@ -3,7 +3,7 @@
 CUHKCrop Small Box Cropping Script
 
 读取boxes_zoomin_small0.6_99.json，对每个pair中的第二个box（small_box）进行裁剪
-原图像来自SR/results_x4（4倍超分），box坐标需要x4
+原图像来自results_x4（4倍超分），box坐标需要x4
 保存到crops_x4文件夹，命名格式：{img_name}_x4_{ratio_tag}_box-{x1}-{y1}-{x2}-{y2}_mos5.0.jpg
 """
 
@@ -112,9 +112,9 @@ def main():
     """主函数"""
     
     # 设置路径
-    json_path = "/mnt/localssd/Data-IAA/CUHKCrop/metas/boxes_zoomin_small0.5_51.json"
-    hr_dir = "/mnt/localssd/Data-IAA/CUHKCrop/SR/results_x4"
-    save_dir = "/mnt/localssd/Data-IAA/CUHKCrop/crops_x4"
+    json_path = "your_absolute_dataset_path/CUHKCrop/metas/boxes_zoomin_small0.5_51.json"
+    hr_dir = "your_absolute_dataset_path/CUHKCrop/results_x4"
+    save_dir = "your_absolute_dataset_path/CUHKCrop/crops_x4"
     
     print(f"=== CUHKCrop Small Box Cropping ===")
     print(f"JSON路径: {json_path}")

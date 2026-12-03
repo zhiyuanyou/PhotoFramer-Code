@@ -460,10 +460,10 @@ def visualize_filtering_results(analysis_data, images_dir, vis_output_dir, num_s
 
 if __name__ == "__main__":
     # 设置路径
-    input_json_path = "/mnt/localssd/Data-IAA/CUHKCrop/metas/boxes_cuhkcrop.json"
-    images_dir = "/mnt/localssd/Data-IAA/CUHKCrop/images"
-    output_json_template = "/mnt/localssd/Data-IAA/CUHKCrop/metas/boxes_zoomin_small0.5_{num}.json"
-    vis_output_dir = "/mnt/localssd/Data-IAA/CUHKCrop/visualization"
+    input_json_path = "your_absolute_dataset_path/CUHKCrop/metas/boxes_cuhkcrop.json"
+    images_dir = "your_absolute_dataset_path/CUHKCrop/images"
+    output_json_template = "your_absolute_dataset_path/CUHKCrop/metas/boxes_zoomin_small0.5_{num}.json"
+    vis_output_dir = "your_absolute_dataset_path/CUHKCrop/visualization"
     
     print("=== CUHK Crop 大Box配对器 ===")
     print(f"输入文件: {input_json_path}")

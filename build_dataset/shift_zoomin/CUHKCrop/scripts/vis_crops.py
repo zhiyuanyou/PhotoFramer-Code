@@ -108,9 +108,9 @@ def visualize_cuhk_crops(json_path, images_dir, output_dir, num_samples=None):
 
 if __name__ == "__main__":
     # 设置路径
-    json_path = "/mnt/localssd/Data-IAA/CUHKCrop/metas/boxes_cuhkcrop.json"
-    images_dir = "/mnt/localssd/Data-IAA/CUHKCrop/images"
-    output_dir = "/mnt/localssd/Data-IAA/CUHKCrop/crop_visualizations"
+    json_path = "your_absolute_dataset_path/CUHKCrop/metas/boxes_cuhkcrop.json"
+    images_dir = "your_absolute_dataset_path/CUHKCrop/images"
+    output_dir = "your_absolute_dataset_path/CUHKCrop/crop_visualizations"
     
     print("=== CUHK Crop 可视化 ===")
     print(f"JSON文件: {json_path}")

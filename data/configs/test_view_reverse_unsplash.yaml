@@ -1,15 +1,15 @@
 viewchange_reverse:
   json_paths:
-    - /mnt/localssd/Data-IAA/Unsplash/metas/test_dist_24k.json
+    - your_absolute_dataset_path/Unsplash/metas/test_dist_24k.json
   orig_dirs:
-    - /mnt/localssd/Data-IAA/Unsplash/images_1024
+    - your_absolute_dataset_path/Unsplash/images_1024
   output_dirs:
-    - /mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse
+    - your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/Unsplash_viewchange_reverse
   num_samples: [null, ]
   instruction: "Change the viewpoint of this scene to worsen its overall composition."
 
-pretrained_path: /mnt/localssd/ModelZoo/AR/BAGEL-7B-MoT
-model_path: /mnt/localssd/ComBagel/results/view_14k_reverse_inst/checkpoints/save-ckpt-0020000
+pretrained_path: your_absolute_model_path/AR/BAGEL-7B-MoT
+model_path: your_absolute_experiment_path/results/view_14k_reverse_inst/checkpoints/save-ckpt-0020000
 resume_from_ema: True
 
 # cfg_text_scale: 0.0  # default is 4.0

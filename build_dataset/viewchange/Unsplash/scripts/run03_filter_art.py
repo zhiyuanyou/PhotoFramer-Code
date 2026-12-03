@@ -10,10 +10,10 @@ from shutil import copyfile
 
 keywords = ["abstract", "painting", "art", "artwork"]
 resize = 1024
-img_dir = f'/mnt/localssd/Data-IAA/Unsplash/images_{resize}/'
-filter_dir = f'/mnt/localssd/Data-IAA/Unsplash/images_filter_art/'
+img_dir = f'your_absolute_dataset_path/Unsplash/images_{resize}/'
+filter_dir = f'your_absolute_dataset_path/Unsplash/images_filter_art/'
 os.makedirs(filter_dir, exist_ok=True)
-path = '/mnt/localssd/Data-IAA/Unsplash/contents/'
+path = 'your_absolute_dataset_path/Unsplash/contents/'
 documents = ['photos', 'keywords', 'collections', 'conversions', 'colors']
 datasets = {}
 
@@ -77,7 +77,7 @@ with ThreadPoolExecutor(max_workers=max_workers) as executor:
     executor.map(filter_image, image_indices)
 
 # Save filtered art filenames list
-out_json = '/mnt/localssd/Data-IAA/Unsplash/metas/filter_art.json'
+out_json = 'your_absolute_dataset_path/Unsplash/metas/filter_art.json'
 os.makedirs(os.path.dirname(out_json), exist_ok=True)
 with open(out_json, 'w', encoding='utf-8') as f:
     json.dump(art_filenames, f, ensure_ascii=False, indent=2)

@@ -215,12 +215,12 @@ def validate_similarity_threshold():
     """Validate saliency-weighted DINOv2 similarity threshold"""
     
     # Configuration
-    base_image_dir = "/mnt/localssd/Data-IAA/CPC/crops_x4"
+    base_image_dir = "your_absolute_dataset_path/CPCDataset/crops_x4"
     json_files = {
-        "dino_0.6_train": "/mnt/localssd/Data-IAA/CPC/metas/train_pairs_mos_clip0.8_dino0.6_80k.json",
-        "dino_0.6_test": "/mnt/localssd/Data-IAA/CPC/metas/test_pairs_mos_clip0.8_dino0.6_8k.json",
-        "all_train": "/mnt/localssd/Data-IAA/CPC/metas/train_pairs_mos_clip0.8_90k.json",
-        "all_test": "/mnt/localssd/Data-IAA/CPC/metas/test_pairs_mos_clip0.8_9k.json"
+        "dino_0.6_train": "your_absolute_dataset_path/CPCDataset/metas/train_pairs_mos_clip0.8_dino0.6_80k.json",
+        "dino_0.6_test": "your_absolute_dataset_path/CPCDataset/metas/test_pairs_mos_clip0.8_dino0.6_8k.json",
+        "all_train": "your_absolute_dataset_path/CPCDataset/metas/train_pairs_mos_clip0.8_90k.json",
+        "all_test": "your_absolute_dataset_path/CPCDataset/metas/test_pairs_mos_clip0.8_9k.json"
     }
     
     n_samples = 20  # Number of pairs to sample from each category

@@ -1,5 +1,5 @@
 export WANDB_MODE=disabled
-export PYTHONPATH=/mnt/localssd/Bagel:$PYTHONPATH
+export PYTHONPATH=your_absolute_experiment_path:$PYTHONPATH
 
 # Fine-tuning
 torchrun \
@@ -10,10 +10,10 @@ torchrun \
   --master_port=29500 \
   train/pretrain_unified_navit.py \
   --dataset_config_file ./data/configs/train_view_reverse.yaml \
-  --model_path /mnt/localssd/ModelZoo/AR/BAGEL-7B-MoT \
+  --model_path your_absolute_model_path/AR/BAGEL-7B-MoT \
   --layer_module Qwen2MoTDecoderLayer \
   --max_latent_size 64 \
-  --resume_from /mnt/localssd/ModelZoo/AR/BAGEL-7B-MoT \
+  --resume_from your_absolute_model_path/AR/BAGEL-7B-MoT \
   --finetune_from_hf True \
   --auto_resume False \
   --resume_model_only True \

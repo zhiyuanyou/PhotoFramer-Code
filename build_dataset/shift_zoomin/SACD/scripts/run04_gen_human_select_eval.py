@@ -7,8 +7,8 @@ from typing import Dict, Any, Set
 
 
 select_index = 1
-INPUT_JSON_PATH = Path("/mnt/localssd/Data-IAA/SACD/metas/test_zoomin_instruct_70.json")
-SELECT_DECODED_PATH = Path("/mnt/localssd/Data-IAA/SACD/metas/select_zoomin_gt_decoded.txt")
+INPUT_JSON_PATH = Path("your_absolute_dataset_path/SACD/metas/test_zoomin_instruct_70.json")
+SELECT_DECODED_PATH = Path("your_absolute_dataset_path/SACD/metas/select_zoomin_gt_decoded.txt")
 
 
 def derive_output_path(input_json_path: Path, num: int) -> Path:

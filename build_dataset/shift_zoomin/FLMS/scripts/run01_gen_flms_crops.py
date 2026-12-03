@@ -10,8 +10,8 @@ import json
 def process_flms_crops():
     """Process FLMS dataset into simple {img: [box]} format"""
     
-    mat_file = "/mnt/localssd/Data-IAA/FLMS/release_data/500_image_dataset.mat"
-    output_file = "/mnt/localssd/Data-IAA/FLMS/metas/flms_crops.json"
+    mat_file = "your_absolute_dataset_path/FLMS/release_data/500_image_dataset.mat"
+    output_file = "your_absolute_dataset_path/FLMS/metas/flms_crops.json"
     
     print("🚀 Processing FLMS to simple format...")
     

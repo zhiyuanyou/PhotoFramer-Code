@@ -3,10 +3,10 @@ import os
 from PIL import Image
 
 if __name__ == "__main__":
-    lr_dir = "/data/zyyou/Data-IAA/GAIC/images"
-    hr_dir = "/data/zyyou/Data-IAA/GAIC/SR/results_x4"
+    lr_dir = "your_absolute_dataset_path/GAIC/images"
+    hr_dir = "your_absolute_dataset_path/GAIC/results_x4"
     lr_imgs = sorted(glob.glob(os.path.join(lr_dir, "*/*.jpg")))
-    hr_imgs = sorted(glob.glob(os.path.join(hr_dir, "*/*.png")))
+    hr_imgs = sorted(glob.glob(os.path.join(hr_dir, "*/*.jpg")))
     assert len(lr_imgs) == len(hr_imgs)
 
     scales = set([])

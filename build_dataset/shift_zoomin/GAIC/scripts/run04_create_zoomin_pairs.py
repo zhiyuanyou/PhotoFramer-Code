@@ -50,6 +50,15 @@ def calculate_large_box(small_box, img_width, img_height):
     
     return [int(x1_large), int(y1_large), int(x2_large), int(y2_large)]
 
+def split_relative(img_path):
+    """Return <split>/<filename> for a released GAIC image path."""
+    filename = os.path.basename(img_path)
+    split = os.path.basename(os.path.dirname(img_path))
+    if split not in {"train", "val", "test"}:
+        raise ValueError(f"GAIC image path has no split: {img_path}")
+    return f"{split}/{filename}"
+
+
 def calculate_area_ratio(small_box, large_box):
     """计算小box与大box的面积比值"""
     small_area = (small_box[2] - small_box[0]) * (small_box[3] - small_box[1])
@@ -99,10 +108,11 @@ def load_gaic_data(json_path, crop_dir):
         # 提取metadata信息
         img_path = meta["image"]
         img_name = os.path.splitext(os.path.basename(img_path))[0]
+        image_rel = split_relative(img_path)
         
         x1, y1, x2, y2 = meta["box"]
         ratio_tag = meta["ratio_tag"]
-        mos = meta["mos"]
+        mos = meta["mos_norm_global"]
         
         # 构造crop文件路径
         crop_name = f"{img_name}_x4_{ratio_tag}_box-{x1}-{y1}-{x2}-{y2}_mos{mos}*.jpg"
@@ -121,6 +131,7 @@ def load_gaic_data(json_path, crop_dir):
         if mos >= 4.0:
             high_quality_crops.append({
                 'image_id': img_name,
+                'image_rel': image_rel,
                 'crop_file': crop_file,
                 'box_coords': [x1, y1, x2, y2],  # [left, top, right, bottom]
                 'mos_score': mos,
@@ -143,7 +154,7 @@ def load_gaic_data(json_path, crop_dir):
     
     return high_quality_crops
 
-def process_gaic_crops(high_quality_crops, images_dir, output_dir, output_filename_template, threshold=0.57):
+def process_gaic_crops(high_quality_crops, images_dir, hr_dir, output_dir, output_filename_template, threshold=0.57):
     """处理GAIC crops，计算large boxes并过滤
     
     Args:
@@ -168,9 +179,12 @@ def process_gaic_crops(high_quality_crops, images_dir, output_dir, output_filena
         crop_file = crop_data['crop_file']
         aspect_ratio = crop_data['aspect_ratio']
         
-        # 构造原图路径，读取图像获取尺寸
-        image_filename = f"{image_id}.jpg"
-        image_path = os.path.join(images_dir, image_filename)
+        # 低分辨率图和超分图使用同一个 <split>/<filename>。
+        image_rel = crop_data['image_rel']
+        image_path = os.path.join(images_dir, image_rel)
+        sr_path = os.path.join(hr_dir, image_rel)
+        if not os.path.isfile(sr_path):
+            raise FileNotFoundError(f"Super-resolution image not found: {sr_path}")
         with Image.open(image_path) as img:
             img_width, img_height = img.size
         
@@ -189,8 +203,8 @@ def process_gaic_crops(high_quality_crops, images_dir, output_dir, output_filena
             if aspect_ratio not in kept_data_by_image[image_id]:
                 kept_data_by_image[image_id][aspect_ratio] = []
             
-            # 新格式：[original_image_name, crop_image_name] (原图名含.jpg)
-            pair = [image_filename, crop_file]
+            # [results_x4 相对路径, crop 相对路径]，例如 train/name.jpg。
+            pair = [image_rel, crop_file]
             kept_data_by_image[image_id][aspect_ratio].append(pair)
             
             # 保存可视化数据
@@ -201,15 +215,15 @@ def process_gaic_crops(high_quality_crops, images_dir, output_dir, output_filena
                 'mos_score': mos_score,
                 'aspect_ratio': aspect_ratio,
                 'crop_file': crop_file,
-                'image_filename': image_filename
+                'image_filename': image_rel
             }
             
             kept_pairs_count += 1
         else:
             # 保留rejected数据用于可视化
-            if image_filename not in rejected_data:
-                rejected_data[image_filename] = []
-            rejected_data[image_filename].append({
+            if image_rel not in rejected_data:
+                rejected_data[image_rel] = []
+            rejected_data[image_rel].append({
                 'pairs': [large_box, box_coords],
                 'area_ratio': area_ratio,
                 'mos_score': mos_score,
@@ -301,7 +315,7 @@ def visualize_single_result(image_filename, data, images_dir, output_dir,
     ax2.axis('off')
     
     # 保存
-    output_filename = f"{prefix}_{image_filename}"
+    output_filename = f"{prefix}_{os.path.basename(image_filename)}"
     output_path = os.path.join(output_dir, output_filename)
     
     plt.tight_layout()
@@ -411,11 +425,12 @@ def analyze_results(kept_data_by_image, rejected_data):
             print(f"  MOS Score - 平均: {np.mean(rejected_mos):.3f}, 最小: {np.min(rejected_mos):.3f}, 最大: {np.max(rejected_mos):.3f}")
 
 def main():    
-    crop_dir = '/mnt/localssd/Data-IAA/GAIC/crops_x4_rotate'
-    json_path = '/mnt/localssd/Data-IAA/GAIC/metas/test_gaic_29k.json'
-    images_dir = '/mnt/localssd/Data-IAA/GAIC/images'
-    output_dir = '/mnt/localssd/Data-IAA/GAIC/metas'
-    visualization_dir = '/mnt/localssd/Data-IAA/GAIC/filtering_visualization'
+    crop_dir = 'your_absolute_dataset_path/GAIC/crops_x4_rotate'
+    json_path = 'your_absolute_dataset_path/GAIC/metas/test_gaic_29k.json'
+    images_dir = 'your_absolute_dataset_path/GAIC/images'
+    hr_dir = 'your_absolute_dataset_path/GAIC/results_x4'
+    output_dir = 'your_absolute_dataset_path/GAIC/metas'
+    visualization_dir = 'your_absolute_dataset_path/GAIC/filtering_visualization'
     
     # 设置输出文件名模板
     output_filename_template = "test_zoomin_{num}.json"
@@ -428,7 +443,7 @@ def main():
     
     # 处理数据
     kept_data_by_image, kept_data_for_viz, rejected_data = process_gaic_crops(
-        high_quality_crops, images_dir, output_dir, output_filename_template, threshold=0.57
+        high_quality_crops, images_dir, hr_dir, output_dir, output_filename_template, threshold=0.57
     )
     
     # 分析结果

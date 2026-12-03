@@ -187,7 +187,7 @@ def main():
     import threading
     import queue as queue_lib
 
-    root_dir = "/mnt/localssd/Data-IAA/DL3DV/dl3dv_jpg"
+    root_dir = "your_absolute_dataset_path/DL3DV/dl3dv_jpg"
     scene_ids = [d for d in os.listdir(root_dir) if os.path.isdir(os.path.join(root_dir, d))]
 
     # Task queue of scenes
@@ -214,7 +214,7 @@ def main():
         use_point_map = False
 
         # Initialize the model on this device
-        model = VGGT.from_pretrained("/mnt/localssd/vggt/weights/VGGT-1B").to(device)
+        model = VGGT.from_pretrained("your_absolute_model_path/VGGT/VGGT-1B").to(device)
         model.eval()
 
         while True:

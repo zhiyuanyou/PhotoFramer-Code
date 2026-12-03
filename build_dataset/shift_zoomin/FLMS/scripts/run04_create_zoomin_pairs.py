@@ -82,8 +82,8 @@ def analyze_dataset_statistics(pairs_data):
 
 
 if __name__ == "__main__":
-    crops_dir = "/mnt/localssd/Data-IAA/FLMS/crops_x4"
-    output_dir = "/mnt/localssd/Data-IAA/FLMS/metas"
+    crops_dir = "your_absolute_dataset_path/FLMS/crops_x4"
+    output_dir = "your_absolute_dataset_path/FLMS/metas"
 
     print("🎬 FLMS Pairs JSON Generator")
     print("=" * 60)

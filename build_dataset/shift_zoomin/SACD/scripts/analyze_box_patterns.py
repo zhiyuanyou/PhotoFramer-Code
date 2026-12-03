@@ -11,7 +11,7 @@ from collections import Counter
 def analyze_coordinate_patterns():
     """分析坐标模式特征"""
     
-    annotations_dir = '/mnt/localssd/Data-IAA/SACD/annotations'
+    annotations_dir = 'your_absolute_dataset_path/SACD/annotations'
     json_files = [f for f in os.listdir(annotations_dir) if f.endswith('.json')]
     
     print(f"=== 坐标模式特征分析 ===")

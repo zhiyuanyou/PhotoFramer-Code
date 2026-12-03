@@ -15,8 +15,8 @@ def list_image_paths(root_dir):
 
 
 def main():
-    images_dir = "/mnt/localssd/Data-IAA/Unsplash/images_1024"
-    output_json = "/mnt/localssd/Data-IAA/Unsplash/metas/size_score.json"
+    images_dir = "your_absolute_dataset_path/Unsplash/images_1024"
+    output_json = "your_absolute_dataset_path/Unsplash/metas/size_score.json"
 
     image_paths = list_image_paths(images_dir)
     print(f"num_images={len(image_paths)}")

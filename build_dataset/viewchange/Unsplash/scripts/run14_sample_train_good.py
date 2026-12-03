@@ -4,7 +4,7 @@ random.seed(131)
 
 
 if __name__ == "__main__":
-    json_path = "/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_filter_ir_10k.json"
+    json_path = "your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_filter_ir_10k.json"
     with open(json_path, "r") as f:
         data = json.load(f)
 
@@ -57,7 +57,7 @@ if __name__ == "__main__":
         num_good_pair = target_n
 
     num = str(round(num_good_pair / 1000)) + "k" if num_good_pair > 1000 else str(num_good_pair)
-    save_json = f"/mnt/localssd/Data-IAA/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_filter_ir_good_{num}.json"
+    save_json = f"your_absolute_dataset_path/Unsplash/results_reverse/checkpoint-0020000-ema/metas/train_viewchange_filter_ir_good_{num}.json"
     with open(save_json, "w") as f:
         json.dump(data_good, f, indent=4)
     print(f"Saved {save_json} with {num_good_pair} good pairs")

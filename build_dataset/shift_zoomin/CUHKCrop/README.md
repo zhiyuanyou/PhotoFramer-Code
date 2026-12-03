@@ -29,12 +29,11 @@ After building the pairs, return to [step 4 of the reproduction guide](../../REP
 | [`run02_create_image_box_pairs.py`](scripts/run02_create_image_box_pairs.py) | Use image dimensions to find larger boxes with the same aspect ratio. Keep pairs whose small box covers less than 50% of the larger box, and write `boxes_zoomin_small0.5_*.json`. |
 | [`run03_crop_imgs.py`](scripts/run03_crop_imgs.py) | Read candidate boxes and crop the smaller regions from the upscaled originals into `crops_x4/`. |
 | [`run04_create_zoomin_pairs.py`](scripts/run04_create_zoomin_pairs.py) | Scan generated crops and group them by original image and aspect ratio. Write `train_zoomin_*.json`. |
-| [`run05_label_zoomin_text.py`](scripts/run05_label_zoomin_text.py) | Optional labeler. Read the pair manifest and generate per-pair instruction JSON. |
 
 ### How the scripts fit together
 
 - The historical input for step 2 is `metas/boxes_cuhkcrop.json`. Point it at `cuhk_crop_with_class.json` from step 1. Give step 3 the file actually produced by step 2.
-- Step 5 defaults to `train_zoomin_pairs_51.json`. Point it at the actual output of step 4. This labeler uses an OpenAI-compatible service. The shared labeler described in the reproduction guide is also available.
+- Label the step 4 manifest with the shared labeler from the reproduction guide.
 
 ### Auxiliary scripts
 

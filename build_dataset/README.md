@@ -22,4 +22,4 @@
 | [FlickrCrop](shift_zoomin/FlickrCrop/README.md) | Shift and Zoom-in |
 | [FLMS](shift_zoomin/FLMS/README.md) | Zoom-in |
 
-Each source has an `images.tar` archive for interpreting crop coordinates and a `results_x4.tar` archive with the upscaled images used for cropping. The optional `texts.tar` contains HYPIR prompts. Get the crop or ranking annotations from the original providers listed in the guide. Use the [shared labeler](common/label_text.py) and [merge script](common/add_instruct_to_meta.py) to add editing instructions to the generated pairs.
+Each source has an `images.tar` archive for interpreting crop coordinates and a `results_x4.tar` archive with the upscaled images used for cropping. `texts.tar` is only an input to HYPIR when creating those upscaled images, and this dataset build does not need it. Get the crop or ranking annotations from the original providers listed in the guide. Use the [shared labeler](common/label_text.py) and [merge script](common/add_instruct_to_meta.py) to add editing instructions to the generated pairs.

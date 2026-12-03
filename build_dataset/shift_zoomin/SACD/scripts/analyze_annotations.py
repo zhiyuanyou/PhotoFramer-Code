@@ -10,7 +10,7 @@ from collections import Counter, defaultdict
 def analyze_sacd_annotations():
     """分析SACD annotations的JSON文件结构"""
     
-    annotations_dir = '/mnt/localssd/Data-IAA/SACD/annotations'
+    annotations_dir = 'your_absolute_dataset_path/SACD/annotations'
     
     print(f"=== SACD Annotations 结构分析器 ===")
     print(f"目录: {annotations_dir}")

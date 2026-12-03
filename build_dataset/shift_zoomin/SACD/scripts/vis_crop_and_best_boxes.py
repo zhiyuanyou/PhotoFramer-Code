@@ -16,9 +16,9 @@ import numpy as np
 def visualize_sacd_boxes():
     """可视化SACD的crop_box和best_box (分屏布局)"""
     
-    annotations_dir = '/mnt/localssd/Data-IAA/SACD/annotations'
-    images_dir = '/mnt/localssd/Data-IAA/SACD/images'
-    output_dir = '/mnt/localssd/Data-IAA/SACD/vis_crop_best'
+    annotations_dir = 'your_absolute_dataset_path/SACD/annotations'
+    images_dir = 'your_absolute_dataset_path/SACD/images'
+    output_dir = 'your_absolute_dataset_path/SACD/vis_crop_best'
     
     # 创建输出目录
     os.makedirs(output_dir, exist_ok=True)
@@ -224,7 +224,7 @@ def visualize_sacd_boxes():
 def analyze_visualization_stats():
     """分析可视化统计信息"""
     
-    annotations_dir = '/mnt/localssd/Data-IAA/SACD/annotations'
+    annotations_dir = 'your_absolute_dataset_path/SACD/annotations'
     
     print(f"=== 可视化统计分析 ===")
     

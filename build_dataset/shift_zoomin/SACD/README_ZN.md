@@ -27,14 +27,13 @@
 | [`run01_create_best_box_pairs.py`](scripts/run01_create_best_box_pairs.py) | 读取逐图标注与官方拆分，合并 train 和 val，以 `best_box` 为小框，保留面积比低于 50% 的大小框对。 |
 | [`run02_crop_imgs.py`](scripts/run02_crop_imgs.py) | 分别读取训练与测试框对，从超分原图裁剪，写入 `crops_x4/`。 |
 | [`run03_create_zoomin_pairs.py`](scripts/run03_create_zoomin_pairs.py) | 根据框对和实际裁剪文件导出独立的 `train_zoomin_*.json` 和 `test_zoomin_*.json`。 |
-| [`run04_label_zoomin_text.py`](scripts/run04_label_zoomin_text.py) | 可选的旧版 Zoom-in 标注入口。逐对生成扁平指令 JSON。 |
-| [`run05_gen_human_select_eval.py`](scripts/run05_gen_human_select_eval.py) | 可选。根据已选样本清单从含指令的测试元数据导出人工评测子集。 |
-| [`run06_sample_train_good.py`](scripts/run06_sample_train_good.py) | 可选。从构建后的训练配对中抽取高质量子集。 |
+| [`run04_gen_human_select_eval.py`](scripts/run04_gen_human_select_eval.py) | 可选。根据已选样本清单从含指令的测试元数据导出人工评测子集。 |
+| [`run05_sample_train_good.py`](scripts/run05_sample_train_good.py) | 可选。从构建后的训练配对中抽取高质量子集。 |
 
 ### 脚本衔接
 
 - 准备官方 `train.json`、`val.json`、`test.json` 及逐图裁剪标注。第 2 和第 3 步应读取第 1 步的实际文件，文件名后缀随有效框对数量变化。
-- 建议使用共享脚本生成可合并的指令。第 4 步的旧版默认只读取测试清单，并按 `{image}_{ratio}_{index}.json` 扁平保存；共享合并器要求 `{image}/{ratio}/{source}-{target}.json`。
+- 用共享标注器标注配对清单。共享合并器要求 `{image}/{ratio}/{source}-{target}.json`。
 
 ### 辅助脚本
 

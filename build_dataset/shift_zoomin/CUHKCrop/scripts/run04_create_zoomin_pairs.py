@@ -31,8 +31,8 @@ def convert_to_regular_dict(nested_defaultdict):
 
 
 if __name__ == "__main__":
-    crops_dir = "/mnt/localssd/Data-IAA/CUHKCrop/crops_x4"
-    output_dir = "/mnt/localssd/Data-IAA/CUHKCrop/metas"
+    crops_dir = "your_absolute_dataset_path/CUHKCrop/crops_x4"
+    output_dir = "your_absolute_dataset_path/CUHKCrop/metas"
     os.makedirs(output_dir, exist_ok=True)
     pairs_data = scan_crops_directory(crops_dir)
     pairs_data = convert_to_regular_dict(pairs_data)
